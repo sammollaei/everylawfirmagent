@@ -40,10 +40,10 @@ const mdLink = (p) => `${BASE}${p === "/" ? "/index" : p}.md`;
 const SUGGEST = site.suggest_mailto;
 const everyLine = (what) => `${what}: every one we found, as of ${DATE_LONG}. Missing one? [Suggest one](${SUGGEST}).`;
 const everyHtml = (what) => `${esc(what)}: every one we found, as of ${DATE_LONG}. Missing one? <a href="${esc(SUGGEST)}">Suggest one</a>.`;
-const FOOT_MD = `---\n\n${site.disclaimer}\n\n${pubLine} ${moreMd}\n\nData license: ${site.license} (${site.license_url}). Credit "${site.attribution}". No affiliate links, no paid listings. Tool names are neutral listings, not endorsements.`;
+const FOOT_MD = `---\n\n${site.disclaimer}\n\n${pubLine} ${moreMd}\n\nData license: ${site.license} (${site.license_url}). Credit "${site.attribution}". No affiliate links, no paid listings. Tool names are neutral listings, not endorsements.\n\nPrivacy: ${BASE}/privacy.md. Terms: ${BASE}/terms.md. Support: ${BASE}/support.md.`;
 
 const NAV = [["/", "Tasks"], ["/never-automate", "Never automate"], ["/audit", "AI findability"], ["/rules", "Agent rules"], ["/agent", "For agents"]];
-const FOOT_LINKS = [["/how-we-list", "How we list"], ["/sources", "Sources"], ["/all", "All tasks A to Z"], ["/disclaimer", "Disclaimer"], ["/llms.txt", "llms.txt"]];
+const FOOT_LINKS = [["/how-we-list", "How we list"], ["/sources", "Sources"], ["/all", "All tasks A to Z"], ["/disclaimer", "Disclaimer"], ["/privacy", "Privacy"], ["/terms", "Terms"], ["/support", "Support"], ["/llms.txt", "llms.txt"]];
 const SHORT = { intake: "Intake", "client-communication": "Client comms", litigation: "Litigation", drafting: "Drafting", research: "Research", billing: "Billing", marketing: "Marketing", operations: "Operations", management: "Management", hr: "HR", compliance: "Compliance" };
 // Brand mark: three risk dots on an ink tile. Same drawing as /favicon.svg.
 const MARK = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><circle cx="9" cy="20" r="3.6" fill="#2f9a68"/><circle cx="16" cy="16" r="3.6" fill="#dc9a1f"/><circle cx="23" cy="12" r="3.6" fill="#d4443b"/></svg>`;
@@ -329,6 +329,73 @@ page({
   md: `# Disclaimer\n\n${site.disclaimer}\n\nThis site is a free reference for lawyers and law firm staff. It does not offer legal services, does not take clients, and has no intake or contact form. Ethics rules differ by state; check your own jurisdiction.\n\n${pubLine} ${moreMd}`,
 });
 
+// ---------- privacy, terms, support (added Dec 10, 2026; Sam approved 7:17 PM PT) ----------
+// Policy date is the day these pages went up. Change it only when the policy text changes.
+const POLICY_DATE = "December 10, 2026";
+const REPO = "https://github.com/sammollaei/everylawfirmagent";
+const ISSUES = REPO + "/issues";
+const MCP_URL = "https://mcp.everylawfirmagent.com/mcp";
+const policy = (path, title, description, sections) => page({
+  path,
+  title: `${title} | ${site.name}`,
+  description,
+  bodyHtml: `<h1>${esc(title)}</h1><p class="meta">Last updated ${POLICY_DATE}.</p>\n` + sections.map(([h, items]) => `<h2>${esc(h)}</h2><ul>${items.map(([html]) => `<li>${html}</li>`).join("")}</ul>`).join("\n"),
+  md: `# ${title}\n\nLast updated ${POLICY_DATE}.\n\n` + sections.map(([h, items]) => `## ${h}\n\n${items.map(([, md]) => `- ${md}`).join("\n")}`).join("\n\n"),
+});
+const polA = (href, label) => `<a href="${esc(href)}">${esc(label ?? href)}</a>`;
+const polCode = (t) => `<code>${esc(t)}</code>`;
+policy("/privacy", "Privacy", `What ${site.name} collects: no accounts and no forms. Google Analytics 4 counts visits on HTML pages and sets analytics cookies.`, [
+  ["What this site collects", [
+    ["There are no accounts, no sign-in and no forms. The site never asks for your name, email address or any other personal detail.", "There are no accounts, no sign-in and no forms. The site never asks for your name, email address or any other personal detail."],
+    ["The only cookies are the Google Analytics cookies described below. The site sets no other cookies.", "The only cookies are the Google Analytics cookies described below. The site sets no other cookies."],
+  ]],
+  ["Google Analytics", [
+    [`HTML pages load Google Analytics 4 (GA4) to count visits. The GA4 script sets first-party analytics cookies on this domain (names starting with _ga) and sends Google page and device information. ${polA("https://policies.google.com/privacy", "Google's privacy policy")} applies to that data.`, "HTML pages load Google Analytics 4 (GA4) to count visits. The GA4 script sets first-party analytics cookies on this domain (names starting with _ga) and sends Google page and device information. Google's privacy policy applies to that data: https://policies.google.com/privacy"],
+    ["The Markdown, JSON and text files load no analytics. Reading them sends nothing to Google.", "The Markdown, JSON and text files load no analytics. Reading them sends nothing to Google."],
+  ]],
+  ["MCP server", [
+    [`The MCP server at ${polCode(MCP_URL)} is read-only and needs no sign-in. It stores no queries beyond Cloudflare's standard request logs and analytics.`, `The MCP server at ${MCP_URL} is read-only and needs no sign-in. It stores no queries beyond Cloudflare's standard request logs and analytics.`],
+  ]],
+  ["Hosting", [
+    [`Cloudflare hosts the site and the MCP server. ${polA("https://www.cloudflare.com/privacypolicy/", "Cloudflare's privacy policy")} applies to the request data it handles.`, "Cloudflare hosts the site and the MCP server. Cloudflare's privacy policy applies to the request data it handles: https://www.cloudflare.com/privacypolicy/"],
+  ]],
+  ["Questions", [
+    [`Open an issue on GitHub: ${polA(ISSUES)}. Don't post personal or client information in an issue; issues are public.`, `Open an issue on GitHub: ${ISSUES}. Don't post personal or client information in an issue; issues are public.`],
+  ]],
+]);
+policy("/terms", "Terms", `Terms for using ${site.name}: information only, not legal advice, provided as is. Data is CC BY 4.0 and the code is MIT licensed.`, [
+  ["Information, not legal advice", [
+    [esc(site.disclaimer), site.disclaimer],
+    ["This site is not a law firm. Using it does not create an attorney-client relationship.", "This site is not a law firm. Using it does not create an attorney-client relationship."],
+    ["AI output must be reviewed by a licensed attorney before use. Examples and prompts use fictional data.", "AI output must be reviewed by a licensed attorney before use. Examples and prompts use fictional data."],
+  ]],
+  ["No warranty", [
+    ["The site, its data, the agent skill and the MCP server are provided as is, with no warranty of any kind. Sources can change after the date they were checked. You are responsible for how you use the content.", "The site, its data, the agent skill and the MCP server are provided as is, with no warranty of any kind. Sources can change after the date they were checked. You are responsible for how you use the content."],
+  ]],
+  ["Licenses", [
+    [`Data (tasks, checks, rules and page text) is ${polA(site.license_url, site.license)}. Credit "${esc(site.attribution)}" with a link back.`, `Data (tasks, checks, rules and page text) is ${site.license} (${site.license_url}). Credit "${site.attribution}" with a link back.`],
+    [`Code is MIT licensed. See ${polA(REPO, "the GitHub repository")}.`, `Code is MIT licensed. See ${REPO}.`],
+  ]],
+  ["Questions", [
+    [`Open an issue on GitHub: ${polA(ISSUES)}.`, `Open an issue on GitHub: ${ISSUES}.`],
+  ]],
+]);
+policy("/support", "Support", `Report a bug, suggest a task or send a correction to ${site.name} through GitHub issues. MCP endpoint and install lines.`, [
+  ["Bugs, suggestions and corrections", [
+    [`Open an issue on GitHub: ${polA(ISSUES)}. Use it to report a bug, suggest a task or send a correction. For a new task, include a public URL that shows it and the exact phrases on that page that support it.`, `Open an issue on GitHub: ${ISSUES}. Use it to report a bug, suggest a task or send a correction. For a new task, include a public URL that shows it and the exact phrases on that page that support it.`],
+    ["Issues are public. Don't include client names or confidential details.", "Issues are public. Don't include client names or confidential details."],
+    ["There is no promised response time.", "There is no promised response time."],
+  ]],
+  ["MCP server", [
+    [`Endpoint: ${polCode(MCP_URL)} (read-only, no sign-in).`, `Endpoint: ${MCP_URL} (read-only, no sign-in).`],
+    [`Claude Code: ${polCode("claude mcp add --transport http everylawfirmagent " + MCP_URL)}`, "Claude Code: `claude mcp add --transport http everylawfirmagent " + MCP_URL + "`"],
+  ]],
+  ["Agent skill", [
+    [`Claude Code: ${polCode("/plugin marketplace add sammollaei/everylawfirmagent")} then ${polCode("/plugin install everylawfirmagent@everylawfirmagent")}`, "Claude Code: `/plugin marketplace add sammollaei/everylawfirmagent` then `/plugin install everylawfirmagent@everylawfirmagent`"],
+    [`skills.sh: ${polCode("npx skills add sammollaei/everylawfirmagent")}`, "skills.sh: `npx skills add sammollaei/everylawfirmagent`"],
+  ]],
+]);
+
 // ---------- agent page ----------
 page({
   path: "/agent",
@@ -504,6 +571,9 @@ ${rules.map((r) => `- [${r.rule}](${BASE}/rules/${r.slug}.md)`).join("\n")}
 - [How we list](${BASE}/how-we-list.md)
 - [Sources](${BASE}/sources.md)
 - [Disclaimer](${BASE}/disclaimer.md)
+- [Privacy](${BASE}/privacy.md)
+- [Terms](${BASE}/terms.md)
+- [Support](${BASE}/support.md)
 `;
 emit("/llms.txt", llms);
 const mdPages = [...files.entries()].filter(([p]) => p.endsWith(".md") && !["/tasks.md", "/checks.md", "/rules.md", "/agent-rules.md"].includes(p));
@@ -557,7 +627,7 @@ https://everylawfirmagent.tovlaw.workers.dev/*
 
 ${linkRules}
 `);
-emit("/404.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Sam Mollaei"><script type="application/ld+json">${ldJson}</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found | ${esc(site.name)}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"></head><body><header class="top"><div class="top-in"><a class="brand" href="/">${MARK}<span>${esc(site.name)}</span></a></div></header><main class="read"><h1>Page not found</h1><p class="lede">That address has no page. The task may have moved or been renamed.</p><p><a href="/">Browse the ${N} tasks</a> or read the <a href="/all">A to Z list</a>.</p></main><footer><p><strong>${esc(site.disclaimer)}</strong></p><p>${esc(pubLine)} ${moreHtml}</p><p class="analytics">${esc(site.analytics.html_line)}</p></footer><script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script src="/assets/analytics.js" async></script></body></html>\n`);
+emit("/404.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Sam Mollaei"><script type="application/ld+json">${ldJson}</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found | ${esc(site.name)}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"></head><body><header class="top"><div class="top-in"><a class="brand" href="/">${MARK}<span>${esc(site.name)}</span></a></div></header><main class="read"><h1>Page not found</h1><p class="lede">That address has no page. The task may have moved or been renamed.</p><p><a href="/">Browse the ${N} tasks</a> or read the <a href="/all">A to Z list</a>.</p></main><footer><p class="links">${FOOT_LINKS.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</p><p><strong>${esc(site.disclaimer)}</strong></p><p>${esc(pubLine)} ${moreHtml}</p><p class="analytics">${esc(site.analytics.html_line)}</p></footer><script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script src="/assets/analytics.js" async></script></body></html>\n`);
 emit("/assets/style.css", readFileSync(ROOT + "src/style.css", "utf8"));
 emit("/favicon.svg", readFileSync(ROOT + "src/favicon.svg", "utf8"));
 for (const f of ["favicon.ico", "apple-touch-icon.png", "og.png"]) emit("/" + f, readFileSync(ROOT + "src/" + f));

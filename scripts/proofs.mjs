@@ -40,7 +40,7 @@ for (const [p, key] of [["/checks.json", "checks"], ["/rules.json", "rules"], ["
 }
 
 // 3. Required files
-for (const p of ["/tasks.md", "/llms.txt", "/llms-full.txt", "/agent", "/agent.md", "/sitemap.xml", "/robots.txt", "/audit", "/checks.md", "/rules", "/rules.md", "/agent-rules.md"]) {
+for (const p of ["/tasks.md", "/llms.txt", "/llms-full.txt", "/agent", "/agent.md", "/sitemap.xml", "/robots.txt", "/audit", "/checks.md", "/rules", "/rules.md", "/agent-rules.md", "/privacy", "/terms", "/support"]) {
   const r = await get(p);
   record(`GET ${p}`, r.status === 200, `${r.status} ${r.type}`);
 }

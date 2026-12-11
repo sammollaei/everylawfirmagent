@@ -70,7 +70,7 @@ curl -s https://lawfirmskills.com/skills.json -o sources/lawfirmskills-skills.js
 CHECK_DATE=2026-12-10 npm run fetch-sources   # re-check every cited URL
 npm run build                                 # validate, render site-out/, run the gate
 npm run serve                                 # preview on http://localhost:8788
-node scripts/proofs.mjs http://localhost:8788 # 23 proof checks
+node scripts/proofs.mjs http://localhost:8788 # 26 proof checks
 ```
 
 [AGENTS.md](AGENTS.md) has the data schema, the sourcing and copy rules, and the

@@ -57,7 +57,7 @@ CHECK_DATE=2026-12-10 npm run fetch-sources
 
 npm run build                              # validate + render site-out/ + gate; exits 1 on any error
 npm run serve                              # preview on http://localhost:8788
-node scripts/proofs.mjs http://localhost:8788   # 23 proof checks
+node scripts/proofs.mjs http://localhost:8788   # 26 proof checks
 ```
 
 Agent skill and MCP server:
@@ -148,7 +148,7 @@ The site is written to stay within the California Rules of Professional Conduct 
 - Every sitemap page keeps its `.md` twin, linked with `<link rel="alternate" type="text/markdown">`.
 - `tasks.json`, `checks.json`, `rules.json`, `departments.json`, `llms.txt`, `llms-full.txt`, `agent-rules.md`, `sitemap.xml` and `robots.txt` keep their paths, fields and counts. New fields are fine; renamed or removed ones are not.
 - The site stays static. Don't remove the search engine verification meta tags emitted on the home page.
-- `node scripts/proofs.mjs` must pass 23/23 locally before any change is proposed.
+- `node scripts/proofs.mjs` must pass 26/26 locally before any change is proposed.
 
 ## How to suggest a task
 
