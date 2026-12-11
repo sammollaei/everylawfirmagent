@@ -8,7 +8,7 @@ node_modules/
 # private agent notes and deploy config (stay in Drive only)
 CLAUDE.local.md
 BUILD_LOG.md
-wrangler.jsonc
+/wrangler.jsonc
 scripts/deploy-prep.mjs
 
 # generated, scratch and fetched folders

@@ -1,0 +1,14 @@
+{
+  "name": "everylawfirmagent",
+  "description": "Every Law Firm Agent: a directory of law firm tasks an AI agent can do, by Sam Mollaei.",
+  "owner": {
+    "name": "Sam Mollaei"
+  },
+  "plugins": [
+    {
+      "name": "everylawfirmagent",
+      "source": "./",
+      "description": "Look up law firm tasks an AI agent can do, filtered by department and risk, with the human review checkpoint for each."
+    }
+  ]
+}

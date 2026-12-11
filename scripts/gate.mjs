@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { REQUIRED_DISCLAIMER } from "./validate.mjs";
 
-const BANNED = [
+export const BANNED = [
   [/guarantee/i, "guarantee"],
   [/\bwill win\b/i, "will win"],
   [/maximi[sz]e (your )?recovery/i, "maximize recovery"],
@@ -17,7 +17,7 @@ const BANNED = [
   [/\bhire us\b|free consultation|call us (now|today)|contact us/i, "CTA to hire a firm"],
   [/<form\b|<input[^>]+type="(email|tel)"/i, "contact form"],
 ];
-const EVERY_OK = /\b[Ee]very one we found\b|Every Law Firm Agent|everylawfirmagent/g;
+export const EVERY_OK = /\b[Ee]very one we found\b|Every Law Firm Agent|everylawfirmagent/g;
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);

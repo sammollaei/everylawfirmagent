@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sammollaei/everylawfirmagent",
+  "title": "Every Law Firm Agent",
+  "description": "Read-only lookup of law firm tasks an AI agent can do, with risk labels and review checkpoints.",
+  "websiteUrl": "https://everylawfirmagent.com/",
+  "repository": {
+    "url": "https://github.com/sammollaei/everylawfirmagent",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.everylawfirmagent.com/mcp"
+    }
+  ]
+}

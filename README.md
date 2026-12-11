@@ -18,6 +18,31 @@ Data is free to reuse under [CC BY 4.0](LICENSE-DATA); code is under the [MIT Li
 - **Agents:** read [/llms.txt](https://everylawfirmagent.com/llms.txt) for the index, or fetch [/tasks.json](https://everylawfirmagent.com/tasks.json) for every task as JSON. Every page also has a Markdown twin at the same path plus `.md`.
 - **Your firm's agents:** download [/agent-rules.md](https://everylawfirmagent.com/agent-rules.md), a plain rules file you can give an agent.
 
+## Install the agent skill
+
+The [`everylawfirmagent` skill](skills/everylawfirmagent/SKILL.md) teaches an agent to read the directory, filter by department and risk, show the human review checkpoint for each task, refuse to automate never-automate tasks, and keep the disclaimer. It is text only.
+
+```sh
+# Claude Code plugin
+/plugin marketplace add sammollaei/everylawfirmagent
+/plugin install everylawfirmagent@everylawfirmagent
+
+# skills.sh
+npx skills add sammollaei/everylawfirmagent
+```
+
+Or copy `skills/everylawfirmagent/` into your host's skill folder.
+
+## Connect the MCP server
+
+A read-only remote MCP server (Streamable HTTP, no auth) at `https://mcp.everylawfirmagent.com/mcp` has four tools: `search_tasks`, `get_task`, `list_departments` and `get_rules`. It reads the live JSON files, so counts match the site, and each result carries the disclaimer and the CC BY 4.0 attribution.
+
+```sh
+claude mcp add --transport http everylawfirmagent https://mcp.everylawfirmagent.com/mcp
+```
+
+Other clients: add a remote Streamable HTTP server with that URL. Source and smoke test are in [mcp/](mcp/README.md).
+
 ## Agent-readable files
 
 | Path | What it is |
@@ -57,7 +82,7 @@ suggest a task.
 | Part | License |
 |---|---|
 | Content and data: `data/tasks.json` and the generated site content (tasks, checks, rules, JSON, Markdown, `llms.txt`) | [CC BY 4.0](LICENSE-DATA). Attribute "Every Law Firm Agent (https://everylawfirmagent.com)" |
-| Code: `scripts/`, `src/`, `package.json` and the build tooling | [MIT](LICENSE) |
+| Code: `scripts/`, `src/`, `mcp/`, `skills/`, the plugin files, `package.json` and the build tooling | [MIT](LICENSE) |
 
 Cited sources belong to their publishers. Tool names are trademarks of their owners.
 

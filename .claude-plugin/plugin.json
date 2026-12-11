@@ -1,0 +1,18 @@
+{
+  "name": "everylawfirmagent",
+  "version": "0.1.0",
+  "description": "Look up law firm tasks an AI agent can do, filtered by department and risk, with the human review checkpoint for each.",
+  "author": {
+    "name": "Sam Mollaei",
+    "url": "https://github.com/sammollaei"
+  },
+  "homepage": "https://everylawfirmagent.com/",
+  "repository": "https://github.com/sammollaei/everylawfirmagent",
+  "license": "MIT",
+  "keywords": [
+    "law-firm",
+    "lawyers",
+    "ai-agents",
+    "directory"
+  ]
+}

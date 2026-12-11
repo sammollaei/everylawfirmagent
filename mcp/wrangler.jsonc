@@ -1,0 +1,14 @@
+// Read-only MCP server Worker for mcp.everylawfirmagent.com. Separate from the static site Worker "everylawfirmagent".
+// The account is not stored here: deploy with CLOUDFLARE_ACCOUNT_ID set in the environment.
+// No bindings, no storage, no logs or traces enabled.
+{
+  "name": "everylawfirmagent-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "mcp.everylawfirmagent.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": false }
+}

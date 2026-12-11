@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "everylawfirmagent",
+  "version": "0.1.0",
+  "description": "Look up law firm tasks an AI agent can do, filtered by department and risk, with the human review checkpoint for each.",
+  "author": {
+    "name": "Sam Mollaei",
+    "url": "https://github.com/sammollaei"
+  },
+  "homepage": "https://everylawfirmagent.com/",
+  "repository": "https://github.com/sammollaei/everylawfirmagent",
+  "license": "MIT",
+  "keywords": [
+    "law-firm",
+    "lawyers",
+    "ai-agents",
+    "directory",
+    "agent-skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Every Law Firm Agent",
+        "shortDescription": "Law firm tasks an AI agent can do",
+        "longDescription": "Look up law firm tasks an AI agent can do from everylawfirmagent.com. Filter by department and risk level; each task comes with its human review checkpoint and a dated public source. Tasks marked never-automate are refused. Text only, no scripts, and no account access. Published by Sam Mollaei. Every Law Firm Agent is not a law firm and does not provide legal services or legal advice. AI output must be reviewed by a licensed attorney before use.",
+        "developerName": "Sam Mollaei",
+        "category": "Productivity",
+        "capabilities": [
+          "Task lookup",
+          "Risk filtering",
+          "Human review checkpoints"
+        ],
+        "websiteURL": "https://everylawfirmagent.com/",
+        "defaultPrompt": [
+          "List the high-risk intake tasks with their human review checkpoints.",
+          "Which low-risk billing tasks can an AI agent do?"
+        ]
+      }
+    }
+  }
+}

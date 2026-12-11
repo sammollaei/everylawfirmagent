@@ -12,7 +12,7 @@ It follows the [agents.md](https://agents.md) convention.
 - **Audience:** lawyers, law firm staff and the AI agents they run. Every page has a Markdown twin, and there are JSON, `llms.txt` and sitemap files.
 - **Published by Sam Mollaei, Esq.** The site is not a law firm and gives no legal advice.
 
-Counts on Dec 10, 2026: 113 tasks in 11 departments, 30 audit checks, 33 rules, 29 tools.
+Counts on Dec 10, 2026: 113 tasks in 11 departments, 30 audit checks, 33 rules, 29 tools. One agent skill and one read-only MCP server.
 
 ## Layout
 
@@ -28,6 +28,13 @@ scripts/gate.mjs          copy gate on the built output
 scripts/fetch-sources.mjs fetches every cited URL -> sources/checks.json + sources/cache/
 scripts/serve.mjs         local server on :8788 that mimics the production static host
 scripts/proofs.mjs        proof checks against any base URL
+scripts/gate-extras.mjs   copy gate for the skill, plugin files, MCP source and server.json (runs in npm run build)
+skills/everylawfirmagent/ installable agent skill (SKILL.md, README, LICENSE, agents/openai.yaml)
+.claude-plugin/           Claude Code marketplace.json and plugin.json
+plugin.json               cross-host plugin manifest
+skills.sh.json            skills.sh grouping
+mcp/                      read-only MCP server Worker (src/index.js), wrangler.jsonc (no account ID), smoke.mjs
+server.json               MCP registry metadata (not published)
 src/                      client CSS and JS, icons, share image, IndexNow key
 site-out/                 generated output (not in git; never edit by hand)
 sources/                  fetched source checks and cache (not in git; regenerate)
@@ -52,6 +59,23 @@ npm run build                              # validate + render site-out/ + gate;
 npm run serve                              # preview on http://localhost:8788
 node scripts/proofs.mjs http://localhost:8788   # 23 proof checks
 ```
+
+Agent skill and MCP server:
+
+```bash
+# install the skill
+/plugin marketplace add sammollaei/everylawfirmagent        # Claude Code
+/plugin install everylawfirmagent@everylawfirmagent
+npx skills add sammollaei/everylawfirmagent                  # skills.sh
+
+# connect the read-only MCP server
+claude mcp add --transport http everylawfirmagent https://mcp.everylawfirmagent.com/mcp
+
+# smoke test the MCP server (initialize, tools/list, one call of each tool)
+node mcp/smoke.mjs https://mcp.everylawfirmagent.com/mcp
+```
+
+The skill and MCP text pass the same banned list and "every" rule as the site (`npm run gate-extras`). The MCP Worker `everylawfirmagent-mcp` is separate from the site Worker `everylawfirmagent`; it reads the live JSON files and has no storage, auth or writes.
 
 A source page can change after its check date. If an evidence phrase no longer appears, the build fails; fix the entry (new receipt, new date) or cut it.
 

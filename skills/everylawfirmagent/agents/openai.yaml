@@ -1,0 +1,4 @@
+interface:
+  display_name: "Law firm AI tasks"
+  short_description: "Look up law firm tasks an AI agent can do, with risk and review checkpoints"
+  default_prompt: "Use $everylawfirmagent. List the high-risk intake tasks with their human review checkpoints and sources."
