@@ -1,0 +1,18 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Sam Mollaei
+
+The content and data in this repository are licensed under the Creative
+Commons Attribution 4.0 International License. This covers data/tasks.json
+(tasks, audit checks, rules, departments and tool listings) and the site
+content generated from it (HTML and Markdown pages, tasks.json, checks.json,
+rules.json, departments.json, llms.txt, llms-full.txt and agent-rules.md).
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+Attribution: "Every Law Firm Agent (https://everylawfirmagent.com)"
+
+Cited sources, quoted phrases and third-party names remain the property of
+their owners and are not licensed by this file. The code (scripts/, src/,
+package.json) is licensed under the MIT License; see LICENSE.

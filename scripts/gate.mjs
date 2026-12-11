@@ -1,0 +1,128 @@
+// Copy gate on the built output: banned wording, CA 7.x footer, the "every" rule, no forms.
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { REQUIRED_DISCLAIMER } from "./validate.mjs";
+
+const BANNED = [
+  [/guarantee/i, "guarantee"],
+  [/\bwill win\b/i, "will win"],
+  [/maximi[sz]e (your )?recovery/i, "maximize recovery"],
+  [/specialist/i, "specialist"],
+  [/\bexpert/i, "expert"],
+  [/best lawyer/i, "best lawyer"],
+  [/\bget paid\b/i, "get paid"],
+  [/\bcompliant\b/i, "compliant"],
+  [/\bsav(e|es|ed|ing)\b[^.\n]{0,40}\b\d+(\.\d+)?\s*(hours?|hrs|minutes?)\b/i, "unsourced time-saved claim"],
+  [/\b\d+(\.\d+)?\s*(hours?|hrs)\s+(saved|back)\b/i, "unsourced time-saved claim"],
+  [/\bhire us\b|free consultation|call us (now|today)|contact us/i, "CTA to hire a firm"],
+  [/<form\b|<input[^>]+type="(email|tel)"/i, "contact form"],
+];
+const EVERY_OK = /\b[Ee]very one we found\b|Every Law Firm Agent|everylawfirmagent/g;
+
+const walk = (dir) => readdirSync(dir).flatMap((f) => {
+  const p = join(dir, f);
+  return statSync(p).isDirectory() ? walk(p) : [p];
+});
+
+export function gate(out, { pages, site, counts }) {
+  const errors = [];
+  for (const file of walk(out)) {
+    if (!/\.(html|md|txt|json|xml)$/.test(file)) continue;
+    const rel = file.slice(out.length - 1);
+    const body = readFileSync(file, "utf8");
+    for (const [re, name] of BANNED) {
+      const m = body.match(re);
+      if (m) errors.push(`${rel}: banned "${name}" near "${context(body, m.index)}"`);
+    }
+    const stripped = body.replace(EVERY_OK, "");
+    const ev = stripped.match(/\bevery/i);
+    if (ev) errors.push(`${rel}: "every" outside "every one we found" near "${context(stripped, ev.index)}"`);
+    for (const m of body.matchAll(/every one we found/gi)) {
+      const win = body.slice(m.index, m.index + 400);
+      if (!/(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/.test(win)) errors.push(`${rel}: "every one we found" without a date`);
+      if (!/suggest one/i.test(win)) errors.push(`${rel}: "every one we found" without a suggest-one link`);
+    }
+  }
+  // Meta descriptions on every HTML page except 404: 70 to 160 characters after decoding, unique, and not cut off with "...".
+  const seenDesc = new Map();
+  for (const file of walk(out)) {
+    if (!file.endsWith(".html") || file.endsWith("/404.html")) continue;
+    const rel = file.slice(out.length - 1);
+    const m = readFileSync(file, "utf8").match(/<meta name="description" content="([^"]*)"/);
+    if (!m) { errors.push(`${rel}: missing meta description`); continue; }
+    const d = m[1].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+    if (d.length < 70 || d.length > 160) errors.push(`${rel}: meta description is ${d.length} characters (needs 70-160)`);
+    if (/(\.\s*){2,}$|\u2026\s*$/.test(d)) errors.push(`${rel}: meta description ends with "..", "..." or an ellipsis`);
+    if (seenDesc.has(d)) errors.push(`${rel}: meta description duplicates ${seenDesc.get(d)}`);
+    else seenDesc.set(d, rel);
+  }
+  // Footer on each page and its twin; publisher line in llms.txt.
+  if (site.disclaimer !== REQUIRED_DISCLAIMER) errors.push("data: disclaimer is not the exact required text");
+  // Every HTML page, .md twin and machine text file must carry the exact disclaimer and the publisher line.
+  for (const file of walk(out)) {
+    if (!/\.(html|md|txt)$/.test(file) || file.endsWith("/robots.txt")) continue;
+    const rel = file.slice(out.length - 1);
+    const body = readFileSync(file, "utf8");
+    // The IndexNow key file carries no disclaimer by design. Exempt only a root-level file with a 32-hex name whose body is exactly that name.
+    const keyName = rel.match(/^\/([0-9a-f]{32})\.txt$/);
+    if (keyName && body === keyName[1]) continue;
+    if (!body.includes(REQUIRED_DISCLAIMER)) errors.push(`${rel}: missing the exact disclaimer`);
+    if (rel !== "/robots.txt" && !body.includes(site.publisher.line)) errors.push(`${rel}: missing publisher line`);
+    if (/Wilshire|90024/.test(body)) errors.push(`${rel}: contains an address`);
+  }
+  // Google Analytics: tag and footer line on every HTML page, and nowhere in the agent-readable files.
+  const ga = site.analytics.measurement_id;
+  for (const file of walk(out)) {
+    const rel = file.slice(out.length - 1);
+    const body = readFileSync(file, "utf8");
+    if (file.endsWith(".html")) {
+      const tag = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
+      if (body.split(tag).length !== 2) errors.push(`${rel}: GA4 tag must appear exactly once`);
+      if (!/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+"><\/script>/.test(body)) errors.push(`${rel}: GA4 tag is not async`);
+      if (!body.includes(site.analytics.html_line)) errors.push(`${rel}: missing analytics footer line`);
+    } else if (/\.(md|txt|json|xml)$/.test(file) || file.endsWith("/_headers")) {
+      if (/googletagmanager|google-analytics|\bgtag\b|G-[A-Z0-9]{8,}|uses Google Analytics/.test(body)) errors.push(`${rel}: analytics reference in a non-HTML file`);
+    }
+  }
+  const llms = readFileSync(out + "llms.txt", "utf8");
+  const n = Number(llms.match(/> (\d+) law firm tasks/)?.[1]);
+  const json = JSON.parse(readFileSync(out + "tasks.json", "utf8"));
+  if (n !== json.tasks.length || n !== counts.N) errors.push(`count mismatch: llms.txt ${n}, tasks.json ${json.tasks.length}`);
+  if (json.license !== "CC BY 4.0") errors.push("tasks.json license key is not CC BY 4.0");
+  const ruleLines = readFileSync(out + "agent-rules.md", "utf8").split("\n").filter((l) => l.startsWith("- ")).length;
+  if (ruleLines !== counts.RN) errors.push(`agent-rules.md has ${ruleLines} lines, expected ${counts.RN}`);
+  return errors;
+}
+const context = (s, i) => s.slice(Math.max(0, i - 40), i + 40).replace(/\s+/g, " ");
+
+// Publisher credit: no firm name anywhere, and matching author/publisher metadata on every HTML page.
+export function checkPublisher(out) {
+  const errors = [];
+  const wantPerson = { "@type": "Person", name: "Sam Mollaei", url: "https://ai.tovlaw.com/", sameAs: ["https://x.com/SamMollaeiEsq"] };
+  for (const file of walk(out)) {
+    if (!/\.(html|md|txt|json|xml)$/.test(file)) continue;
+    const rel = file.slice(out.length - 1);
+    const body = readFileSync(file, "utf8");
+    if (/tov law/i.test(body)) errors.push(`${rel}: contains "Tov Law"`);
+    if (/10 (law )?firms/i.test(body)) errors.push(`${rel}: firm-count byline`);
+    if (file.endsWith(".html")) {
+      if (!body.includes('<meta name="author" content="Sam Mollaei">')) errors.push(`${rel}: missing meta author`);
+      const ld = body.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+      try {
+        const j = JSON.parse(ld[1]);
+        if (JSON.stringify(j.author) !== JSON.stringify(wantPerson) || JSON.stringify(j.publisher) !== JSON.stringify(wantPerson)) errors.push(`${rel}: JSON-LD author/publisher mismatch`);
+      } catch { errors.push(`${rel}: JSON-LD missing or invalid`); }
+    }
+  }
+  for (const f of ["tasks.json", "checks.json", "rules.json", "departments.json"]) {
+    const j = JSON.parse(readFileSync(out + f, "utf8"));
+    if (JSON.stringify(j.publisher) !== JSON.stringify(wantPerson)) errors.push(`/${f}: publisher field mismatch`);
+    if (j.publisher_line !== "Published by Sam Mollaei, Esq.") errors.push(`/${f}: publisher_line wrong`);
+    if (j.disclaimer !== REQUIRED_DISCLAIMER) errors.push(`/${f}: disclaimer field missing or not exact`);
+    if (/Wilshire|90024|"address"/.test(JSON.stringify(j))) errors.push(`/${f}: contains an address`);
+  }
+  const near = (file, anchor) => { const b = readFileSync(out + file, "utf8"); const a = b.indexOf(anchor); const i = b.indexOf(REQUIRED_DISCLAIMER); return a >= 0 && i > a && i - a < 200; };
+  if (!near("agent.html", "<h1>For AI agents</h1>") || !near("agent.md", "# For AI agents")) errors.push("/agent: disclaimer is not near the top");
+  { const b = readFileSync(out + "agent-rules.md", "utf8"); if (b.indexOf(REQUIRED_DISCLAIMER) < 0 || b.indexOf(REQUIRED_DISCLAIMER) > 900) errors.push("agent-rules.md: disclaimer is not in the header"); }
+  return errors;
+}

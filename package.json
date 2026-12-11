@@ -1,0 +1,12 @@
+{
+  "name": "everylawfirmagent",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "fetch-sources": "node scripts/fetch-sources.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "proofs": "node scripts/proofs.mjs"
+  }
+}

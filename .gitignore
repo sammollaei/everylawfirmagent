@@ -1,0 +1,24 @@
+# dependencies and local tooling
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# private agent notes and deploy config (stay in Drive only)
+CLAUDE.local.md
+BUILD_LOG.md
+wrangler.jsonc
+scripts/deploy-prep.mjs
+
+# generated, scratch and fetched folders
+research/
+deploy/
+preview/
+sources/
+site-out/
+
+# OS and Drive artifacts
+.DS_Store
+Icon?
+*(1).*
