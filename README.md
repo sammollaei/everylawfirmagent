@@ -1,5 +1,7 @@
 # Every Law Firm Agent
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/sammollaei/everylawfirmagent)
+
 Law firm tasks an AI agent can do, with checks and rules.
 
 [everylawfirmagent.com](https://everylawfirmagent.com) lists 113 tasks across 11
