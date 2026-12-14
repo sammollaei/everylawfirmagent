@@ -407,8 +407,9 @@ page({
 <h2>Copy this prompt into your agent</h2>${copyBlock(AGENT_PROMPT, "agent-prompt")}
 <p class="meta">Remove client names and confidential details before you describe your firm.</p>
 <h2>Files</h2><ul>${agentFiles.map(([p, l]) => `<li><a href="${p}">${p}</a>: ${esc(l)}</li>`).join("")}</ul>
+<p>MCP server also listed on Glama: <a href="https://glama.ai/mcp/connectors/io.github.sammollaei/everylawfirmagent">https://glama.ai/mcp/connectors/io.github.sammollaei/everylawfirmagent</a></p>
 <h2>License</h2><p>Data is ${site.license}. Credit "${esc(site.attribution)}" with a link back.</p>`,
-  md: `# For AI agents\n\n${site.disclaimer}\n\nEach page has a Markdown twin at the same address plus \`.md\`. No signup, no API key.\n\n## Prompt\n\n\`\`\`\n${AGENT_PROMPT}\n\`\`\`\n\nRemove client names and confidential details before you describe your firm.\n\n## Files\n\n${agentFiles.map(([p, l]) => `- ${BASE}${p}: ${l}`).join("\n")}\n\n## License\n\n${site.license}. Credit "${site.attribution}" with a link back.`,
+  md: `# For AI agents\n\n${site.disclaimer}\n\nEach page has a Markdown twin at the same address plus \`.md\`. No signup, no API key.\n\n## Prompt\n\n\`\`\`\n${AGENT_PROMPT}\n\`\`\`\n\nRemove client names and confidential details before you describe your firm.\n\n## Files\n\n${agentFiles.map(([p, l]) => `- ${BASE}${p}: ${l}`).join("\n")}\n\nMCP server also listed on Glama: https://glama.ai/mcp/connectors/io.github.sammollaei/everylawfirmagent\n\n## License\n\n${site.license}. Credit "${site.attribution}" with a link back.`,
 });
 
 // ---------- audit ----------
