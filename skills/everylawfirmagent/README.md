@@ -4,9 +4,8 @@ Read the [skill instructions](SKILL.md).
 
 ## What you need
 
-Web access to https://everylawfirmagent.com, or the read-only connector at
-https://mcp.everylawfirmagent.com/mcp. No account, key or business connector is
-needed. The skill is text only; it has no scripts.
+Web access to https://everylawfirmagent.com. No account or key is needed. The
+skill is text only; it has no scripts.
 
 ## How to use it
 

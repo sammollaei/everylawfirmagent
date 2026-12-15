@@ -7,7 +7,6 @@ Published by Sam Mollaei, Esq. Every Law Firm Agent is not a law firm and does n
 ## What it reads
 
 - Public files on https://everylawfirmagent.com, such as the tasks list and the department list.
-- Optionally, the read-only connector at https://mcp.everylawfirmagent.com/mcp, if it is already added.
 - It bundles no programs and no scripts, asks for no account or key, and stores nothing.
 
 ## Support, privacy and terms
