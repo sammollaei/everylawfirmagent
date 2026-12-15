@@ -1,6 +1,6 @@
 {
   "name": "everylawfirmagent",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Look up law firm tasks an AI agent can help with, filtered by department and risk, with the human review checkpoint for each.",
   "author": {
     "name": "Sam Mollaei",
