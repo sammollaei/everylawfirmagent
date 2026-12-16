@@ -2382,7 +2382,7 @@
     "date_checked": "2026-12-10",
     "evidence": [
      "claude code",
-     "dashboards"
+     "KPI dashboard"
     ]
    },
    "related_guide": "https://ai.tovlaw.com/claude-code-for-lawyers"
@@ -2849,7 +2849,8 @@
     "url": "https://lawfirmskills.com/evaluate-team.html",
     "date_checked": "2026-12-10",
     "evidence": [
-     "evidence"
+     "team-level totals",
+     "no named person"
     ]
    },
    "linked_skill": {

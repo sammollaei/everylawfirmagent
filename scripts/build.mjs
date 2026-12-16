@@ -223,7 +223,8 @@ for (const t of data.tasks) {
       keywords: [dept.name, t.never_automate ? "never automate" : `${t.risk_level} risk`, ...t.tools_needed.map((x) => data.tools[x].name)],
       dateModified: t.receipt.date_checked, isAccessibleForFree: true, license: site.license_url,
       author: site.publisher.person, publisher: site.publisher.person,
-      isPartOf: { "@type": "Dataset", name: `${site.name}: law firm tasks an AI agent can do`, url: BASE },
+      // WebSite, not Dataset. Google treats a nested Dataset as its own Dataset item, and one with only name and url was flagged on every task page (missing description, license and creator). The homepage carries the one Dataset.
+      isPartOf: { "@type": "WebSite", name: site.name, url: BASE },
       citation: { "@type": "CreativeWork", name: t.receipt.label, url: t.receipt.url, dateModified: t.receipt.date_checked },
     }],
     bodyHtml: `${crumbs([["/", "Tasks"], [`/department/${t.department}`, dept.name]])}
