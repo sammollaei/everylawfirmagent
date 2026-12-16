@@ -91,6 +91,29 @@ export function gate(out, { pages, site, counts }) {
   if (json.license !== "CC BY 4.0") errors.push("tasks.json license key is not CC BY 4.0");
   const ruleLines = readFileSync(out + "agent-rules.md", "utf8").split("\n").filter((l) => l.startsWith("- ")).length;
   if (ruleLines !== counts.RN) errors.push(`agent-rules.md has ${ruleLines} lines, expected ${counts.RN}`);
+  // Dataset rich results: the homepage is the only page that emits a Dataset. A nested
+  // Dataset on a task page is a separate Search Console item; task pages point isPartOf at the WebSite.
+  const datasetPages = [];
+  for (const file of walk(out)) {
+    if (!file.endsWith(".html")) continue;
+    const rel = file.slice(out.length - 1);
+    const hits = readFileSync(file, "utf8").split('"@type":"Dataset"').length - 1;
+    if (hits) datasetPages.push(`${rel} (${hits})`);
+  }
+  if (datasetPages.length !== 1 || datasetPages[0] !== "/index.html (1)") errors.push(`Dataset JSON-LD must appear once, on /index.html only; found ${datasetPages.join(", ") || "none"}`);
+  const homeBlocks = [...readFileSync(out + "index.html", "utf8").matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+  const homeDataset = homeBlocks.find((b) => b["@type"] === "Dataset");
+  if (!homeDataset) errors.push("/index.html: missing Dataset JSON-LD");
+  else for (const k of ["name", "description", "url", "license", "creator"]) if (homeDataset[k] == null || homeDataset[k] === "") errors.push(`/index.html: Dataset missing ${k}`);
+  for (const file of walk(out).filter((f) => /\/tasks\/[^/]+\.html$/.test(f))) {
+    const rel = file.slice(out.length - 1);
+    const blocks = [...readFileSync(file, "utf8").matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+    const work = blocks.find((b) => b["@type"] === "CreativeWork");
+    const crumbs = blocks.find((b) => b["@type"] === "BreadcrumbList");
+    const website = blocks.find((b) => b["@type"] === "WebSite");
+    if (!website || !crumbs || !work) errors.push(`${rel}: expected WebSite, BreadcrumbList and CreativeWork JSON-LD`);
+    else if (work.isPartOf?.["@type"] !== "WebSite" || !work.isPartOf.name || !work.isPartOf.url) errors.push(`${rel}: CreativeWork isPartOf must be a WebSite with name and url`);
+  }
   return errors;
 }
 const context = (s, i) => s.slice(Math.max(0, i - 40), i + 40).replace(/\s+/g, " ");
