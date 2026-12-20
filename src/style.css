@@ -208,3 +208,70 @@ footer a{color:var(--ink-2)}
   .handoff{padding:20px 16px}
 }
 @media print{header.top,.controls,.handoff .actions,.copy-btn{display:none}}
+
+
+/* ===== v2 Upgrades: Task Rail, Safety Card, Discovery Filters, Packs, Tools, Audit Self-Check ===== */
+.filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.filter-select { font: inherit; font-size: .875rem; padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-height: 36px; }
+.filter-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.filter-clear { font: inherit; font-size: .84rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.filter-clear:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Two-column task layout with sticky Use This Task rail */
+main.task-page { max-width: 1080px; }
+.task-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 28px; align-items: start; }
+.task-rail { position: sticky; top: 72px; border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--surface); }
+.task-rail h2 { font-size: .95rem; margin: 0 0 10px; letter-spacing: -.01em; }
+.rail-actions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.rail-actions .btn { width: 100%; justify-content: center; text-align: center; box-sizing: border-box; }
+.rail-section { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.rail-section h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; }
+.agent-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.agent-tab { font: inherit; font-size: .78rem; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.agent-tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+.agent-panel pre { font-size: .76rem; padding: 9px; margin: 0 0 8px; white-space: pre-wrap; word-break: break-word; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); max-height: 170px; overflow: auto; }
+.js .agent-panel[hidden] { display: none; }
+.share-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.share-btn { font: inherit; font-size: .78rem; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.share-btn:hover { border-color: var(--ink); }
+
+/* Build-verified Safety & Conformity Scorecard */
+.safety-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0 22px; background: var(--surface); }
+.safety-card h2 { margin: 0 0 10px; font-size: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.safety-pill { font-size: .74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid #2f9a68; color: #1d6b47; background: rgba(47,154,104,.1); }
+@media (prefers-color-scheme: dark) { .safety-pill { color: #6ee7b7; border-color: #34d399; background: rgba(52,211,153,.14); } }
+.safety-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .9rem; }
+.safety-list li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.safety-list li:first-child { border-top: 0; padding-top: 0; }
+.safety-k { font-weight: 600; color: var(--muted); font-size: .82rem; }
+.safety-rules { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.safety-rules a { font-size: .8rem; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.safety-rules a:hover { border-color: var(--ink); }
+
+/* Packs & Tools */
+.pack-grid, .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 16px 0; }
+.pack-card, .tool-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; }
+.pack-card h3, .tool-card h3 { margin: 0; font-size: 1.02rem; }
+.pack-card h3 a, .tool-card h3 a { text-decoration: none; color: var(--ink); }
+.pack-card h3 a:hover, .tool-card h3 a:hover { text-decoration: underline; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tag { font-size: .76rem; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+
+/* Interactive Audit Self-Check */
+.audit-score { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 16px 0; background: var(--surface); }
+.audit-score-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.audit-big { font-size: 1.35rem; font-weight: 700; }
+.audit-bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin-bottom: 12px; }
+.audit-bar > span { display: block; height: 100%; background: #2f9a68; width: 0%; transition: width .2s ease; }
+.audit-groups { display: flex; flex-wrap: wrap; gap: 8px; font-size: .82rem; color: var(--muted); margin-bottom: 12px; }
+.audit-groups span { padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); }
+.audit-check-row { display: flex; align-items: flex-start; gap: 10px; }
+.audit-toggle { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 2px; border-radius: 6px; border: 1.5px solid var(--muted); background: var(--bg); color: var(--bg); font-weight: 700; font-size: .82rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.audit-toggle[aria-checked="true"] { background: #2f9a68; border-color: #2f9a68; color: #fff; }
+.audit-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .task-grid { grid-template-columns: 1fr; }
+  .task-rail { position: static; }
+  .safety-list li { grid-template-columns: 1fr; gap: 2px; }
+}

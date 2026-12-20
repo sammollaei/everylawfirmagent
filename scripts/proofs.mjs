@@ -84,6 +84,18 @@ const loads = await pool(targets, 50, async (p) => (await get(p)).status);
 const fiveXX = loads.filter((s) => s >= 500).length, non200 = loads.filter((s) => s !== 200).length;
 record("load test 200 requests", fiveXX === 0, `${loads.length} requests, ${fiveXX} 5xx, ${non200} non-200, ${Date.now() - t0} ms`);
 
+
+// 7. v2 endpoints: /packs, /tools, /.well-known/*, and all /tasks/<slug>/SKILL.md
+const v2Urls = ["/packs", "/packs.md", "/packs.json", "/tools", "/tools.md", "/tools.json", "/.well-known/mcp.json", "/.well-known/agent-skills/index.json"];
+const v2Res = await pool(v2Urls, 8, async (p) => ({ p, status: (await get(p)).status }));
+const v2Bad = v2Res.filter((x) => x.status !== 200);
+record("v2 endpoints (/packs, /tools, /.well-known/*)", v2Bad.length === 0, `${v2Res.length - v2Bad.length}/${v2Res.length} 200${v2Bad.length ? "; bad: " + v2Bad.map((x) => `${x.p} (${x.status})`).join(", ") : ""}`);
+
+const skillPaths = (JSON.parse((await get("/tasks.json")).body).tasks || []).map((t) => `/tasks/${t.slug}/SKILL.md`);
+const skillRes = await pool(skillPaths, 16, async (p) => ({ p, status: (await get(p)).status }));
+const skillBad = skillRes.filter((x) => x.status !== 200);
+record("all task SKILL.md files 200", skillBad.length === 0, `${skillRes.length - skillBad.length}/${skillRes.length} 200${skillBad.length ? "; bad: " + skillBad.slice(0, 5).map((x) => x.p).join(", ") : ""}`);
+
 const failed = results.filter((r) => !r.pass);
 console.log(`\n${results.length - failed.length}/${results.length} proofs passed against ${BASE}`);
 process.exit(failed.length ? 1 : 0);

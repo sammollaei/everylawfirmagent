@@ -2,14 +2,14 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sammollaei/everylawfirmagent",
   "title": "Every Law Firm Agent",
-  "description": "Read-only lookup of law firm tasks an AI agent can do, with risk labels and review checkpoints.",
+  "description": "Read-only lookup of law firm tasks an AI agent can do, starter packs, AI-findability checks, risk labels and review checkpoints.",
   "websiteUrl": "https://everylawfirmagent.com/",
   "repository": {
     "url": "https://github.com/sammollaei/everylawfirmagent",
     "source": "github",
     "subfolder": "mcp"
   },
-  "version": "0.1.1",
+  "version": "0.2.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -20,16 +20,12 @@
     {
       "src": "https://everylawfirmagent.com/favicon.svg",
       "mimeType": "image/svg+xml",
-      "sizes": [
-        "any"
-      ]
+      "sizes": ["any"]
     },
     {
       "src": "https://everylawfirmagent.com/apple-touch-icon.png",
       "mimeType": "image/png",
-      "sizes": [
-        "180x180"
-      ]
+      "sizes": ["180x180"]
     }
   ]
 }

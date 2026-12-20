@@ -9,6 +9,7 @@ export const ANALYTICS_LINE = "This site uses Google Analytics to count visits."
 export const RISK = ["low", "medium", "high"];
 export const TOUCHES = ["client_messages", "legal_advice", "filings", "fees", "trust_accounts"];
 export const RECEIPT_TYPES = ["public_guide", "public_skill", "primary_source"];
+export const TASK_JURISDICTIONS = ["US-General", "CA-Specific", "ABA-Model"];
 export const AUDIT_GROUPS = { found: "Found", understood: "Understood", trusted: "Trusted", measured: "Measured", "lawyer-safe": "Lawyer-safe" };
 export const AGENT_RUNNABLE = ["yes", "partial", "no"];
 export const RULE_THEMES = {
@@ -27,7 +28,6 @@ export const RULE_THEMES = {
 export const APPLIES_TO = ["all-agents", "client-facing", "public-content", "filings"];
 export const JURISDICTIONS = ["CA", "ABA-model", "general"];
 
-// Words in a task that mean it touches a protected area. If they match, `touches` must say so.
 const TOUCH_SIGNALS = [
   ["client_messages", /\b(client|caller|lead)s?\b[^.]{0,40}\b(email|text|message|letter|update|reply|replies)\b|\bsend\b[^.]{0,30}\bclient/i],
   ["legal_advice", /legal (advice|conclusion|research)|valid claim|substantive legal/i],
@@ -67,11 +67,9 @@ export function validate(data, skills, store) {
     const t = store.text(url);
     if (t == null) return err(where, `no cached text for ${url}`);
     const T = norm(t), P = norm(phrase);
-    // The punctuation-blind fallback is only for long quotes, where PDF line breaks split words.
     if (!T.includes(P) && !(P.length >= 25 && normLoose(t).includes(normLoose(phrase)))) err(where, `source ${url} does not contain "${phrase}"`);
   };
 
-  // Publisher credit: "Published by <person>, Esq." and the lawfirmskills.com credit source. No address (Sam, 2026-12-10 2:02 PM PT).
   const pub = data.site.publisher;
   if (pub.line !== `Published by ${pub.person?.name}, Esq.`) err("site.publisher", "publisher line must be 'Published by <person>, Esq.'");
   if (JSON.stringify(pub.person) !== JSON.stringify({ "@type": "Person", name: "Sam Mollaei", url: "https://ai.tovlaw.com/", sameAs: ["https://x.com/SamMollaeiEsq"] })) err("site.publisher", "person block differs from lawfirmskills.com JSON-LD");
@@ -84,6 +82,9 @@ export function validate(data, skills, store) {
 
   const skillByName = new Map(skills.skills.map((s) => [s.name, s]));
   for (const [id, tool] of Object.entries(data.tools)) live(`tool ${id}`, tool.url, tool.date_checked);
+
+  const practiceAreas = data.practice_areas ?? {};
+  if (!Object.keys(practiceAreas).length) err("practice_areas", "missing practice_areas registry");
 
   const slugs = new Set();
   for (const t of data.tasks) {
@@ -107,6 +108,10 @@ export function validate(data, skills, store) {
       if (re.test(text) && !t.touches?.includes(kind)) err(w, `text suggests it touches ${kind}; add it to touches (forces high risk)`);
     if (!t.tools_needed?.length) err(w, "tools_needed empty");
     for (const id of t.tools_needed ?? []) if (!data.tools[id]) err(w, `unknown tool ${id}`);
+    if (!Array.isArray(t.practice_areas) || !t.practice_areas.length) err(w, "practice_areas must be non-empty array");
+    else for (const pa of t.practice_areas) if (!practiceAreas[pa]) err(w, `unknown practice_area ${pa}`);
+    if (!TASK_JURISDICTIONS.includes(t.jurisdiction)) err(w, `bad jurisdiction ${t.jurisdiction}`);
+    if (t.output_template !== undefined && (typeof t.output_template !== "string" || !t.output_template.trim())) err(w, "bad output_template");
     const example = t.prompt.split("\n\n").slice(1).join("\n\n");
     if (example && !/fictional|\[[A-Z ]+\]/.test(example)) err(w, "prompt's example block must be marked fictional or use [PLACEHOLDERS]");
     checkNames(w, t.prompt, data.fictional_names, err);
@@ -131,6 +136,17 @@ export function validate(data, skills, store) {
       if (!t.related_guide.startsWith("https://ai.tovlaw.com/")) err(w, "related_guide must be an ai.tovlaw.com URL");
       live(w, t.related_guide);
     }
+  }
+
+  const packSlugs = new Set();
+  for (const p of data.packs ?? []) {
+    const w = `pack ${p.slug}`;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug ?? "")) err(w, "bad slug");
+    if (packSlugs.has(p.slug)) err(w, "duplicate slug");
+    packSlugs.add(p.slug);
+    for (const f of ["title", "audience", "summary"]) if (typeof p[f] !== "string" || !p[f].trim()) err(w, `missing ${f}`);
+    if (!Array.isArray(p.tasks) || !p.tasks.length) err(w, "tasks must be non-empty");
+    else for (const ts of p.tasks) if (!slugs.has(ts)) err(w, `unknown task slug ${ts}`);
   }
 
   const checkSlugs = new Set();
@@ -170,7 +186,6 @@ export function validate(data, skills, store) {
   return errors;
 }
 
-// Prompts may only name people or firms from the fictional registry.
 const NOT_NAMES = new Set(["Los Angeles", "Google Business", "Business Profile", "Harbor Pine", "Northwind Supply", "Bluefield Logistics", "Example Law", "District Court", "Central District", "United States", "Latin American", "Spanish", "Morgan Fictional"]);
 function checkNames(where, prompt, registry, err) {
   const allowed = new Set(registry.flatMap((n) => [n, ...n.split(" ")]));
