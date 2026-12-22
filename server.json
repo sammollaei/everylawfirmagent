@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sammollaei/everylawfirmagent",
   "title": "Every Law Firm Agent",
-  "description": "Read-only lookup of law firm tasks an AI agent can do, starter packs, AI-findability checks, risk labels and review checkpoints.",
+  "description": "Read-only lookup of law firm tasks AI agents can do, starter packs, risk labels, review checkpoints.",
   "websiteUrl": "https://everylawfirmagent.com/",
   "repository": {
     "url": "https://github.com/sammollaei/everylawfirmagent",
