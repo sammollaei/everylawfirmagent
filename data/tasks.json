@@ -332,7 +332,7 @@
         "firm-wide"
       ],
       "jurisdiction": "US-General",
-      "output_template": "# Intake Case Summary (Draft for Attorney Review)\n\n- **Caller:** [CALLER NAME]\n- **Date of Call:** [YYYY-MM-DD]\n- **Matter Type:** [PRACTICE AREA]\n- **Key Dates:** [INCIDENT / DEADLINE DATES]\n\n## What Happened\n[CHRONOLOGICAL FACT SUMMARY]\n\n## Documents Mentioned\n- [DOCUMENT 1]\n- [DOCUMENT 2]\n\n## Missing Facts to Confirm\n- [MISSING FACT 1]\n- [MISSING FACT 2]\n\n*AI draft \u2014 attorney review required before case acceptance.*"
+      "output_template": "# Intake Case Summary (Draft for Attorney Review)\n\n- **Caller:** [CALLER NAME]\n- **Date of Call:** [YYYY-MM-DD]\n- **Matter Type:** [PRACTICE AREA]\n- **Key Dates:** [INCIDENT / DEADLINE DATES]\n\n## What Happened\n[CHRONOLOGICAL FACT SUMMARY]\n\n## Documents Mentioned\n- [DOCUMENT 1]\n- [DOCUMENT 2]\n\n## Missing Facts to Confirm\n- [MISSING FACT 1]\n- [MISSING FACT 2]\n\n*AI draft \u2014 attorney review required before case acceptance.*\n\n## Attorney Review Checklist\n- [ ] Intake lead compares the summary with the original notes before it enters the case file; an attorney reviews any case-acceptance question."
     },
     {
       "slug": "score-leads-on-firm-criteria",
@@ -519,7 +519,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Recorded Intake Call Summary (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Call date:** [YYYY-MM-DD]\n- **Caller:** [CALLER NAME, e.g. Riley Sample]\n- **Recording consent noted:** [YES / NO / UNKNOWN]\n- **Transcript source:** [FILE NAME / TIME RANGE]\n\n## Summary\n[3-5 SENTENCE NEUTRAL SUMMARY OF WHAT THE CALLER SAID]\n\n## Key facts stated by caller\n| # | Fact (caller's words) | Transcript timestamp |\n|---|---|---|\n| 1 | [FACT] | [MM:SS] |\n| 2 | [FACT] | [MM:SS] |\n\n## Names mentioned (for conflict check)\n| Name | Role |\n|---|---|\n| [NAME] | [ROLE] |\n\n## Dates and deadlines mentioned\n- [DATE]: [WHAT THE CALLER SAID]\n\n## Open questions for the intake lead\n- [QUESTION]\n\n## Attorney Review Checklist\n- [ ] Intake lead confirms recording consent and checks the summary against the transcript before saving it."
     },
     {
       "slug": "bilingual-intake-script",
@@ -583,7 +584,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Weekly Intake Funnel Report (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Week:** [YYYY-MM-DD to YYYY-MM-DD]\n- **Data source:** [CRM / PHONE LOG EXPORT]\n\n| Stage | Count | Change vs. prior week | Source of number |\n|---|---|---|---|\n| New inquiries | [N] | [+/- N] | [REPORT NAME] |\n| Contacted | [N] | [+/- N] | [REPORT NAME] |\n| Consultations booked | [N] | [+/- N] | [REPORT NAME] |\n| Consultations held | [N] | [+/- N] | [REPORT NAME] |\n| Engagement agreements signed | [N] | [+/- N] | [REPORT NAME] |\n\n## Notes\n- Leads with no contact attempt logged: [N] ([LEAD IDS])\n- Data gaps or duplicate records: [NOTE]\n\n## Attorney Review Checklist\n- [ ] Intake manager checks totals against the CRM before the report goes to the owner."
     },
     {
       "slug": "client-case-update-email",
@@ -619,7 +621,8 @@
         "immigration",
         "estate-planning"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Client Case Update Email (Draft, Do Not Send)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **To:** [CLIENT NAME, e.g. Casey Placeholder]\n- **Matter:** [MATTER NAME / NUMBER]\n- **Drafted:** [YYYY-MM-DD]\n\n**Subject:** [MATTER NAME]: update as of [DATE]\n\nDear [CLIENT FIRST NAME],\n\nHere is a short update on your matter.\n\n- **What happened since our last update:** [PLAIN-ENGLISH SUMMARY]\n- **What happens next:** [NEXT STEP]\n- **What we need from you:** [ITEM, OR \"NOTHING RIGHT NOW\"]\n- **Next date to know:** [DATE AND WHAT IT IS]\n\nIf you have questions, reply to this email or call [FIRM PHONE].\n\n[ATTORNEY NAME]\n\n## Attorney Review Checklist\n- [ ] The responsible attorney reads and approves the exact text and recipient before sending.\n- [ ] The update gives no advice that the attorney has not approved, and makes no statement about the likely outcome."
     },
     {
       "slug": "explain-legal-concept-plainly",
@@ -723,7 +726,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Online Review Reply (Draft, Do Not Post)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Platform:** [REVIEW SITE]\n- **Review date:** [YYYY-MM-DD]\n- **Rating:** [1-5]\n\n## Review text (paste as posted)\n> [REVIEW TEXT]\n\n## Checks before drafting\n- Does the review reveal that the reviewer is or was a client? [YES / NO]\n- Would any reply confirm a lawyer-client relationship or a matter detail? [YES / NO]\n\n## Draft reply\n[SHORT, POLITE REPLY THAT DOES NOT CONFIRM REPRESENTATION, DISCUSS THE MATTER, OR DISCLOSE ANY CLIENT INFORMATION. INVITE THE REVIEWER TO CONTACT THE FIRM PRIVATELY.]\n\n## Attorney Review Checklist\n- [ ] An attorney approves the reply and confirms it reveals no client information before it is posted."
     },
     {
       "slug": "review-request-texts",
@@ -921,7 +925,8 @@
       "practice_areas": [
         "litigation"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Deposition Question Outline (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Deponent:** [WITNESS NAME, e.g. Avery Test]\n- **Deposition date:** [YYYY-MM-DD]\n- **Case:** [CASE CAPTION, FICTIONAL]\n\n## Goals\n- [WHAT THE EXAMINATION SHOULD ESTABLISH]\n\n## Topics and questions\n### Topic 1: [TOPIC]\n| # | Question | Document to show | Source (page:line or Bates) |\n|---|---|---|---|\n| 1 | [QUESTION] | [EXHIBIT] | [CITATION] |\n| 2 | [QUESTION] | [EXHIBIT] | [CITATION] |\n\n### Topic 2: [TOPIC]\n| # | Question | Document to show | Source |\n|---|---|---|---|\n| 1 | [QUESTION] | [EXHIBIT] | [CITATION] |\n\n## Documents to mark as exhibits\n- [ ] [EXHIBIT]\n\n## Attorney Review Checklist\n- [ ] The examining attorney edits the outline against the record and case strategy before the deposition."
     },
     {
       "slug": "deposition-summary",
@@ -952,7 +957,7 @@
         "litigation"
       ],
       "jurisdiction": "US-General",
-      "output_template": "# Deposition Summary (Page-Line Draft)\n\n- **Deponent:** [WITNESS NAME]\n- **Date:** [YYYY-MM-DD]\n- **Case:** [CASE CAPTION]\n\n| Page:Line | Topic | Testimony Summary | Exhibits Referenced |\n|---|---|---|---|\n| [12:4-13:8] | [TOPIC] | [SUMMARY] | [EXHIBIT #] |\n\n## Follow-Up Items\n- [ITEM TO VERIFY AGAINST CERTIFIED TRANSCRIPT]"
+      "output_template": "# Deposition Summary (Page-Line Draft)\n\n- **Deponent:** [WITNESS NAME]\n- **Date:** [YYYY-MM-DD]\n- **Case:** [CASE CAPTION]\n\n| Page:Line | Topic | Testimony Summary | Exhibits Referenced |\n|---|---|---|---|\n| [12:4-13:8] | [TOPIC] | [SUMMARY] | [EXHIBIT #] |\n\n## Follow-Up Items\n- [ITEM TO VERIFY AGAINST CERTIFIED TRANSCRIPT]\n\n## Attorney Review Checklist\n- [ ] A paralegal or attorney opens each cited page and line and checks it against the certified transcript."
     },
     {
       "slug": "find-contradictions-in-record",
@@ -982,7 +987,8 @@
         "litigation",
         "criminal-defense"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Case Record Inconsistency Log (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Case:** [CASE CAPTION, FICTIONAL]\n- **Documents reviewed:** [LIST]\n\n| # | Statement A | Source A | Statement B | Source B | Why they may conflict | Attorney verified? |\n|---|---|---|---|---|---|---|\n| 1 | [QUOTE] | [DOC, PAGE] | [QUOTE] | [DOC, PAGE] | [EXPLANATION] | [ ] |\n| 2 | [QUOTE] | [DOC, PAGE] | [QUOTE] | [DOC, PAGE] | [EXPLANATION] | [ ] |\n\n## Items that could not be checked\n- [ITEM AND WHY]\n\n## Attorney Review Checklist\n- [ ] The attorney verifies each cited conflict in the source documents before using it."
     },
     {
       "slug": "draft-discovery-responses",
@@ -1015,7 +1021,8 @@
       "practice_areas": [
         "litigation"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Discovery Responses Shell (Draft, Not for Service)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Case:** [CASE CAPTION, FICTIONAL]\n- **Set:** [e.g. Special Interrogatories, Set One]\n- **Propounding party:** [PARTY, e.g. Northwind Supply]\n- **Responding party:** [PARTY, e.g. Bluefield Logistics]\n\n## Response [NUMBER]\n**Request:** [TEXT OF REQUEST]\n\n**Response:** [OBJECTIONS, IF ANY, WITH GROUNDS] [SUBSTANTIVE RESPONSE BASED ON FACTS THE CLIENT CONFIRMED]\n\n**Client confirmed facts:** [YES / NO]  **Verified by responding party:** [ ]\n\n## Response [NUMBER]\n**Request:** [TEXT OF REQUEST]\n\n**Response:** [DRAFT]\n\n## Verification\n[VERIFICATION BLOCK FOR THE RESPONDING PARTY, PER APPLICABLE RULES]\n\n## Attorney Review Checklist\n- [ ] The signing attorney verifies each response and objection and the client verifies facts before service; the signature certifies a reasonable inquiry."
     },
     {
       "slug": "medical-record-chronology",
@@ -1049,7 +1056,7 @@
         "litigation"
       ],
       "jurisdiction": "US-General",
-      "output_template": "# Medical Record Chronology (Draft for Review)\n\n| Date | Provider / Facility | Event / Treatment | Diagnosis / Findings | Billing Amount | Source Page |\n|---|---|---|---|---|---|\n| [YYYY-MM-DD] | [PROVIDER] | [TREATMENT] | [FINDINGS] | [AMOUNT] | [BATES / PAGE] |\n\n## Gaps in Treatment or Missing Records\n- [GAP OR MISSING RECORD]\n\n*Verify all dates, amounts and page citations against original records.*"
+      "output_template": "# Medical Record Chronology (Draft for Review)\n\n| Date | Provider / Facility | Event / Treatment | Diagnosis / Findings | Billing Amount | Source Page |\n|---|---|---|---|---|---|\n| [YYYY-MM-DD] | [PROVIDER] | [TREATMENT] | [FINDINGS] | [AMOUNT] | [BATES / PAGE] |\n\n## Gaps in Treatment or Missing Records\n- [GAP OR MISSING RECORD]\n\n*Verify all dates, amounts and page citations against original records.*\n\n## Attorney Review Checklist\n- [ ] A paralegal checks each entry against the cited page; the attorney confirms the tool meets the firm's confidentiality standard for health records."
     },
     {
       "slug": "demand-letter-first-draft",
@@ -1084,7 +1091,7 @@
         "litigation"
       ],
       "jurisdiction": "US-General",
-      "output_template": "# Demand Letter Outline (Attorney Review Required)\n\n- **Claimant:** [FICTIONAL CLAIMANT]\n- **Date of Loss:** [YYYY-MM-DD]\n- **Insurer / Adjuster:** [ADJUSTER NAME]\n\n## 1. Liability Summary\n[FACTS SUPPORTED BY RECORD]\n\n## 2. Injuries & Treatment Summary\n[CITED TO MEDICAL CHRONOLOGY]\n\n## 3. Itemized Specials\n| Provider / Category | Amount | Source |\n|---|---|---|\n| [PROVIDER] | [$AMOUNT] | [BILL / PAGE] |\n\n## 4. Settlement Demand\n[ATTORNEY TO INSERT FIGURE AND DEADLINE]"
+      "output_template": "# Demand Letter Outline (Attorney Review Required)\n\n- **Claimant:** [FICTIONAL CLAIMANT]\n- **Date of Loss:** [YYYY-MM-DD]\n- **Insurer / Adjuster:** [ADJUSTER NAME]\n\n## 1. Liability Summary\n[FACTS SUPPORTED BY RECORD]\n\n## 2. Injuries & Treatment Summary\n[CITED TO MEDICAL CHRONOLOGY]\n\n## 3. Itemized Specials\n| Provider / Category | Amount | Source |\n|---|---|---|\n| [PROVIDER] | [$AMOUNT] | [BILL / PAGE] |\n\n## 4. Settlement Demand\n[ATTORNEY TO INSERT FIGURE AND DEADLINE]\n\n## Attorney Review Checklist\n- [ ] The attorney verifies facts, damages math and legal basis, and approves before it is sent."
     },
     {
       "slug": "first-pass-document-review",
@@ -1272,7 +1279,7 @@
         "firm-wide"
       ],
       "jurisdiction": "US-General",
-      "output_template": "# Weekly Caseload Status Table\n\n| Matter ID | Client (Code) | Stage | Next Milestone | Owner | Blocker |\n|---|---|---|---|---|---|\n| [MATTER-01] | [CLIENT CODE] | [STAGE] | [DATE + ACTION] | [ATTORNEY/STAFF] | [NONE / BLOCKER] |"
+      "output_template": "# Weekly Caseload Status Table\n\n| Matter ID | Client (Code) | Stage | Next Milestone | Owner | Blocker |\n|---|---|---|---|---|---|\n| [MATTER-01] | [CLIENT CODE] | [STAGE] | [DATE + ACTION] | [ATTORNEY/STAFF] | [NONE / BLOCKER] |\n\n## Attorney Review Checklist\n- [ ] The case manager checks stalled cases against the case management system before the report is used."
     },
     {
       "slug": "contract-risk-review",
@@ -1306,7 +1313,7 @@
         "real-estate"
       ],
       "jurisdiction": "US-General",
-      "output_template": "# Contract Clause Review Matrix (Attorney Review Required)\n\n| Section | Clause Topic | Current Text Summary | Risk Flag | Suggested Fallback Position |\n|---|---|---|---|---|\n| [\u00a7 8.1] | [INDEMNITY / LIABILITY] | [SUMMARY] | [HIGH / MEDIUM / LOW] | [FALLBACK LANGUAGE] |\n\n## Missing Standard Clauses\n- [CLAUSE NAME]"
+      "output_template": "# Contract Clause Review Matrix (Attorney Review Required)\n\n| Section | Clause Topic | Current Text Summary | Risk Flag | Suggested Fallback Position |\n|---|---|---|---|---|\n| [\u00a7 8.1] | [INDEMNITY / LIABILITY] | [SUMMARY] | [HIGH / MEDIUM / LOW] | [FALLBACK LANGUAGE] |\n\n## Missing Standard Clauses\n- [CLAUSE NAME]\n\n## Attorney Review Checklist\n- [ ] The attorney confirms each flagged clause and the advice given to the client."
     },
     {
       "slug": "contract-first-draft-from-playbook",
@@ -1520,7 +1527,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Legal Research First-Pass Memo (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Question:** [RESEARCH QUESTION]\n- **Jurisdiction:** [STATE / FEDERAL]\n- **Date:** [YYYY-MM-DD]\n\n## Short answer (draft)\n[DRAFT ANSWER, TO BE VERIFIED]\n\n## Authorities found\n| Authority | Citation | Proposition | Quoted text | Source link | Verified in citator? |\n|---|---|---|---|---|---|\n| [CASE / STATUTE] | [CITATION] | [PROPOSITION] | [QUOTE] | [URL] | [ ] |\n\n## Open questions\n- [QUESTION]\n\n## Not found\n- [WHAT WAS SEARCHED AND NOT FOUND]\n\n## Attorney Review Checklist\n- [ ] The attorney reads each authority in full and runs it through a citator before relying on it."
     },
     {
       "slug": "cited-background-research",
@@ -1549,7 +1557,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Cited Background Research Table (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Topic:** [TOPIC]\n- **Prepared:** [YYYY-MM-DD]\n\n| # | Claim | Source title | Publisher | URL | Date checked | Quote supporting the claim |\n|---|---|---|---|---|---|---|\n| 1 | [CLAIM] | [TITLE] | [PUBLISHER] | [URL] | [YYYY-MM-DD] | [QUOTE] |\n\n## Claims with no source found\n- [CLAIM]\n\n## Attorney Review Checklist\n- [ ] The researcher opens each cited source before any fact goes into work product."
     },
     {
       "slug": "compare-westlaw-lexis-ai",
@@ -1730,7 +1739,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Draft Time Entries from Recorded Activity\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Timekeeper:** [NAME]\n- **Period:** [DATE RANGE]\n\n| Date | Matter | Activity recorded | Draft entry narrative | Draft time | Timekeeper confirmed time? |\n|---|---|---|---|---|---|\n| [YYYY-MM-DD] | [MATTER] | [EMAIL / CALL / DOCUMENT] | [NARRATIVE] | [H.H] | [ ] |\n\n## Entries needing a question\n- [ENTRY]: [WHAT IS UNCLEAR]\n\n## Attorney Review Checklist\n- [ ] The timekeeper confirms each entry reflects time actually spent before it is billed."
     },
     {
       "slug": "pre-bill-actual-time-check",
@@ -1761,7 +1771,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "CA-Specific"
+      "jurisdiction": "CA-Specific",
+      "output_template": "# Pre-Bill Review for Time Actually Spent\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Pre-bill:** [NUMBER]\n- **Matter:** [MATTER]\n- **Period:** [DATE RANGE]\n\n| Entry | Timekeeper | Date | Hours | Flag | Reason for flag | Billing attorney decision |\n|---|---|---|---|---|---|---|\n| [ID] | [NAME] | [DATE] | [H.H] | [DUPLICATE / VAGUE / BLOCK BILLING / OTHER] | [REASON] | [KEEP / EDIT / REMOVE] |\n\n## Attorney Review Checklist\n- [ ] The billing attorney decides each flagged entry before the invoice goes out."
     },
     {
       "slug": "classify-ai-costs-on-invoices",
@@ -1914,7 +1925,7 @@
         "firm-wide"
       ],
       "jurisdiction": "US-General",
-      "output_template": "# Weekly Law Firm KPI Snapshot\n\n| Metric | This Week | Last Week | Target | Source System |\n|---|---|---|---|---|\n| New Leads | [N] | [N] | [N] | [CRM] |\n| Consultations Booked | [N] | [N] | [N] | [CRM] |\n| Signed Matters | [N] | [N] | [N] | [PM SYSTEM] |\n| Median Speed to Lead | [MIN] | [MIN] | [MIN] | [CALL LOG] |"
+      "output_template": "# Weekly Law Firm KPI Snapshot\n\n| Metric | This Week | Last Week | Target | Source System |\n|---|---|---|---|---|\n| New Leads | [N] | [N] | [N] | [CRM] |\n| Consultations Booked | [N] | [N] | [N] | [CRM] |\n| Signed Matters | [N] | [N] | [N] | [PM SYSTEM] |\n| Median Speed to Lead | [MIN] | [MIN] | [MIN] | [CALL LOG] |\n\n## Attorney Review Checklist\n- [ ] The owner checks each number against its source system once before trusting the dashboard."
     },
     {
       "slug": "move-trust-account-funds",
@@ -1975,7 +1986,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Firm llms.txt File (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Firm website:** [https://EXAMPLE-FIRM-SITE]\n- **Last reviewed:** [YYYY-MM-DD]\n\n```markdown\n# [FIRM NAME]\n\n> [ONE OR TWO FACTUAL SENTENCES: PRACTICE AREAS AND OFFICE LOCATION]\n\nThis file lists public pages on this site.\n\n## Practice areas\n- [Practice area page]([URL]): [FACTUAL DESCRIPTION]\n\n## Attorneys\n- [Attorney name]([URL]): [ADMISSIONS AND FACTUAL BACKGROUND]\n\n## Contact\n- [Contact page]([URL])\n\n## Optional\n- [Privacy policy]([URL])\n```\n\n## Attorney Review Checklist\n- [ ] An attorney reviews it under Rules 7.1-7.5 like any other public communication before it is published.\n- [ ] Each statement matches the live website, and no description claims results or comparisons that cannot be verified."
     },
     {
       "slug": "ai-seo-page-review",
@@ -2236,7 +2248,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "CA-Specific"
+      "jurisdiction": "CA-Specific",
+      "output_template": "# Ad and Website Copy Review Log (California Rules 7.1-7.5)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Page or ad:** [URL / AD NAME]\n- **Reviewed:** [YYYY-MM-DD]\n- **Reviewer:** [NAME]\n\n| # | Text quoted | Rule to check | Issue found | Suggested edit | Attorney decision |\n|---|---|---|---|---|---|\n| 1 | [QUOTE] | [7.1 / 7.2 / 7.3 / 7.4 / 7.5] | [ISSUE, OR \"NONE\"] | [EDIT] | [KEEP / EDIT / REMOVE] |\n\n## Items to look for\n- [ ] Statements that could be false or misleading (7.1)\n- [ ] Required name and address of the responsible lawyer or firm (7.2)\n- [ ] Solicitation limits (7.3)\n- [ ] Claims about fields of practice or certification (7.4)\n- [ ] Firm name and trade name rules (7.5)\n\n## Attorney Review Checklist\n- [ ] An attorney makes the final call on each flag before publishing."
     },
     {
       "slug": "morning-briefing",
@@ -2332,7 +2345,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Meeting Prep Brief (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Meeting:** [TITLE]\n- **Date / time:** [YYYY-MM-DD, TIME]\n- **Attendees:** [NAMES]\n\n## Purpose\n[ONE SENTENCE]\n\n## Background\n- [FACT] ([SOURCE])\n\n## Numbers to know\n| Item | Value | Source |\n|---|---|---|\n| [ITEM] | [VALUE] | [SOURCE] |\n\n## Open questions\n- [QUESTION]\n\n## Decisions needed\n- [DECISION]\n\n## Attorney Review Checklist\n- [ ] The person attending checks the numbers in the brief against their sources."
     },
     {
       "slug": "meeting-notes-to-actions",
@@ -2365,7 +2379,7 @@
         "firm-wide"
       ],
       "jurisdiction": "US-General",
-      "output_template": "# Meeting Decisions & Action Items\n\n- **Meeting:** [MEETING NAME]\n- **Date:** [YYYY-MM-DD]\n\n## Decisions Made\n- [DECISION 1]\n\n## Action Items\n| Action | Owner | Due Date | Verification Check |\n|---|---|---|---|\n| [ACTION] | [OWNER] | [YYYY-MM-DD] | [HOW COMPLETION IS VERIFIED] |"
+      "output_template": "# Meeting Decisions & Action Items\n\n- **Meeting:** [MEETING NAME]\n- **Date:** [YYYY-MM-DD]\n\n## Decisions Made\n- [DECISION 1]\n\n## Action Items\n| Action | Owner | Due Date | Verification Check |\n|---|---|---|---|\n| [ACTION] | [OWNER] | [YYYY-MM-DD] | [HOW COMPLETION IS VERIFIED] |\n\n## Attorney Review Checklist\n- [ ] The meeting owner approves the action list before any action is taken or message sent."
     },
     {
       "slug": "check-what-was-promised",
@@ -2428,7 +2442,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Handoff Brief (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Matter / project:** [NAME]\n- **From:** [NAME]\n- **To:** [NAME]\n- **Handoff date:** [YYYY-MM-DD]\n\n## Status in one paragraph\n[WHERE THINGS STAND]\n\n## Open tasks\n| Task | Owner | Due | Status |\n|---|---|---|---|\n| [TASK] | [NAME] | [DATE] | [STATUS] |\n\n## Upcoming dates\n- [DATE]: [EVENT]\n\n## Waiting on others\n- [PERSON]: [WHAT]\n\n## Where files are\n- [LOCATION / FOLDER]\n\n## Watch-outs\n- [NOTE]\n\n## Attorney Review Checklist\n- [ ] The person handing off reads it and confirms nothing is missing."
     },
     {
       "slug": "process-to-sop",
@@ -2462,7 +2477,7 @@
         "firm-wide"
       ],
       "jurisdiction": "US-General",
-      "output_template": "# Standard Operating Procedure: [PROCESS NAME]\n\n- **Owner:** [ROLE]\n- **Last Reviewed:** [YYYY-MM-DD]\n- **Trigger:** [WHAT STARTS THIS PROCESS]\n\n## Steps\n1. [STEP 1]\n2. [STEP 2]\n3. [STEP 3]\n\n## Human Review Gate\n- [WHO CHECKS WHAT BEFORE COMPLETION]\n\n## Exceptions\n- [WHEN TO ESCALATE TO AN ATTORNEY]"
+      "output_template": "# Standard Operating Procedure: [PROCESS NAME]\n\n- **Owner:** [ROLE]\n- **Last Reviewed:** [YYYY-MM-DD]\n- **Trigger:** [WHAT STARTS THIS PROCESS]\n\n## Steps\n1. [STEP 1]\n2. [STEP 2]\n3. [STEP 3]\n\n## Human Review Gate\n- [WHO CHECKS WHAT BEFORE COMPLETION]\n\n## Exceptions\n- [WHEN TO ESCALATE TO AN ATTORNEY]\n\n## Attorney Review Checklist\n- [ ] The person who performs the task corrects the draft and a manager approves it."
     },
     {
       "slug": "audit-and-fix-a-process",
@@ -2524,7 +2539,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# AI Work Verification Report (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Output checked:** [DOCUMENT / FILE]\n- **Task:** [TASK]\n- **Checked:** [YYYY-MM-DD]\n\n| # | Claim or item in the output | Source to check against | Found? | Matches? | Note |\n|---|---|---|---|---|---|\n| 1 | [CLAIM] | [SOURCE, PAGE] | [YES / NO] | [YES / NO] | [NOTE] |\n| 2 | [CITATION] | [OFFICIAL SOURCE / CITATOR] | [YES / NO] | [YES / NO] | [NOTE] |\n\n## Missing items\n- [SOMETHING THE OUTPUT SHOULD HAVE INCLUDED]\n\n## Result\n- Ready for use / needs edits / do not use: [RESULT]\n\n## Attorney Review Checklist\n- [ ] The person relying on the work reads the verification report before using the output."
     },
     {
       "slug": "spec-before-you-build",
@@ -2555,7 +2571,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Internal Tool Spec (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Tool:** [TOOL NAME]\n- **Requested by:** [ROLE]\n- **Date:** [YYYY-MM-DD]\n\n## Problem\n[WHAT IS SLOW OR ERROR-PRONE TODAY]\n\n## Users\n- [ROLE]\n\n## Must do\n1. [REQUIREMENT]\n\n## Must not do\n- [e.g. SEND ANYTHING TO CLIENTS WITHOUT APPROVAL]\n\n## Data\n- Data used: [TYPE]  Confidential? [YES / NO]\n- Where it is stored: [LOCATION]\n\n## Acceptance tests (fictional data)\n| Test | Input | Expected result |\n|---|---|---|\n| 1 | [FICTIONAL INPUT] | [RESULT] |\n\n## Human review step\n[WHO APPROVES OUTPUT]\n\n## Attorney Review Checklist\n- [ ] The owner approves the spec before building and tests the result with fictional data."
     },
     {
       "slug": "connect-ai-to-clio",
@@ -2830,7 +2847,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Options Comparison (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Decision:** [DECISION]\n- **Owner:** [ROLE]\n- **Date:** [YYYY-MM-DD]\n\n| Criterion | Weight | Option A: [NAME] | Option B: [NAME] | Option C: [NAME] |\n|---|---|---|---|---|\n| [CRITERION] | [1-5] | [SCORE / NOTE] | [SCORE / NOTE] | [SCORE / NOTE] |\n| Cost | [1-5] | [$] | [$] | [$] |\n\n## Draft recommendation\n[OPTION AND REASON]\n\n## What would change the recommendation\n- [CONDITION]\n\n## Attorney Review Checklist\n- [ ] The owner makes the decision."
     },
     {
       "slug": "choose-next-action",
@@ -2954,7 +2972,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Project Review: Continue, Pause or Stop (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Review date:** [YYYY-MM-DD]\n- **Reviewer:** [ROLE]\n\n| Project | Goal | Progress vs. goal | Cost so far | Draft status | Reason |\n|---|---|---|---|---|---|\n| [PROJECT] | [GOAL] | [STATUS] | [$ / HOURS] | [CONTINUE / PAUSE / STOP] | [REASON] |\n\n## Attorney Review Checklist\n- [ ] The owner decides each project's status."
     },
     {
       "slug": "weekend-bottleneck-review",
@@ -2985,7 +3004,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Monday Brief: One Bottleneck (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Week reviewed:** [DATE RANGE]\n- **Bottleneck:** [STEP / PROCESS]\n\n## The bottleneck\n[WHAT IS SLOWING WORK DOWN]\n\n## Evidence\n| Observation | Source |\n|---|---|\n| [OBSERVATION] | [SOURCE] |\n\n## Options for Monday\n1. [OPTION]\n2. [OPTION]\n\n## Decision needed from owner\n- [DECISION]\n\n## Attorney Review Checklist\n- [ ] The owner reads the brief and decides on Monday."
     },
     {
       "slug": "learn-from-documented-examples",
@@ -3255,7 +3275,8 @@
         "firm-wide",
         "employment"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Job Post (Draft, Not Posted)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Role:** [ROLE TITLE]\n- **Location / remote:** [LOCATION]\n- **Pay range:** [RANGE FROM FIRM RECORDS]\n\n**[ROLE TITLE]** at [FIRM NAME]\n\n**About the role**\n[2-3 SENTENCES]\n\n**What you will do**\n- [DUTY]\n\n**What we are looking for**\n- [JOB-RELATED QUALIFICATION]\n\n**Pay and benefits**\n- Pay range: [RANGE]\n- Benefits: [LIST]\n\n**How to apply**\n[APPLICATION INSTRUCTIONS]\n\n## Attorney Review Checklist\n- [ ] The hiring manager checks duties and pay range against firm records and employment law requirements before posting."
     },
     {
       "slug": "screen-resumes-against-criteria",
@@ -3313,7 +3334,8 @@
         "firm-wide",
         "employment"
       ],
-      "jurisdiction": "US-General"
+      "jurisdiction": "US-General",
+      "output_template": "# Structured Interview Guide (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Role:** [ROLE TITLE]\n- **Interview round:** [1 / 2 / 3]\n\n| # | Question | Competency | What a strong answer includes | Score (1-5) | Notes |\n|---|---|---|---|---|---|\n| 1 | [JOB-RELATED QUESTION] | [COMPETENCY] | [CRITERIA] | [ ] | [NOTE] |\n| 2 | [JOB-RELATED QUESTION] | [COMPETENCY] | [CRITERIA] | [ ] | [NOTE] |\n\nAsk each candidate the same core questions in the same order.\n\n## Attorney Review Checklist\n- [ ] The hiring manager approves the questions and scoring guide before interviews."
     },
     {
       "slug": "team-review-against-evidence",
@@ -3375,7 +3397,7 @@
         "firm-wide"
       ],
       "jurisdiction": "CA-Specific",
-      "output_template": "# Firm AI Use Policy (Draft for Managing Partner Approval)\n\n- **Effective Date:** [YYYY-MM-DD]\n- **Approved Tools:** [LIST APPROVED PLANS WITH ZERO-TRAINING TERMS]\n- **Prohibited Inputs:** [NO UNAPPROVED CLIENT DATA ON CONSUMER PLANS]\n- **Human Review Rule:** A licensed attorney reviews all legal work product, citations and client communications before use.\n- **Disclosure & Court Rules:** Check client guidelines and court standing orders before filing.\n- **Training Schedule:** [QUARTERLY / ANNUAL REVIEW]"
+      "output_template": "# Firm AI Use Policy (Draft for Managing Partner Approval)\n\n- **Effective Date:** [YYYY-MM-DD]\n- **Approved Tools:** [LIST APPROVED PLANS WITH ZERO-TRAINING TERMS]\n- **Prohibited Inputs:** [NO UNAPPROVED CLIENT DATA ON CONSUMER PLANS]\n- **Human Review Rule:** A licensed attorney reviews all legal work product, citations and client communications before use.\n- **Disclosure & Court Rules:** Check client guidelines and court standing orders before filing.\n- **Training Schedule:** [QUARTERLY / ANNUAL REVIEW]\n\n## Attorney Review Checklist\n- [ ] The managing attorney adopts the final policy and reviews it when tools change."
     },
     {
       "slug": "vendor-security-questions",
@@ -3404,7 +3426,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "ABA-Model"
+      "jurisdiction": "ABA-Model",
+      "output_template": "# AI Vendor Security Questionnaire\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Vendor:** [VENDOR NAME]\n- **Product / plan:** [PRODUCT AND PLAN]\n- **Sent:** [YYYY-MM-DD]\n\n| # | Question | Vendor answer | Link to terms or policy | Reviewed? |\n|---|---|---|---|---|\n| 1 | Is customer input used to train models on this plan? | [ANSWER] | [URL] | [ ] |\n| 2 | How long are prompts and outputs kept, and can we delete them? | [ANSWER] | [URL] | [ ] |\n| 3 | Where is data stored and processed? | [ANSWER] | [URL] | [ ] |\n| 4 | Is data encrypted in transit and at rest? | [ANSWER] | [URL] | [ ] |\n| 5 | Who at the vendor can access our data, and is access logged? | [ANSWER] | [URL] | [ ] |\n| 6 | Will you notify us of a security incident, and how fast? | [ANSWER] | [URL] | [ ] |\n| 7 | Do you hold current third-party security reports we can review? | [ANSWER] | [URL] | [ ] |\n| 8 | What happens to our data when the contract ends? | [ANSWER] | [URL] | [ ] |\n\n## Attorney Review Checklist\n- [ ] An attorney reviews the answers and the vendor's terms before any client data is used."
     },
     {
       "slug": "ethical-wall-check-for-ai",
@@ -3491,7 +3514,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "CA-Specific"
+      "jurisdiction": "CA-Specific",
+      "output_template": "# Staff AI Training Plan (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Period:** [QUARTER / YEAR]\n- **Audience:** [LAWYERS / PARALEGALS / ALL STAFF]\n\n| Session | Topic | Who attends | Date | Materials | Completed? |\n|---|---|---|---|---|---|\n| 1 | Firm AI policy and approved tools | [GROUP] | [DATE] | [LINK] | [ ] |\n| 2 | Confidentiality: what may go into an AI tool | [GROUP] | [DATE] | [LINK] | [ ] |\n| 3 | Checking AI output, including citations | [GROUP] | [DATE] | [LINK] | [ ] |\n| 4 | What to do if something goes wrong | [GROUP] | [DATE] | [LINK] | [ ] |\n\n## Completion log\n| Staff member | Session | Date completed |\n|---|---|---|\n| [NAME] | [SESSION] | [DATE] |\n\n## Attorney Review Checklist\n- [ ] A supervising attorney approves the training content and tracks completion."
     },
     {
       "slug": "reassess-ai-after-model-change",
@@ -3609,7 +3633,8 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "CA-Specific"
+      "jurisdiction": "CA-Specific",
+      "output_template": "# Confidentiality Check Before Entering Client Information\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Task:** [TASK]\n- **Tool and plan:** [TOOL, PLAN]\n- **Matter:** [MATTER NUMBER OR FICTIONAL ID]\n\n| Question | Answer | Evidence |\n|---|---|---|\n| What client information would be entered? | [DESCRIPTION] | [NOTE] |\n| Can the task be done with anonymized or fictional data? | [YES / NO] | [NOTE] |\n| Does the plan's terms say inputs are used for training? | [YES / NO / UNCLEAR] | [URL, DATE CHECKED] |\n| Does the client or a protective order limit outside tools? | [YES / NO] | [ENGAGEMENT LETTER / ORDER] |\n| Who else can see the tool's history or shared workspace? | [LIST] | [SETTING] |\n\n## Decision (attorney fills in)\n- Use as is / anonymize first / do not use: [DECISION]\n- Informed client consent needed: [YES / NO]\n\n## Attorney Review Checklist\n- [ ] The responsible attorney decides whether client information may be used and whether informed consent is needed."
     },
     {
       "slug": "limit-agent-access-scope",
@@ -3830,7 +3855,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-hiring-for-law-firms",
-      "output_template": "# 30-60-90 Day Onboarding Plan: [ROLE]\n\n## Days 1-30: Foundations & Policy\n- [ ] Complete confidentiality and firm AI policy review\n- [ ] Shadow [WORKFLOW]\n\n## Days 31-60: Supervised Execution\n- [ ] Handle [TASKS] with supervisor sign-off\n\n## Days 61-90: Independent Rhythm\n- [ ] Meet [MEASURABLE MILESTONE]"
+      "output_template": "# 30-60-90 Day Onboarding Plan: [ROLE]\n\n## Days 1-30: Foundations & Policy\n- [ ] Complete confidentiality and firm AI policy review\n- [ ] Shadow [WORKFLOW]\n\n## Days 31-60: Supervised Execution\n- [ ] Handle [TASKS] with supervisor sign-off\n\n## Days 61-90: Independent Rhythm\n- [ ] Meet [MEASURABLE MILESTONE]\n\n## Attorney Review Checklist\n- [ ] Hiring manager and office manager review the checklist against firm systems and access permissions before the start date."
     },
     {
       "slug": "draft-work-sample-hiring-test",
@@ -3863,7 +3888,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-hiring-for-law-firms",
-      "output_template": "# Candidate Work-Sample Test: [ROLE]\n\n- **Time Limit:** [30 MINUTES]\n- **Scenario (Fictional):** [FACT PATTERN]\n\n## Scoring Rubric (1-5)\n| Criterion | 1 (Needs Work) | 3 (Meets Bar) | 5 (Strong) |\n|---|---|---|---|\n| [CRITERION] | [DESC] | [DESC] | [DESC] |"
+      "output_template": "# Candidate Work-Sample Test: [ROLE]\n\n- **Time Limit:** [30 MINUTES]\n- **Scenario (Fictional):** [FACT PATTERN]\n\n## Scoring Rubric (1-5)\n| Criterion | 1 (Needs Work) | 3 (Meets Bar) | 5 (Strong) |\n|---|---|---|---|\n| [CRITERION] | [DESC] | [DESC] | [DESC] |\n\n## Attorney Review Checklist\n- [ ] Hiring manager and employment counsel review the test for job relevance and bias before sending it to any applicant."
     },
     {
       "slug": "summarize-panel-interview-scorecards",
@@ -3895,7 +3920,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-hiring-for-law-firms",
-      "output_template": "# Panel Interview Summary (No Automated Ranking)\n\n| Candidate Code | Rubric Area | Strengths Noted | Open Questions |\n|---|---|---|---|\n| [CODE] | [AREA] | [NOTES] | [QUESTIONS] |"
+      "output_template": "# Panel Interview Summary (No Automated Ranking)\n\n| Candidate Code | Rubric Area | Strengths Noted | Open Questions |\n|---|---|---|---|\n| [CODE] | [AREA] | [NOTES] | [QUESTIONS] |\n\n## Attorney Review Checklist\n- [ ] Hiring manager checks each summary line against original scorecards and makes the hiring decision with human judgment."
     },
     {
       "slug": "draft-reference-check-questions",
@@ -3927,7 +3952,8 @@
         "employment"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-hiring-for-law-firms"
+      "related_guide": "https://ai.tovlaw.com/ai-hiring-for-law-firms",
+      "output_template": "# Reference Check Questions (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Candidate:** [CANDIDATE ID, FICTIONAL]\n- **Role:** [ROLE TITLE]\n\n1. In what capacity did you work with the candidate, and for how long?\n2. [ROLE-SPECIFIC QUESTION ABOUT JOB DUTIES]\n3. [ROLE-SPECIFIC QUESTION ABOUT WORK QUALITY]\n4. [ROLE-SPECIFIC QUESTION ABOUT RELIABILITY]\n5. Is there anything else about the candidate's work that would help us?\n\nRecord answers as stated; do not ask about protected characteristics.\n\n## Attorney Review Checklist\n- [ ] Hiring manager reviews and removes any question that could touch protected characteristics before calling references."
     },
     {
       "slug": "draft-role-scorecard-kpis",
@@ -3960,7 +3986,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-hiring-for-law-firms",
-      "output_template": "# Role Scorecard: [ROLE TITLE]\n\n- **Reports To:** [MANAGER]\n- **Mission:** [ONE-SENTENCE MISSION]\n\n## Core Outcomes\n1. [OUTCOME 1]\n2. [OUTCOME 2]\n\n## Weekly Metrics\n- [METRIC]: [TARGET]"
+      "output_template": "# Role Scorecard: [ROLE TITLE]\n\n- **Reports To:** [MANAGER]\n- **Mission:** [ONE-SENTENCE MISSION]\n\n## Core Outcomes\n1. [OUTCOME 1]\n2. [OUTCOME 2]\n\n## Weekly Metrics\n- [METRIC]: [TARGET]\n\n## Attorney Review Checklist\n- [ ] Managing partner approves the role scorecard and confirms compensation and duties align with firm structure."
     },
     {
       "slug": "draft-employee-handbook-ai-addendum",
@@ -4026,7 +4052,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-sops-for-law-firms",
-      "output_template": "# Staff Offboarding Checklist\n\n- **Role:** [ROLE]\n- **Last Day:** [YYYY-MM-DD]\n\n## Access Revocation\n- [ ] Google Workspace / Email\n- [ ] Practice Management ([SYSTEM])\n- [ ] Paid AI Accounts ([TOOLS])\n- [ ] Shared Drives & Slack\n\n## Matter Handoff\n- [ ] Reassign open tasks and deadlines"
+      "output_template": "# Staff Offboarding Checklist\n\n- **Role:** [ROLE]\n- **Last Day:** [YYYY-MM-DD]\n\n## Access Revocation\n- [ ] Google Workspace / Email\n- [ ] Practice Management ([SYSTEM])\n- [ ] Paid AI Accounts ([TOOLS])\n- [ ] Shared Drives & Slack\n\n## Matter Handoff\n- [ ] Reassign open tasks and deadlines\n\n## Attorney Review Checklist\n- [ ] Office manager and IT administrator verify each account revocation and matter reassignment on the departure date."
     },
     {
       "slug": "structure-quarterly-1on1-prep",
@@ -4092,7 +4118,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-contract-review",
-      "output_template": "# NDA Redline Summary (Attorney Review Required)\n\n| Section | Counterparty Text | Playbook Rule | Proposed Redline | Comment for Counterparty |\n|---|---|---|---|---|\n| [\u00a7 3] | [TERM] | [RULE] | [REDLINE] | [COMMENT] |"
+      "output_template": "# NDA Redline Summary (Attorney Review Required)\n\n| Section | Counterparty Text | Playbook Rule | Proposed Redline | Comment for Counterparty |\n|---|---|---|---|---|\n| [\u00a7 3] | [TERM] | [RULE] | [REDLINE] | [COMMENT] |\n\n## Attorney Review Checklist\n- [ ] Supervising attorney reviews each proposed redline and comment before returning the document to opposing counsel."
     },
     {
       "slug": "summarize-commercial-lease-abstract",
@@ -4127,7 +4153,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-contract-review",
-      "output_template": "# Commercial Lease Abstract (Verify Against Executed Lease)\n\n| Field | Value | Lease Section |\n|---|---|---|\n| Premises | [ADDRESS] | [\u00a7] |\n| Commencement / Expiration | [DATES] | [\u00a7] |\n| Base Rent & Escalation | [AMOUNT] | [\u00a7] |\n| Renewal Option Deadline | [DATE] | [\u00a7] |\n| Notice Address | [ADDRESS] | [\u00a7] |"
+      "output_template": "# Commercial Lease Abstract (Verify Against Executed Lease)\n\n| Field | Value | Lease Section |\n|---|---|---|\n| Premises | [ADDRESS] | [\u00a7] |\n| Commencement / Expiration | [DATES] | [\u00a7] |\n| Base Rent & Escalation | [AMOUNT] | [\u00a7] |\n| Renewal Option Deadline | [DATE] | [\u00a7] |\n| Notice Address | [ADDRESS] | [\u00a7] |\n\n## Attorney Review Checklist\n- [ ] Real estate attorney verifies all dates, rent figures and notice deadlines against the executed lease before relying on the abstract."
     },
     {
       "slug": "compare-two-contract-versions",
@@ -4161,7 +4187,8 @@
         "real-estate"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-contract-review"
+      "related_guide": "https://ai.tovlaw.com/ai-contract-review",
+      "output_template": "# Contract Version Comparison Log (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Contract:** [TITLE, FICTIONAL PARTIES e.g. Northwind Supply and Bluefield Logistics]\n- **Version A:** [DATE / LABEL]\n- **Version B:** [DATE / LABEL]\n\n| # | Section | Version A text | Version B text | Change type | Material? | Attorney checked against redline? |\n|---|---|---|---|---|---|---|\n| 1 | [SECTION] | [TEXT] | [TEXT] | [ADDED / DELETED / REWORDED] | [YES / NO] | [ ] |\n\n## Changes the comparison may have missed\n- [NOTE ANY SECTION TO RECHECK IN THE WORD-PROCESSOR REDLINE]\n\n## Attorney Review Checklist\n- [ ] Attorney verifies each flagged change against a standard word-processor redline so subtle wording shifts are not missed."
     },
     {
       "slug": "draft-engagement-letter-scope-clause",
@@ -4195,7 +4222,8 @@
         "corporate-business"
       ],
       "jurisdiction": "CA-Specific",
-      "related_guide": "https://ai.tovlaw.com/ai-contract-drafting-tools"
+      "related_guide": "https://ai.tovlaw.com/ai-contract-drafting-tools",
+      "output_template": "# Scope of Representation Clause (Plain-English Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Client:** [CLIENT NAME, e.g. Jordan Example]\n- **Matter:** [MATTER DESCRIPTION]\n\n**Scope of our work.** We will represent you in [MATTER DESCRIPTION]. Our work includes [LIST OF INCLUDED TASKS].\n\n**Not included.** Our work does not include [LIST, e.g. APPEALS, RELATED MATTERS], unless we agree in writing to take that on.\n\n**Your responsibilities.** You agree to [e.g. GIVE US ACCURATE INFORMATION AND DOCUMENTS PROMPTLY].\n\n**Fees.** [FEE TERMS FROM THE FIRM'S APPROVED ENGAGEMENT LETTER]\n\n**Ending the representation.** [TERMS FROM THE FIRM'S APPROVED ENGAGEMENT LETTER]\n\n## Attorney Review Checklist\n- [ ] Attorney reviews and finalizes the entire engagement letter, fee structure and state-bar required disclosures before sending to the client."
     },
     {
       "slug": "convert-estate-questionnaire-to-asset-table",
@@ -4227,7 +4255,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-contract-drafting-tools",
-      "output_template": "# Estate Planning Intake Summary (Draft)\n\n## Fiduciaries\n| Role | Primary | Backup |\n|---|---|---|\n| Executor / Trustee | [NAME] | [NAME] |\n\n## Assets\n| Asset | Ownership / Titling | Beneficiary Listed | Notes |\n|---|---|---|---|\n| [ASSET] | [TITLE] | [YES/NO] | [NOTES] |"
+      "output_template": "# Estate Planning Intake Summary (Draft)\n\n## Fiduciaries\n| Role | Primary | Backup |\n|---|---|---|\n| Executor / Trustee | [NAME] | [NAME] |\n\n## Assets\n| Asset | Ownership / Titling | Beneficiary Listed | Notes |\n|---|---|---|---|\n| [ASSET] | [TITLE] | [YES/NO] | [NOTES] |\n\n## Attorney Review Checklist\n- [ ] Estate planning attorney checks each asset title, account type and beneficiary designation against client statements before drafting."
     },
     {
       "slug": "draft-immigration-document-checklist",
@@ -4261,7 +4289,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-legal-writing",
-      "output_template": "# Client Document Checklist (Attorney Verified)\n\n| # | Document | Format / Notes | Certified Translation Needed? | Received |\n|---|---|---|---|---|\n| 1 | [DOCUMENT] | [PDF / COPY] | [YES/NO] | [ ] |"
+      "output_template": "# Client Document Checklist (Attorney Verified)\n\n| # | Document | Format / Notes | Certified Translation Needed? | Received |\n|---|---|---|---|---|\n| 1 | [DOCUMENT] | [PDF / COPY] | [YES/NO] | [ ] |\n\n## Attorney Review Checklist\n- [ ] Immigration attorney verifies the checklist against current USCIS form instructions and the client's specific category before sending."
     },
     {
       "slug": "draft-closing-checklist-from-deal-terms",
@@ -4295,7 +4323,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-contract-drafting-tools",
-      "output_template": "# Closing Checklist: [TRANSACTION NAME]\n\n| # | Deliverable | Responsible Party | Signatories | Status |\n|---|---|---|---|---|\n| 1 | [AGREEMENT / CONSENT] | [BUYER/SELLER COUNSEL] | [PARTIES] | [PENDING] |"
+      "output_template": "# Closing Checklist: [TRANSACTION NAME]\n\n| # | Deliverable | Responsible Party | Signatories | Status |\n|---|---|---|---|---|\n| 1 | [AGREEMENT / CONSENT] | [BUYER/SELLER COUNSEL] | [PARTIES] | [PENDING] |\n\n## Attorney Review Checklist\n- [ ] Corporate attorney reviews the checklist to confirm all statutory filings, third-party consents and deal deliverables are included."
     },
     {
       "slug": "check-defined-terms-and-cross-references",
@@ -4328,7 +4356,8 @@
         "intellectual-property"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-contract-review"
+      "related_guide": "https://ai.tovlaw.com/ai-contract-review",
+      "output_template": "# Defined Terms and Cross-Reference Check Log\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Document:** [TITLE]\n- **Version:** [DATE / LABEL]\n\n## Defined terms\n| Term | Defined in | Used? | Issue |\n|---|---|---|---|\n| [TERM] | [SECTION] | [YES / NO] | [UNDEFINED / UNUSED / INCONSISTENT CAPITALIZATION / NONE] |\n\n## Cross-references\n| Location | Reference | Target exists? | Target correct? |\n|---|---|---|---|\n| [SECTION] | [SECTION X.X] | [YES / NO] | [YES / NO] |\n\n## Attorney Review Checklist\n- [ ] Drafting attorney inspects each flagged term or section reference and edits the master document directly."
     },
     {
       "slug": "draft-ip-license-key-terms-summary",
@@ -4396,7 +4425,8 @@
         "family-law"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-client-communication"
+      "related_guide": "https://ai.tovlaw.com/ai-client-communication",
+      "output_template": "# New-Client Welcome Email (Draft, Do Not Send)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **To:** [CLIENT NAME, e.g. Morgan Fictional]\n- **Matter:** [MATTER TYPE]\n- **Engagement agreement signed:** [YYYY-MM-DD]\n\n**Subject:** Welcome to [FIRM NAME]: next steps for your matter\n\nDear [CLIENT FIRST NAME],\n\nThank you for choosing [FIRM NAME]. Here is what to expect next.\n\n**Your team**\n| Name | Role | Contact |\n|---|---|---|\n| [NAME] | [ATTORNEY / PARALEGAL / CASE MANAGER] | [EMAIL / PHONE] |\n\n**Next steps**\n1. [STEP]\n2. [STEP]\n\n**Documents to send**\n- [ ] [DOCUMENT]\n\n**Client portal:** [PORTAL LINK]\n**How we will keep you updated:** [CADENCE AND CHANNEL]\n\n## Attorney Review Checklist\n- [ ] Assigned attorney or case manager reviews all team names, portal links and expectations before sending to the client."
     },
     {
       "slug": "draft-document-request-followup-client",
@@ -4432,7 +4462,8 @@
         "family-law"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-client-communication"
+      "related_guide": "https://ai.tovlaw.com/ai-client-communication",
+      "output_template": "# Client Follow-Up for Missing Documents (Draft, Do Not Send)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **To:** [CLIENT NAME, e.g. Taylor Demo]\n- **Matter:** [MATTER NUMBER]\n- **Follow-up number:** [1 / 2 / 3]\n\n**Subject:** Documents still needed for [MATTER NAME]\n\nDear [CLIENT FIRST NAME],\n\nThank you for what you have sent so far. Our records show we still need:\n\n| # | Document | Why we need it (plain words) | How to send |\n|---|---|---|---|\n| 1 | [DOCUMENT] | [REASON] | [PORTAL / SECURE UPLOAD] |\n\nPlease send these by [DATE] if you can. If you already sent any of them, please let us know so we can check.\n\n[SENDER NAME]\n\n## Attorney Review Checklist\n- [ ] Case manager or attorney verifies the missing-item list against the case file so the firm never asks for documents already received."
     },
     {
       "slug": "draft-hearing-prep-briefing-client",
@@ -4468,7 +4499,8 @@
         "immigration"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-client-communication"
+      "related_guide": "https://ai.tovlaw.com/ai-client-communication",
+      "output_template": "# Client Hearing Preparation Note (Draft, Do Not Send)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **To:** [CLIENT NAME, e.g. Jordan Example]\n- **Hearing:** [HEARING TYPE]\n- **Date / time:** [YYYY-MM-DD, TIME, TIME ZONE]\n\nDear [CLIENT FIRST NAME],\n\nYour [HEARING TYPE] is scheduled for [DATE] at [TIME].\n\n- **Where:** [COURTROOM / ADDRESS, OR VIDEO LINK]\n- **Arrival time:** [TIME]\n- **What to bring:** [LIST]\n- **What to wear / how to join by video:** [INSTRUCTIONS APPROVED BY ATTORNEY]\n- **Who from our office will be there:** [NAME]\n- **What you may be asked:** [ATTORNEY-APPROVED NOTES]\n\nPlease call [PHONE] with questions before the hearing.\n\n## Attorney Review Checklist\n- [ ] Supervising attorney verifies the date, time, courtroom/Zoom link and substantive instructions before sending to the client."
     },
     {
       "slug": "draft-case-closing-letter",
@@ -4503,7 +4535,8 @@
         "real-estate"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-client-communication"
+      "related_guide": "https://ai.tovlaw.com/ai-client-communication",
+      "output_template": "# Matter Closing and File-Retention Letter (Draft, Do Not Send)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **To:** [CLIENT NAME, e.g. Riley Sample]\n- **Matter:** [MATTER NUMBER]\n- **Closing date:** [YYYY-MM-DD]\n\nDear [CLIENT FIRST NAME],\n\nWe are writing to confirm that our work on [MATTER NAME] is complete as of [DATE].\n\n- **What was done:** [PLAIN SUMMARY]\n- **Original documents available for pickup or return:** [LIST, OR \"NONE\"]\n- **Remaining balance or refund of unused funds, if any:** [AMOUNT FROM LEDGER]\n- **How long we keep the file:** [RETENTION PERIOD SET BY THE FIRM'S POLICY]\n- **What to do if you want a copy of the file:** [PROCESS]\n\nThank you for trusting us with this matter.\n\n[ATTORNEY NAME]\n\n## Attorney Review Checklist\n- [ ] Responsible attorney verifies the matter is fully concluded, no open deadlines remain, and the retention period matches state bar rules before signing."
     },
     {
       "slug": "draft-declination-non-engagement-letter",
@@ -4575,7 +4608,7 @@
       ],
       "jurisdiction": "CA-Specific",
       "related_guide": "https://ai.tovlaw.com/ai-client-communication",
-      "output_template": "# Settlement Offer Breakdown (Attorney Verified)\n\n| Item | Amount | Notes |\n|---|---|---|\n| Gross Offer | [$AMOUNT] | [OFFER DATE] |\n| Attorney Fee | [$AMOUNT] | [PER RETAINER] |\n| Case Costs | [$AMOUNT] | [ITEMIZED] |\n| Liens / Balances | [$AMOUNT] | [SUBJECT TO CONFIRMATION] |\n| **Estimated Net to Client** | **[$AMOUNT]** | **Estimate only** |"
+      "output_template": "# Settlement Offer Breakdown (Attorney Verified)\n\n| Item | Amount | Notes |\n|---|---|---|\n| Gross Offer | [$AMOUNT] | [OFFER DATE] |\n| Attorney Fee | [$AMOUNT] | [PER RETAINER] |\n| Case Costs | [$AMOUNT] | [ITEMIZED] |\n| Liens / Balances | [$AMOUNT] | [SUBJECT TO CONFIRMATION] |\n| **Estimated Net to Client** | **[$AMOUNT]** | **Estimate only** |\n\n## Attorney Review Checklist\n- [ ] Attorney verifies each dollar figure, lien, cost and fee percentage against the retainer agreement and ledger before presenting to the client."
     },
     {
       "slug": "draft-family-law-financial-disclosure-guide",
@@ -4644,7 +4677,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-billing-for-lawyers",
-      "output_template": "# Pre-Bill Guideline Audit\n\n| Entry # | Original Text | Rule Flagged | Suggested Rewrite (Verify Actual Time) |\n|---|---|---|---|\n| [1] | [TEXT] | [BLOCK BILLING / VAGUE] | [REWRITE] |"
+      "output_template": "# Pre-Bill Guideline Audit\n\n| Entry # | Original Text | Rule Flagged | Suggested Rewrite (Verify Actual Time) |\n|---|---|---|---|\n| [1] | [TEXT] | [BLOCK BILLING / VAGUE] | [REWRITE] |\n\n## Attorney Review Checklist\n- [ ] Billing attorney reviews each flagged line item and approves any edits or write-downs before finalizing the bill."
     },
     {
       "slug": "draft-past-due-invoice-reminder",
@@ -4713,7 +4746,8 @@
         "litigation"
       ],
       "jurisdiction": "CA-Specific",
-      "related_guide": "https://ai.tovlaw.com/ai-billing-for-lawyers"
+      "related_guide": "https://ai.tovlaw.com/ai-billing-for-lawyers",
+      "output_template": "# Case Cost Reconciliation Before Settlement Disbursement\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Matter:** [MATTER]\n- **Settlement amount:** [$]\n- **Prepared:** [YYYY-MM-DD]\n\n| # | Cost | Vendor / payee | Amount on ledger | Amount on bank record | Amount on vendor statement | Match? |\n|---|---|---|---|---|---|---|\n| 1 | [COST, e.g. filing fee] | [PAYEE] | [$] | [$] | [$] | [YES / NO] |\n\n## Totals\n- Total costs on ledger: [$]\n- Total costs verified: [$]\n- Unmatched items: [LIST]\n\n## Attorney Review Checklist\n- [ ] Bookkeeper and responsible attorney verify each line item against bank records and vendor statements before any trust disbursement."
     },
     {
       "slug": "build-flat-fee-scope-pricing-sheet",
@@ -4779,7 +4813,8 @@
         "firm-wide"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-billing-for-lawyers"
+      "related_guide": "https://ai.tovlaw.com/ai-billing-for-lawyers",
+      "output_template": "# Monthly Accounts Receivable Aging Summary (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Month:** [YYYY-MM]\n- **Source:** [ACCOUNTING REPORT]\n\n| Aging bucket | Number of invoices | Amount | Share of total |\n|---|---|---|---|\n| Current | [N] | [$] | [%] |\n| 1-30 days | [N] | [$] | [%] |\n| 31-60 days | [N] | [$] | [%] |\n| 61-90 days | [N] | [$] | [%] |\n| Over 90 days | [N] | [$] | [%] |\n| **Total** | [N] | [$] | 100% |\n\n## Largest overdue balances\n| Client (internal) | Matter | Amount | Days overdue |\n|---|---|---|---|\n| [NAME] | [MATTER] | [$] | [N] |\n\n## Attorney Review Checklist\n- [ ] Controller or managing partner reconciles totals against the accounting ledger before taking collection action."
     },
     {
       "slug": "draft-monthly-trust-reconciliation-checklist",
@@ -4812,7 +4847,7 @@
       ],
       "jurisdiction": "CA-Specific",
       "related_guide": "https://ai.tovlaw.com/ai-billing-for-lawyers",
-      "output_template": "# Monthly Three-Way Trust Reconciliation Checklist\n\n- **Month:** [YYYY-MM]\n- **Bank Statement Ending Balance:** [$]\n- **Trust Book Ledger Balance:** [$]\n- **Sum of Client Ledgers:** [$]\n- [ ] All three figures match to the penny\n- [ ] Zero negative client balances\n- [ ] Partner signature & date: [SIGNATURE]"
+      "output_template": "# Monthly Three-Way Trust Reconciliation Checklist\n\n- **Month:** [YYYY-MM]\n- **Bank Statement Ending Balance:** [$]\n- **Trust Book Ledger Balance:** [$]\n- **Sum of Client Ledgers:** [$]\n- [ ] All three figures match to the penny\n- [ ] Zero negative client balances\n- [ ] Partner signature & date: [SIGNATURE]\n\n## Attorney Review Checklist\n- [ ] Responsible attorney reviews and signs the completed three-way reconciliation against actual bank statements each month."
     },
     {
       "slug": "compare-claude-vs-chatgpt-on-firm-tasks",
@@ -4971,7 +5006,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-legal-research-tools",
-      "output_template": "# Public Docket Procedural Timeline\n\n| Date | Dkt # | Party | Filing | Outcome |\n|---|---|---|---|---|\n| [YYYY-MM-DD] | [#] | [PARTY] | [MOTION/ORDER] | [OUTCOME] |"
+      "output_template": "# Public Docket Procedural Timeline\n\n| Date | Dkt # | Party | Filing | Outcome |\n|---|---|---|---|---|\n| [YYYY-MM-DD] | [#] | [PARTY] | [MOTION/ORDER] | [OUTCOME] |\n\n## Attorney Review Checklist\n- [ ] Attorney verifies key orders and filing dates directly against the official court docket (PACER or state court portal)."
     },
     {
       "slug": "draft-statutory-comparison-chart",
@@ -5007,7 +5042,8 @@
         "real-estate"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-legal-research-tools"
+      "related_guide": "https://ai.tovlaw.com/ai-legal-research-tools",
+      "output_template": "# Multi-State Statutory Comparison Chart (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Topic:** [TOPIC]\n- **States:** [LIST]\n- **As of:** [YYYY-MM-DD]\n\n| State | Code section | Key text (quoted) | Official source link | Date checked | Notes |\n|---|---|---|---|---|---|\n| [STATE] | [SECTION] | [QUOTE] | [URL] | [YYYY-MM-DD] | [NOTE] |\n| [STATE] | [SECTION] | [QUOTE] | [URL] | [YYYY-MM-DD] | [NOTE] |\n\n## Differences that matter\n- [DIFFERENCE]\n\n## Attorney Review Checklist\n- [ ] Licensed attorney verifies each statutory section is current and checks case law interpreting the text before advising a client."
     },
     {
       "slug": "plan-30-day-claude-pilot-for-firm",
@@ -5073,7 +5109,7 @@
       ],
       "jurisdiction": "CA-Specific",
       "related_guide": "https://ai.tovlaw.com/ai-intake-for-law-firms",
-      "output_template": "# Conflict-Check Entity Extraction (Run in Firm Database)\n\n| Entity / Person Name | Role | Related Party | Checked in DB? |\n|---|---|---|---|\n| [NAME] | [CALLER/ADVERSE/WITNESS] | [RELATION] | [ ] |"
+      "output_template": "# Conflict-Check Entity Extraction (Run in Firm Database)\n\n| Entity / Person Name | Role | Related Party | Checked in DB? |\n|---|---|---|---|\n| [NAME] | [CALLER/ADVERSE/WITNESS] | [RELATION] | [ ] |\n\n## Attorney Review Checklist\n- [ ] Conflict clerk and responsible attorney run the actual database search and resolve any potential conflict before opening a file."
     },
     {
       "slug": "draft-practice-specific-intake-questionnaire",
@@ -5107,7 +5143,8 @@
         "immigration"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-intake-for-law-firms"
+      "related_guide": "https://ai.tovlaw.com/ai-intake-for-law-firms",
+      "output_template": "# Practice-Area Intake Questionnaire (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Practice area:** [PRACTICE AREA]\n- **Channel:** [WEB FORM / PHONE STAFF SCRIPT]\n- **Matter ID:** [FICTIONAL: INTAKE-0001]\n\n## 1. Caller and contact\n- Full name: [CALLER NAME, e.g. Jordan Example]\n- Best phone / email: [CONTACT]\n- Preferred language: [LANGUAGE]\n- Best time to call: [TIME WINDOW]\n\n## 2. Parties (for conflict check)\n| Name | Role (caller / other side / witness / related business) | Relationship |\n|---|---|---|\n| [NAME] | [ROLE] | [RELATION] |\n| [NAME, e.g. Northwind Supply] | [OTHER SIDE] | [RELATION] |\n\n## 3. What happened\n- Short description in the caller's words: [SUMMARY]\n- Date of the event: [YYYY-MM-DD]\n- Where it happened (city, state): [LOCATION]\n- Any deadline or hearing date the caller mentions: [DATE, OR \"NONE MENTIONED\"]\n\n## 4. Documents and prior contact\n- Documents the caller has: [LIST]\n- Other lawyers contacted: [YES/NO, NAME IF YES]\n- How the caller heard about the firm: [SOURCE]\n\n## 5. Staff notes (not read to caller)\n- Script states the firm does not represent the caller until an engagement agreement is signed: [ ] Confirmed\n- Questions that collect sensitive data not needed for screening: [LIST ANY TO REMOVE]\n\n## Attorney Review Checklist\n- [ ] Practice-area attorney reviews all questions to confirm they capture jurisdiction, timing and conflict details without soliciting unneeded sensitive data.\n- [ ] No legal advice or prediction about the outcome is given during intake."
     },
     {
       "slug": "audit-intake-call-transcripts-for-missed-questions",
@@ -5140,7 +5177,8 @@
         "personal-injury"
       ],
       "jurisdiction": "CA-Specific",
-      "related_guide": "https://ai.tovlaw.com/ai-intake-for-law-firms"
+      "related_guide": "https://ai.tovlaw.com/ai-intake-for-law-firms",
+      "output_template": "# Intake Call Transcript Audit (Missed Screening Questions)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Sample:** [N] calls from [DATE RANGE]\n- **Screening script version:** [VERSION / DATE]\n\n| Call ID | Required question | Asked? | Timestamp | Note |\n|---|---|---|---|---|\n| [CALL-001] | [QUESTION FROM SCRIPT] | [YES / NO / PARTIAL] | [MM:SS] | [NOTE] |\n\n## Patterns\n- Questions most often missed: [LIST]\n- Calls where a legal opinion appeared to be given: [CALL IDS]\n- Coaching topics for staff: [LIST]\n\n## Attorney Review Checklist\n- [ ] Intake manager listens to flagged call segments and coaches staff directly; confirm call-recording consent rules are met."
     },
     {
       "slug": "draft-consultation-confirmation-sequence",
@@ -5243,7 +5281,8 @@
         "intellectual-property"
       ],
       "jurisdiction": "CA-Specific",
-      "related_guide": "https://ai.tovlaw.com/ai-intake-for-law-firms"
+      "related_guide": "https://ai.tovlaw.com/ai-intake-for-law-firms",
+      "output_template": "# Referral Partner Intake Handoff Brief (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Referring firm:** [FIRM NAME, e.g. Harbor & Pine Law]\n- **Receiving firm:** [FIRM NAME]\n- **Client:** [CLIENT NAME, e.g. Avery Test]\n- **Matter type:** [MATTER TYPE]\n\n## Client consent\n- Written client consent to share information with the receiving firm: [ON FILE / NOT YET OBTAINED]\n- Date of consent: [YYYY-MM-DD]\n\n## Matter summary\n[NEUTRAL FACTUAL SUMMARY]\n\n## Key dates\n| Date | Event | Source document |\n|---|---|---|\n| [YYYY-MM-DD] | [EVENT] | [DOCUMENT] |\n\n## Documents to transfer\n- [ ] [DOCUMENT]\n\n## Fee arrangement between firms\n- Arrangement discussed: [DESCRIPTION, OR \"NONE\"]\n- Written client consent for any fee division: [ON FILE / NOT YET OBTAINED / N/A]\n\n## Attorney Review Checklist\n- [ ] Attorney obtains written client consent before sharing any confidential information with outside counsel and verifies fee-splitting rules."
     },
     {
       "slug": "draft-interrogatory-and-rfp-requests",
@@ -5279,7 +5318,8 @@
         "corporate-business"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-discovery-responses"
+      "related_guide": "https://ai.tovlaw.com/ai-discovery-responses",
+      "output_template": "# Interrogatories and Requests for Production (Draft Shell)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Case:** [CASE CAPTION, FICTIONAL]\n- **Propounding party:** [PARTY]\n- **Responding party:** [PARTY]\n- **Court limit on number of requests:** [NUMBER / RULE, OR \"NONE FOUND\"]\n\n## Definitions\n1. [DEFINED TERM]: [DEFINITION]\n\n## Special interrogatories\n1. [REQUEST]\n2. [REQUEST]\n\n## Requests for production\n1. [CATEGORY OF DOCUMENTS] for the period [START] to [END].\n2. [CATEGORY OF DOCUMENTS]\n\n## Count check\n- Total interrogatories, including subparts: [N]\n- Total requests for production: [N]\n\n## Attorney Review Checklist\n- [ ] Litigation attorney checks request counts against local court limits, edits definitions and approves before serving."
     },
     {
       "slug": "build-privilege-log-draft-table",
@@ -5315,7 +5355,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-document-review",
-      "output_template": "# Privilege Log Draft (Attorney Verification Required)\n\n| Bates Range | Date | Author | Recipients | Privilege Basis | Description |\n|---|---|---|---|---|---|\n| [BATES] | [YYYY-MM-DD] | [AUTHOR] | [RECIPIENTS] | [AC / WP] | [NON-REVEALING DESC] |"
+      "output_template": "# Privilege Log Draft (Attorney Verification Required)\n\n| Bates Range | Date | Author | Recipients | Privilege Basis | Description |\n|---|---|---|---|---|---|\n| [BATES] | [YYYY-MM-DD] | [AUTHOR] | [RECIPIENTS] | [AC / WP] | [NON-REVEALING DESC] |\n\n## Attorney Review Checklist\n- [ ] Litigation attorney reviews each withheld document individually to confirm privilege and work-product elements before serving the log."
     },
     {
       "slug": "create-exhibit-list-and-bates-index",
@@ -5348,7 +5388,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-document-review",
-      "output_template": "# Exhibit Index (Draft)\n\n| Ex. # | Date | Description | Bates Range | Witness | Status |\n|---|---|---|---|---|---|\n| [EX-1] | [YYYY-MM-DD] | [DESCRIPTION] | [BATES] | [WITNESS] | [PENDING] |"
+      "output_template": "# Exhibit Index (Draft)\n\n| Ex. # | Date | Description | Bates Range | Witness | Status |\n|---|---|---|---|---|---|\n| [EX-1] | [YYYY-MM-DD] | [DESCRIPTION] | [BATES] | [WITNESS] | [PENDING] |\n\n## Attorney Review Checklist\n- [ ] Paralegal and trial attorney verify each Bates range and authenticity stipulation against the actual production set."
     },
     {
       "slug": "draft-meet-and-confer-discovery-letter",
@@ -5383,7 +5423,8 @@
         "employment"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-discovery-responses"
+      "related_guide": "https://ai.tovlaw.com/ai-discovery-responses",
+      "output_template": "# Meet-and-Confer Letter on Discovery Responses (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **To:** [OPPOSING COUNSEL, FICTIONAL]\n- **Case:** [CASE CAPTION, FICTIONAL]\n- **Date:** [YYYY-MM-DD]\n\nDear [COUNSEL NAME],\n\nWe write about [PARTY]'s responses to [DISCOVERY SET], served on [DATE].\n\n| Request no. | Response / objection received | Why we believe it is incomplete | What we ask for |\n|---|---|---|---|\n| [NO.] | [SUMMARY] | [REASON] | [SUPPLEMENTAL RESPONSE / DOCUMENTS] |\n\nPlease let us know your position by [DATE]. We are available to discuss this by phone on [DATES].\n\n[ATTORNEY NAME]\n\n## Attorney Review Checklist\n- [ ] Litigation attorney verifies each cited request number, objection and local meet-and-confer rule before signing and sending."
     },
     {
       "slug": "draft-topical-deposition-summary",
@@ -5449,7 +5490,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-medical-record-review",
-      "output_template": "# Missing Medical Records & Bills Audit\n\n| Provider | Records Received? | Bill Received? | Date Range Missing | Next Action |\n|---|---|---|---|---|\n| [PROVIDER] | [YES/NO] | [YES/NO] | [DATES] | [SEND REQUEST] |"
+      "output_template": "# Missing Medical Records & Bills Audit\n\n| Provider | Records Received? | Bill Received? | Date Range Missing | Next Action |\n|---|---|---|---|---|\n| [PROVIDER] | [YES/NO] | [YES/NO] | [DATES] | [SEND REQUEST] |\n\n## Attorney Review Checklist\n- [ ] Case manager and attorney check the missing-records list against client intake notes before issuing follow-up HIPAA requests."
     },
     {
       "slug": "draft-mediation-brief-outline",
@@ -5547,7 +5588,7 @@
       ],
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/mcp-for-lawyers",
-      "output_template": "# MCP Server Permission Audit\n\n| Tool Name | Access Level | Touches Client Data? | Approval Required? |\n|---|---|---|---|\n| [TOOL] | [READ / DRAFT / WRITE] | [YES/NO] | [YES/NO] |"
+      "output_template": "# MCP Server Permission Audit\n\n| Tool Name | Access Level | Touches Client Data? | Approval Required? |\n|---|---|---|---|\n| [TOOL] | [READ / DRAFT / WRITE] | [YES/NO] | [YES/NO] |\n\n## Attorney Review Checklist\n- [ ] Managing partner and IT lead review and approve each write-capable scope before connecting an MCP server to firm email, CRM or Drive."
     },
     {
       "slug": "audit-notetaker-recording-consent-rules",
@@ -5643,7 +5684,8 @@
         "firm-wide"
       ],
       "jurisdiction": "ABA-Model",
-      "related_guide": "https://ai.tovlaw.com/ai-ethics-for-lawyers"
+      "related_guide": "https://ai.tovlaw.com/ai-ethics-for-lawyers",
+      "output_template": "# AI Data Incident Response Runbook (Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Version:** [VERSION]\n- **Owner:** [ROLE]\n- **Last reviewed:** [YYYY-MM-DD]\n\n## 1. Report\n- Who to tell first: [ROLE, PHONE]\n- What to record: [TOOL, DATA INVOLVED, TIME, WHO NOTICED]\n\n## 2. Contain\n- [ ] Stop the affected workflow or integration (approved by [ROLE])\n- [ ] Preserve logs and screenshots\n- [ ] Do not delete evidence\n\n## 3. Assess\n- What information was exposed: [CLIENT / FIRM / NONE]\n- Which clients or matters: [LIST]\n- Which vendor terms apply: [LINK]\n\n## 4. Notify (decided by people, not the tool)\n| Who | Needed? | Decided by | Date |\n|---|---|---|---|\n| Cyber insurer | [YES / NO] | [ROLE] | [DATE] |\n| Affected clients | [YES / NO] | [ROLE] | [DATE] |\n| Others required by law | [YES / NO] | [ROLE] | [DATE] |\n\n## 5. After\n- [ ] Root cause written down\n- [ ] Policy or settings updated\n- [ ] Staff informed\n\n## Attorney Review Checklist\n- [ ] Managing partner and cyber-insurance/ethics counsel review the runbook and handle any actual incident, client notice or bar inquiry."
     },
     {
       "slug": "review-prompt-library-for-client-data-leakage",
@@ -5770,7 +5812,8 @@
         "firm-wide"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-prompts-for-lawyers"
+      "related_guide": "https://ai.tovlaw.com/ai-prompts-for-lawyers",
+      "output_template": "# Firm Prompt Library Entry (Template)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Prompt name:** [NAME]\n- **Department:** [DEPARTMENT]\n- **Owner:** [ROLE]\n- **Last reviewed:** [YYYY-MM-DD]\n\n## Purpose\n[WHAT THIS PROMPT PRODUCES]\n\n## Inputs\n- [INPUT, WITH BRACKETED PLACEHOLDER]\n\n## Prompt text\n```\n[PROMPT WITH [BRACKETED] VARIABLES AND FICTIONAL EXAMPLE DATA]\n```\n\n## Output format\n[TABLE / LIST / LETTER]\n\n## Review step\n[WHO CHECKS WHAT BEFORE USE]\n\n## Example (fictional)\n[FICTIONAL INPUT AND OUTPUT]\n\n## Attorney Review Checklist\n- [ ] Practice manager reviews each standardized prompt for clarity, fictional examples and alignment with firm SOPs before sharing."
     },
     {
       "slug": "prototype-internal-calculator-with-claude-code",
@@ -5864,7 +5907,8 @@
         "personal-injury"
       ],
       "jurisdiction": "CA-Specific",
-      "related_guide": "https://ai.tovlaw.com/ai-seo-for-law-firms"
+      "related_guide": "https://ai.tovlaw.com/ai-seo-for-law-firms",
+      "output_template": "# Practice-Area FAQ Page (Educational Draft)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Practice area:** [PRACTICE AREA]\n- **Jurisdiction:** [STATE]\n- **Sources used:** [STATUTE / COURT / AGENCY PAGES]\n\n# [PRACTICE AREA] Questions\n\n[ONE-PARAGRAPH PLAIN-ENGLISH INTRODUCTION]\n\n## [QUESTION 1]?\n[ANSWER IN PLAIN ENGLISH, WITH SOURCE LINK]\n\n## [QUESTION 2]?\n[ANSWER IN PLAIN ENGLISH, WITH SOURCE LINK]\n\n## [QUESTION 3]?\n[ANSWER IN PLAIN ENGLISH, WITH SOURCE LINK]\n\n*This page is general information, not legal advice. Laws change, and how a rule applies depends on the facts.*\n\n## Attorney Review Checklist\n- [ ] Licensed attorney verifies legal accuracy for the firm's jurisdiction and checks the copy against state lawyer-advertising rules before publishing.\n- [ ] Each answer cites a public source, and no answer promises a result."
     },
     {
       "slug": "audit-attorney-bio-schema-and-eeat",
@@ -5894,7 +5938,8 @@
         "firm-wide"
       ],
       "jurisdiction": "CA-Specific",
-      "related_guide": "https://ai.tovlaw.com/ai-seo-for-law-firms"
+      "related_guide": "https://ai.tovlaw.com/ai-seo-for-law-firms",
+      "output_template": "# Attorney Bio Page Review (Facts and Schema)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Bio page URL:** [URL]\n- **Attorney:** [ATTORNEY NAME]\n- **Checked:** [YYYY-MM-DD]\n\n| Field | Shown on page | Matches official source? | Source checked |\n|---|---|---|---|\n| Full name | [VALUE] | [YES / NO] | [STATE BAR PROFILE URL] |\n| Bar number | [VALUE] | [YES / NO] | [STATE BAR PROFILE URL] |\n| Admission date(s) | [VALUE] | [YES / NO] | [SOURCE] |\n| Education | [VALUE] | [YES / NO] | [SOURCE] |\n| Practice areas described | [VALUE] | [YES / NO] | [SOURCE] |\n\n## Schema (Person / Attorney markup)\n- [ ] Name, job title, url, image present\n- [ ] Fields in markup match the visible page text\n- [ ] No markup field states something the page does not show\n\n## Attorney Review Checklist\n- [ ] Named attorney verifies each credential, bar number, admission date and bio statement before updating the live website."
     },
     {
       "slug": "draft-local-seo-city-page-outline",
@@ -5962,7 +6007,8 @@
         "corporate-business"
       ],
       "jurisdiction": "US-General",
-      "related_guide": "https://ai.tovlaw.com/ai-prompts-for-lawyers"
+      "related_guide": "https://ai.tovlaw.com/ai-prompts-for-lawyers",
+      "output_template": "# Monthly Client Newsletter (Draft, Do Not Send)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Month:** [YYYY-MM]\n- **Audience:** [SUBSCRIBER LIST NAME]\n\n**Subject:** [FIRM NAME] update: [MONTH]\n\n## This month's articles\n| Article (already published) | Link | One-line summary |\n|---|---|---|\n| [TITLE] | [URL] | [SUMMARY] |\n\n## Legal update in plain English\n[SHORT SUMMARY OF A PUBLISHED UPDATE, WITH SOURCE]\n\n## Firm news\n[FACTUAL NEWS ITEM, OR OMIT]\n\n---\nYou are receiving this because [REASON]. [UNSUBSCRIBE LINK] | [FIRM MAILING ADDRESS]\n\n## Attorney Review Checklist\n- [ ] Attorney reviews the newsletter for accuracy, unsubscribe compliance and advertising rules before sending to subscribers."
     }
   ],
   "audit_checks": [
