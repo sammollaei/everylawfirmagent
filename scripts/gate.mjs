@@ -66,6 +66,8 @@ export function gate(out, { pages, site, counts }) {
     // The IndexNow key file carries no disclaimer by design. Exempt only a root-level file with a 32-hex name whose body is exactly that name.
     const keyName = rel.match(/^\/([0-9a-f]{32})\.txt$/);
     if (keyName && body === keyName[1]) continue;
+    // The SealKeeper domain-verification file carries no disclaimer by design. Exempt only that exact path when its body is exactly the token in src/.
+    if (rel === "/.well-known/sealkeeper-claim.txt" && body === readFileSync(new URL("../src/sealkeeper-claim.txt", import.meta.url), "utf8").trim() && /^[A-Za-z0-9]{20,100}$/.test(body)) continue;
     if (!body.includes(REQUIRED_DISCLAIMER)) errors.push(`${rel}: missing the exact disclaimer`);
     if (rel !== "/robots.txt" && !body.includes(site.publisher.line)) errors.push(`${rel}: missing publisher line`);
     if (/Wilshire|90024/.test(body)) errors.push(`${rel}: contains an address`);

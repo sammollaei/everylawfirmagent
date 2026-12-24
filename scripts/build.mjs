@@ -763,6 +763,11 @@ emit("/_headers", `/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
 
+/.well-known/sealkeeper-claim.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
 /tasks/*/SKILL.md
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
@@ -794,6 +799,11 @@ for (const f of ["favicon.ico", "apple-touch-icon.png", "og.png"]) emit("/" + f,
 const INDEXNOW_KEY = readFileSync(ROOT + "src/indexnow-key.txt", "utf8").trim();
 if (!/^[0-9a-f]{32}$/.test(INDEXNOW_KEY)) throw new Error("src/indexnow-key.txt must hold a 32-character hex key");
 emit(`/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
+// SealKeeper domain-verification file (public by design): served at /.well-known/sealkeeper-claim.txt with the token as its only content.
+// SealKeeper re-reads it daily, so it must stay in every build.
+const SEALKEEPER_CLAIM = readFileSync(ROOT + "src/sealkeeper-claim.txt", "utf8").trim();
+if (!/^[A-Za-z0-9]{20,100}$/.test(SEALKEEPER_CLAIM)) throw new Error("src/sealkeeper-claim.txt must hold only the SealKeeper token");
+emit("/.well-known/sealkeeper-claim.txt", SEALKEEPER_CLAIM);
 emit("/assets/app.js", readFileSync(ROOT + "src/app.js", "utf8"));
 // GA4 init lives in a file (not inline) so a Content-Security-Policy can stay strict later. Loaded by HTML pages only.
 // It only configures GA4 on the real domain, so workers.dev previews and localhost never send hits.
