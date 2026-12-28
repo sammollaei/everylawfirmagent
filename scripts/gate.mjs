@@ -116,6 +116,31 @@ export function gate(out, { pages, site, counts }) {
     if (!website || !crumbs || !work) errors.push(`${rel}: expected WebSite, BreadcrumbList and CreativeWork JSON-LD`);
     else if (work.isPartOf?.["@type"] !== "WebSite" || !work.isPartOf.name || !work.isPartOf.url) errors.push(`${rel}: CreativeWork isPartOf must be a WebSite with name and url`);
   }
+  // AI catalog and MCP Server Card: valid JSON, required members per the AI Catalog spec and the Server Card schema (SEP-2127), and the entry points at the card.
+  try {
+    const cat = JSON.parse(readFileSync(out + ".well-known/ai-catalog.json", "utf8"));
+    const card = JSON.parse(readFileSync(out + ".well-known/mcp/server-card.json", "utf8"));
+    if (cat.specVersion !== "1.0") errors.push("/.well-known/ai-catalog.json: specVersion must be \"1.0\"");
+    if (!Array.isArray(cat.entries) || cat.entries.length === 0) errors.push("/.well-known/ai-catalog.json: entries must be a non-empty array");
+    if (cat.host && typeof cat.host.displayName !== "string") errors.push("/.well-known/ai-catalog.json: host.displayName is required when host is present");
+    const ids = new Set();
+    for (const e of cat.entries ?? []) {
+      for (const k of ["identifier", "type"]) if (typeof e[k] !== "string" || !e[k]) errors.push(`/.well-known/ai-catalog.json: entry missing ${k}`);
+      if ((typeof e.url === "string") === (e.data !== undefined)) errors.push(`/.well-known/ai-catalog.json: entry ${e.identifier} must have exactly one of url or data`);
+      if (ids.has(e.identifier)) errors.push(`/.well-known/ai-catalog.json: duplicate identifier ${e.identifier}`);
+      ids.add(e.identifier);
+    }
+    const mcp = (cat.entries ?? []).filter((e) => e.type === "application/mcp-server-card+json");
+    if (mcp.length !== 1 || mcp[0].url !== `${site.url}/.well-known/mcp/server-card.json`) errors.push("/.well-known/ai-catalog.json: expected one MCP Server Card entry pointing at /.well-known/mcp/server-card.json");
+    if (card.$schema !== "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json") errors.push("/.well-known/mcp/server-card.json: wrong or missing $schema");
+    if (typeof card.name !== "string" || !/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/.test(card.name)) errors.push("/.well-known/mcp/server-card.json: name must be reverse-DNS with one slash");
+    if (typeof card.description !== "string" || card.description.length < 1 || card.description.length > 100) errors.push("/.well-known/mcp/server-card.json: description must be 1 to 100 characters");
+    if (typeof card.version !== "string" || !card.version) errors.push("/.well-known/mcp/server-card.json: missing version");
+    if (!Array.isArray(card.remotes) || !card.remotes.length || card.remotes.some((r) => !["streamable-http", "sse"].includes(r.type) || typeof r.url !== "string")) errors.push("/.well-known/mcp/server-card.json: remotes must list type (streamable-http or sse) and url");
+    if (mcp.length === 1 && mcp[0].version && mcp[0].version !== card.version) errors.push("/.well-known/ai-catalog.json: entry version differs from the Server Card version");
+  } catch (err) {
+    errors.push(`AI catalog or Server Card missing or invalid JSON: ${err.message}`);
+  }
   return errors;
 }
 const context = (s, i) => s.slice(Math.max(0, i - 40), i + 40).replace(/\s+/g, " ");

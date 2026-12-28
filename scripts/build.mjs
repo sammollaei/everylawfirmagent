@@ -661,6 +661,22 @@ emit("/packs.json", JSON.stringify(meta({ count: packs.length, packs: packs.map(
 emit("/tools.json", JSON.stringify(meta({ count: toolEntries.length, tools: toolEntries.map((tl) => ({ id: tl.id, name: tl.name, category: tl.category || "Tool", description: tl.description || "", url: tl.url, date_checked: tl.date_checked, task_count: tl.tasks.length, tasks: tl.tasks.map((x) => x.slug) })) }), null, 2) + "\n");
 emit("/.well-known/mcp.json", JSON.stringify({ name: "io.github.sammollaei/everylawfirmagent", title: site.name, version: "0.2.0", description: `Read-only zero-auth MCP server for ${N} sourced law firm AI tasks, ${packs.length} starter packs, ${AN} AI-findability checks and ${RN} agent rules.`, endpoint: MCP_URL, transport: "streamable-http", authentication: "none", license: site.license, website: BASE, disclaimer: site.disclaimer, tools: ["search_tasks", "get_task", "get_task_skill", "list_departments", "get_rules", "list_packs", "get_pack", "search_audit_checks", "list_tools"], resources: ["elfa://tasks/{slug}", "elfa://rules", "elfa://audit", "elfa://llms.txt"], prompts: ["audit-law-firm-site", "safe-task-runner", "firm-starter-pack"] }, null, 2) + "\n");
 emit("/.well-known/agent-skills/index.json", JSON.stringify({ name: site.name, url: BASE, updated: site.updated, license: site.license, disclaimer: site.disclaimer, count: 1 + sortedTasks.length + packs.length, skills: [{ name: "everylawfirmagent", kind: "directory", url: `${BASE}/agent`, skill_md: `${BASE}/llms.txt`, description: `Main directory index covering ${N} law firm tasks, ${AN} audit checks and ${RN} rules.` }, ...sortedTasks.map((t) => ({ name: t.slug, kind: "task", department: t.department, risk_level: t.risk_level, never_automate: t.never_automate, jurisdiction: t.jurisdiction, url: `${BASE}/tasks/${t.slug}`, skill_md: `${BASE}/tasks/${t.slug}/SKILL.md`, template_md: t.output_template ? `${BASE}/tasks/${t.slug}/template.md` : null, description: t.summary })), ...packs.map((pk) => ({ name: `pack-${pk.slug}`, kind: "pack", url: `${BASE}/packs/${pk.slug}`, skill_md: `${BASE}/packs/${pk.slug}/bundle.md`, description: pk.summary }))] }, null, 2) + "\n");
+
+// AI catalog (AI Catalog spec, specVersion 1.0, as read by PulseMCP) and the MCP Server Card (SEP-2127) it points to.
+// Server identity comes from server.json, the same file published to the MCP registry, so the card stays in sync with it.
+{
+  const reg = JSON.parse(readFileSync(ROOT + "server.json", "utf8"));
+  if (reg.version !== "0.2.0" || reg.remotes?.[0]?.url !== MCP_URL) throw new Error("server.json version or remote URL does not match the MCP server this site describes");
+  if (typeof reg.description !== "string" || reg.description.length < 1 || reg.description.length > 100) throw new Error("server.json description must be 1 to 100 characters for the Server Card");
+  const card = { $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json", name: reg.name, title: reg.title, description: reg.description, version: reg.version, websiteUrl: reg.websiteUrl, icons: reg.icons, repository: reg.repository, remotes: reg.remotes.map((r) => ({ type: r.type, url: r.url })) };
+  emit("/.well-known/mcp/server-card.json", JSON.stringify(card, null, 2) + "\n");
+  const catalog = {
+    specVersion: "1.0",
+    host: { displayName: site.name, identifier: BASE, documentationUrl: `${BASE}/agent`, logoUrl: `${BASE}/apple-touch-icon.png` },
+    entries: [{ identifier: "urn:air:everylawfirmagent.com:mcp:everylawfirmagent", type: "application/mcp-server-card+json", url: `${BASE}/.well-known/mcp/server-card.json`, displayName: reg.title, description: reg.description, version: reg.version }],
+  };
+  emit("/.well-known/ai-catalog.json", JSON.stringify(catalog, null, 2) + "\n");
+}
 emit("/tasks.md", `# ${site.name}: all ${N} tasks\n\n${everyLine(`${N} tasks`)}\n\n${deptIds.map((d) => `## ${data.departments[d].name}\n\n${sortedTasks.filter((t) => t.department === d).map((t) => `${taskMdLine(t)}. Review: ${t.human_review_checkpoint} Source: ${t.receipt.url}`).join("\n")}`).join("\n\n")}\n\n${FOOT_MD}\n`);
 emit("/checks.md", `# AI findability checks: all ${AN}\n\n${everyLine(`${AN} checks`)}\n\n${checks.map((c) => `## ${c.title}\n\n${c.what} Pass: ${c.pass_when} Agent can run: ${c.agent_runnable}. Page: ${BASE}/audit/${c.slug}.md. Sources: ${c.sources.map((s) => s.url).join(", ")}`).join("\n\n")}\n\n${FOOT_MD}\n`);
 emit("/rules.md", `# Rules for a law firm's AI agents: all ${RN}\n\n${everyLine(`${RN} rules`)}\n\nRules file: ${BASE}/agent-rules.md\n\n${rules.map((r) => `## ${r.rule}\n\n${r.why}\n\nLine: \`${r.rules_file_line}\`\n\nSources: ${r.sources.map((s) => `${s.label} (${s.url}): "${s.quote}"`).join("; ")}`).join("\n\n")}\n\n${FOOT_MD}\n`);
@@ -767,6 +783,22 @@ emit("/_headers", `/*
   ! Content-Type
   Content-Type: text/plain; charset=utf-8
   Cache-Control: no-cache
+
+/.well-known/ai-catalog.json
+  ! Content-Type
+  ! Access-Control-Allow-Origin
+  ! Cache-Control
+  Content-Type: application/ai-catalog+json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/.well-known/mcp/server-card.json
+  ! Content-Type
+  ! Access-Control-Allow-Origin
+  ! Cache-Control
+  Content-Type: application/mcp-server-card+json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
 
 /tasks/*/SKILL.md
   Content-Type: text/markdown; charset=utf-8
