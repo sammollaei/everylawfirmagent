@@ -18,6 +18,15 @@ if (errors.length) {
 
 const { site } = data;
 const BASE = site.url;
+// site.updated drives the dated "every one we found" lines and the How we list date, so it must be a real calendar date
+// and no earlier than the newest task receipt.
+{
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(site.updated ?? "");
+  const d = m && new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  if (!d || d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) { console.error(`BUILD FAILED: site.updated "${site.updated}" is not a valid YYYY-MM-DD date`); process.exit(1); }
+  const newest = data.tasks.map((t) => t.receipt.date_checked).sort().at(-1);
+  if (newest > site.updated) { console.error(`BUILD FAILED: site.updated ${site.updated} is earlier than the newest task receipt ${newest}`); process.exit(1); }
+}
 const DATE_LONG = new Date(site.updated + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 const N = data.tasks.length;
 const deptIds = Object.keys(data.departments).filter((d) => data.tasks.some((t) => t.department === d));
