@@ -617,7 +617,7 @@ const MCP_TOOLS = [
   ["get_task_skill", "slug", "The portable SKILL.md file for one task."],
   ["list_departments", "none", "Departments with ids, names, descriptions and task counts."],
   ["get_rules", "none", "The rules for a law firm's AI agents, with theme, reason, rules-file line and sources."],
-  ["list_packs", "none", "Starter packs with task counts and Markdown bundle URLs."],
+  ["list_packs", "none", "Starter packs with their task slugs and Markdown bundle URLs."],
   ["get_pack", "slug", "One starter pack with its tasks, risk labels and SKILL.md links."],
   ["search_audit_checks", "group, agent_runnable", "The AI findability checks, filtered by group or by whether an agent can run them."],
   ["list_tools", "none", "The neutral, dated tool listings with task counts and task slugs."],
