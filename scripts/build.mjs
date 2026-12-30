@@ -194,9 +194,16 @@ const relatedFor = (t) => {
 // Added here, not in the data, so they stay consistent; a template that already has either line keeps its own.
 const SIGNOFF_LINES = ["Reviewed by: [NAME]", "Date reviewed: [DATE]"];
 const withSignoff = (tpl) => {
-  if (!tpl.includes("## Attorney Review Checklist")) throw new Error("output template without an Attorney Review Checklist");
-  const missing = SIGNOFF_LINES.filter((l) => !tpl.split("\n").some((x) => x.trim() === l));
-  return missing.length ? `${tpl.replace(/\s+$/, "")}\n${missing.join("\n")}` : tpl;
+  if (!/^## Attorney Review Checklist\s*$/m.test(tpl)) throw new Error("output template without an Attorney Review Checklist");
+  const lines = tpl.replace(/\s+$/, "").split("\n");
+  const tail = lines.slice(-2).map((x) => x.trim());
+  if (tail[0] === SIGNOFF_LINES[0] && tail[1] === SIGNOFF_LINES[1]) {
+    const before = lines.slice(0, -2);
+    if (before.some((x) => SIGNOFF_LINES.includes(x.trim()))) throw new Error("duplicate sign-off line in output template");
+    return tpl;
+  }
+  if (lines.some((x) => SIGNOFF_LINES.includes(x.trim()))) throw new Error("sign-off line present but not the last two lines, in order, in output template");
+  return `${lines.join("\n")}\n${SIGNOFF_LINES.join("\n")}`;
 };
 for (const t of data.tasks) if (t.output_template) t.output_template = withSignoff(t.output_template);
 const tplFence = (s) => "`".repeat(Math.max(3, ...[...s.matchAll(/`+/g)].map((m) => m[0].length + 1)));

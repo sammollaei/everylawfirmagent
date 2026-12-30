@@ -3558,14 +3558,14 @@
       "touches": [
         "client_messages"
       ],
-      "human_review_checkpoint": "The responsible attorney confirms the restrictions for each matter.",
+      "human_review_checkpoint": "The responsible attorney confirms the restrictions, and any client requests to use AI or a client-chosen platform, for each matter.",
       "never_automate": false,
       "tools_needed": [
         "claude"
       ],
       "prompt": "From the outside counsel guidelines below, quote each rule about AI tools, disclosure or data handling, including any rule that limits AI use and any request or requirement that the firm use AI or a client-chosen AI platform. Label each as LIMITS AI USE, ASKS FOR OR REQUIRES AI USE, ASKS FOR A CLIENT-CHOSEN PLATFORM, or DISCLOSURE / DATA HANDLING, and turn each into a yes/no check for staff. Say 'none found' if there are none.\n\nGuidelines (fictional): 'Counsel shall not input Company confidential information into public generative AI tools.' 'For first-pass document review, Company asks Counsel to use the AI review platform Company provides.'",
       "receipt": {
-        "type": "primary_source",
+        "type": "public_guide",
         "label": "Law360 Pulse, Oct. 22, 2025: Clients Are Driving the AI Revolution in Law Firms",
         "url": "https://www.law360.com/pulse/articles/2402413/clients-are-driving-the-ai-revolution-in-law-firms",
         "date_checked": "2026-12-30",
@@ -3578,7 +3578,7 @@
       "practice_areas": [
         "firm-wide"
       ],
-      "jurisdiction": "CA-Specific",
+      "jurisdiction": "US-General",
       "output_template": "# Client AI-Use Instructions List\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Client / matter:** [CLIENT REF]\n- **Guidelines read:** [DOC + DATE]\n\n| Rule (quoted) | Section | Type | Staff check (yes/no) |\n|---|---|---|---|\n| \"[QUOTE ABOUT AI, DISCLOSURE OR DATA HANDLING]\" | [\u00a7] | [LIMITS AI USE / ASKS FOR OR REQUIRES AI USE / ASKS FOR A CLIENT-CHOSEN PLATFORM / DISCLOSURE / DATA HANDLING] | [E.G. HAS THE CLIENT APPROVED THIS TOOL? YES / NO] |\n| \"For first-pass document review, Company asks Counsel to use the AI review platform Company provides.\" (fictional) | [\u00a7] | ASKS FOR A CLIENT-CHOSEN PLATFORM | Has the attorney reviewed the platform's data terms and confirmed how the request fits the engagement? [YES / NO] |\n\n## None found\n- [NONE FOUND, IF NO RULE APPLIES]\n\n## Attorney Review Checklist\n- [ ] The responsible attorney confirms the restrictions and any client requests to use AI or a client-chosen platform for each matter.\n- [ ] Each entry quotes the client's own document, and staff check this list before using AI on the matter."
     },
     {
@@ -4620,7 +4620,7 @@
       "tools_needed": [
         "claude"
       ],
-      "prompt": "Draft a short, plain-language note from our firm to a client about the risks of putting information about their case into public or consumer AI tools. Cover: why a chatbot conversation may not be private; asking the client whether they have already used an AI tool for anything related to the matter, and if so which tool, what they entered and whether they still have the history; asking the client to talk with us before putting case information into an AI tool; and, only if litigation is pending or reasonably anticipated, a note not to delete existing AI chats, prompts, outputs or transcripts related to the matter. Do not tell the client that AI materials are or are not privileged, and do not state legal conclusions. Leave [BRACKETS] for firm-specific details. Mark the draft for attorney review.\n\nMatter (fictional): Jordan Example, a contract dispute. Litigation is reasonably anticipated. Firm: Harbor & Pine Law.",
+      "prompt": "Draft a short, plain-language note from our firm to a client about the risks of putting information about their case into public or consumer AI tools. Cover: why a chatbot conversation may not be private; asking the client whether they have already used an AI tool for anything related to the matter, and if so which tool, what they entered and whether they still have the history; asking the client to talk with us before putting case information into an AI tool; and, only if litigation is pending or reasonably anticipated, a note not to delete existing AI chats, prompts, outputs or transcripts related to the matter. Do not tell the client that AI materials are or are not privileged, and do not state legal conclusions. Leave [BRACKETS] for firm-specific details. Mark the draft for attorney review.\n\nMatter (fictional): [CLIENT NAME], a contract dispute. Litigation is reasonably anticipated. Firm: [FIRM NAME].",
       "receipt": {
         "type": "primary_source",
         "label": "Oklahoma Bar Journal, August 2026: article on clients using AI",
