@@ -21,13 +21,16 @@ const BASE = site.url;
 // site.updated drives the dated "every one we found" lines and the How we list date, so it must be a real calendar date
 // and no earlier than the newest task receipt.
 {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(site.updated ?? "");
+  const m = typeof site.updated === "string" && /^(\d{4})-(\d{2})-(\d{2})$/.exec(site.updated);
   const d = m && new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
   if (!d || d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) { console.error(`BUILD FAILED: site.updated "${site.updated}" is not a valid YYYY-MM-DD date`); process.exit(1); }
   const newest = data.tasks.map((t) => t.receipt.date_checked).sort().at(-1);
   if (newest > site.updated) { console.error(`BUILD FAILED: site.updated ${site.updated} is earlier than the newest task receipt ${newest}`); process.exit(1); }
 }
-const DATE_LONG = new Date(site.updated + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+const longDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+const DATE_LONG = longDate(site.updated);
+// How we list states the newest task source check, computed from the receipts (each date_checked must equal its live check in sources/checks.json).
+const NEWEST_CHECK_LONG = longDate(data.tasks.map((t) => t.receipt.date_checked).sort().at(-1));
 const N = data.tasks.length;
 const deptIds = Object.keys(data.departments).filter((d) => data.tasks.some((t) => t.department === d));
 const D = deptIds.length;
@@ -399,7 +402,7 @@ page({
   title: `How we list | ${site.name}`,
   description: `How ${site.name} chooses, sources, dates and corrects its law firm tasks, AI findability checks and agent rules.`,
   bodyHtml: `<h1>How we list</h1>
-<p class="meta">Tasks were last added or re-checked on ${DATE_LONG}. Each task page shows the date its source was checked.</p>
+<p class="meta">Task sources were last checked on ${NEWEST_CHECK_LONG}. Each task page shows the date its own source was checked.</p>
 <ul>
 <li>Each entry needs a live public source. We fetch it, record the date, and check that the source contains the text the entry relies on. No source, no entry.</li>
 <li>Sources are public guides on ai.tovlaw.com, public skill pages on lawfirmskills.com (both published by Sam Mollaei), bar guidance (State Bar of California 2026 practical guidance, ABA Formal Opinion 512, California Rules of Professional Conduct), and official documentation.</li>
@@ -409,7 +412,7 @@ page({
 <li>No time-saved or results figures are published without a sourced baseline.</li>
 <li>Corrections and suggestions: open a public GitHub issue, as described on the <a href="/support">Support page</a>. There is no form and no signup.</li>
 </ul>`,
-  md: `# How we list\n\nTasks were last added or re-checked on ${DATE_LONG}. Each task page shows the date its source was checked.\n\n- Each entry needs a live public source, fetched and dated, and the source must contain the text the entry relies on. No source, no entry.\n- Sources: ai.tovlaw.com guides and lawfirmskills.com skill pages (both published by Sam Mollaei), State Bar of California 2026 practical guidance, ABA Formal Opinion 512, California Rules of Professional Conduct, and official documentation.\n- Anything touching client messages, legal advice, filings, fees or trust accounts is high risk or never automate.\n- Tools are named neutrally. No affiliate links, no paid listings.\n- Prompts use fictional data only.\n- No time-saved or results figures without a sourced baseline.\n- Corrections and suggestions: open a public GitHub issue, as described at ${BASE}/support.md. There is no form and no signup.`,
+  md: `# How we list\n\nTask sources were last checked on ${NEWEST_CHECK_LONG}. Each task page shows the date its own source was checked.\n\n- Each entry needs a live public source, fetched and dated, and the source must contain the text the entry relies on. No source, no entry.\n- Sources: ai.tovlaw.com guides and lawfirmskills.com skill pages (both published by Sam Mollaei), State Bar of California 2026 practical guidance, ABA Formal Opinion 512, California Rules of Professional Conduct, and official documentation.\n- Anything touching client messages, legal advice, filings, fees or trust accounts is high risk or never automate.\n- Tools are named neutrally. No affiliate links, no paid listings.\n- Prompts use fictional data only.\n- No time-saved or results figures without a sourced baseline.\n- Corrections and suggestions: open a public GitHub issue, as described at ${BASE}/support.md. There is no form and no signup.`,
 });
 
 page({
