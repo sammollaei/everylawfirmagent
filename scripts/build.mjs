@@ -37,9 +37,10 @@ const files = new Map(); // path -> content
 const pages = []; // {path, title} for sitemap (HTML paths without extension)
 const emit = (path, content) => files.set(path, content);
 const mdLink = (p) => `${BASE}${p === "/" ? "/index" : p}.md`;
-const SUGGEST = site.suggest_mailto;
-const everyLine = (what) => `${what}: every one we found, as of ${DATE_LONG}. Missing one? [Suggest one](${SUGGEST}).`;
-const everyHtml = (what) => `${esc(what)}: every one we found, as of ${DATE_LONG}. Missing one? <a href="${esc(SUGGEST)}">Suggest one</a>.`;
+const everyLine = (what) => `${what}: every one we found, as of ${DATE_LONG}.`;
+const everyHtml = (what) => `${esc(what)}: every one we found, as of ${DATE_LONG}.`;
+// Homepage subheadline (Sam, Dec 29, 2026): no date line on the home page; the dated line stays on the other list pages.
+const HOME_SUB = `Free for lawyers and law firm staff, with no signup: ${N} tasks in ${D} departments.`;
 const FOOT_MD = `---\n\n${site.disclaimer}\n\n${pubLine} ${moreMd}\n\nData license: ${site.license} (${site.license_url}). Credit "${site.attribution}". No affiliate links, no paid listings. Tool names are neutral listings, not endorsements.\n\nPrivacy: ${BASE}/privacy.md. Terms: ${BASE}/terms.md. Support: ${BASE}/support.md.`;
 
 const NAV = [["/", "Tasks"], ["/packs", "Starter packs"], ["/tools", "Tools"], ["/never-automate", "Never automate"], ["/audit", "AI findability"], ["/rules", "Agent rules"], ["/agent", "For agents"]];
@@ -201,7 +202,7 @@ page({
   cls: "home",
   ld: [homeDataset],
   bodyHtml: `<section class="hero"><h1>Law firm tasks an AI agent can do.</h1>
-<p class="lede">${everyHtml(`${N} tasks in ${D} departments`)}</p>
+<p class="lede">${esc(HOME_SUB)}</p>
 <p class="sub">Each task has a risk label, a copy-paste prompt with fictional data, the human review checkpoint and the public source it comes from. Agents can read the whole list at <a href="/tasks.md">/tasks.md</a> or <a href="/tasks.json">/tasks.json</a>.</p></section>
 <section class="map" aria-labelledby="map-h"><div class="map-head"><h2 id="map-h">Risk by department, one dot per task</h2>${legend}</div>
 <div class="cols">${deptIds.map(deptCol).join("")}</div></section>
@@ -224,7 +225,7 @@ ${handoff({ id: "agent-prompt", heading: "Hand it to your agent", intro: "Paste 
 <ul class="stoplist">${never.map((t) => `<li><a href="/tasks/${t.slug}">${esc(t.task)}</a><span>${esc(t.never_automate_note)}</span></li>`).join("")}</ul></section>
 <section class="block" aria-labelledby="more-h"><h2 id="more-h">Also on this site</h2>
 <div class="more"><a href="/packs"><b>Curated starter packs</b><span>${(data.packs || []).length} role-based task bundles with downloadable Markdown kits and agent prompts.</span></a><a href="/tools"><b>Neutral tools directory</b><span>${Object.keys(data.tools).length} legal and general AI tools with checked dates and task links.</span></a><a href="/audit"><b>Can AI find your law firm?</b><span>${data.audit_checks.length} interactive checks for whether AI tools can find and describe a firm website.</span></a><a href="/rules"><b>Rules for a law firm's AI agents</b><span>${data.rules.length} rules, each with a line for your agent's instructions and its source.</span></a></div></section>`,
-  md: `# ${site.name}: law firm tasks an AI agent can do\n\n${everyLine(`${N} tasks in ${D} departments`)}\n\nEach task has a risk label, a copy-paste prompt with fictional data, a human review checkpoint and a public source. Full list: ${BASE}/tasks.md. Data: ${BASE}/tasks.json.\n\nRisk across all tasks: ${tallyText(all)}.\n\n## Departments\n\n${deptIds.map((d) => `- [${data.departments[d].name}](${BASE}/department/${d}.md): ${inDept(d).length} tasks (${tallyText(tally(inDept(d)))})`).join("\n")}\n\n## Hand it to your agent\n\n\`\`\`\n${AGENT_PROMPT}\n\`\`\`\n\n## Never hand these to an agent\n\n${never.map((t) => `- [${t.task}](${BASE}/tasks/${t.slug}.md): ${t.never_automate_note}`).join("\n")}\n\n## Tasks\n\n${sortedTasks.map(taskMdLine).join("\n")}`,
+  md: `# ${site.name}: law firm tasks an AI agent can do\n\n${HOME_SUB}\n\nEach task has a risk label, a copy-paste prompt with fictional data, a human review checkpoint and a public source. Full list: ${BASE}/tasks.md. Data: ${BASE}/tasks.json.\n\nRisk across all tasks: ${tallyText(all)}.\n\n## Departments\n\n${deptIds.map((d) => `- [${data.departments[d].name}](${BASE}/department/${d}.md): ${inDept(d).length} tasks (${tallyText(tally(inDept(d)))})`).join("\n")}\n\n## Hand it to your agent\n\n\`\`\`\n${AGENT_PROMPT}\n\`\`\`\n\n## Never hand these to an agent\n\n${never.map((t) => `- [${t.task}](${BASE}/tasks/${t.slug}.md): ${t.never_automate_note}`).join("\n")}\n\n## Tasks\n\n${sortedTasks.map(taskMdLine).join("\n")}`,
 });
 
 for (const t of data.tasks) {
@@ -389,6 +390,7 @@ page({
   title: `How we list | ${site.name}`,
   description: `How ${site.name} chooses, sources, dates and corrects its law firm tasks, AI findability checks and agent rules.`,
   bodyHtml: `<h1>How we list</h1>
+<p class="meta">Tasks were last added or re-checked on ${DATE_LONG}. Each task page shows the date its source was checked.</p>
 <ul>
 <li>Each entry needs a live public source. We fetch it, record the date, and check that the source contains the text the entry relies on. No source, no entry.</li>
 <li>Sources are public guides on ai.tovlaw.com, public skill pages on lawfirmskills.com (both published by Sam Mollaei), bar guidance (State Bar of California 2026 practical guidance, ABA Formal Opinion 512, California Rules of Professional Conduct), and official documentation.</li>
@@ -396,9 +398,9 @@ page({
 <li>Tools are named neutrally. No affiliate links, no paid listings, no rankings.</li>
 <li>Prompts use fictional data only. Never paste client files into a tool your firm has not approved for client data.</li>
 <li>No time-saved or results figures are published without a sourced baseline.</li>
-<li>Corrections and suggestions: <a href="${esc(SUGGEST)}">email a suggestion</a>. There is no form and no signup.</li>
+<li>Corrections and suggestions: open a public GitHub issue, as described on the <a href="/support">Support page</a>. There is no form and no signup.</li>
 </ul>`,
-  md: `# How we list\n\n- Each entry needs a live public source, fetched and dated, and the source must contain the text the entry relies on. No source, no entry.\n- Sources: ai.tovlaw.com guides and lawfirmskills.com skill pages (both published by Sam Mollaei), State Bar of California 2026 practical guidance, ABA Formal Opinion 512, California Rules of Professional Conduct, and official documentation.\n- Anything touching client messages, legal advice, filings, fees or trust accounts is high risk or never automate.\n- Tools are named neutrally. No affiliate links, no paid listings.\n- Prompts use fictional data only.\n- No time-saved or results figures without a sourced baseline.\n- Suggestions: ${SUGGEST}`,
+  md: `# How we list\n\nTasks were last added or re-checked on ${DATE_LONG}. Each task page shows the date its source was checked.\n\n- Each entry needs a live public source, fetched and dated, and the source must contain the text the entry relies on. No source, no entry.\n- Sources: ai.tovlaw.com guides and lawfirmskills.com skill pages (both published by Sam Mollaei), State Bar of California 2026 practical guidance, ABA Formal Opinion 512, California Rules of Professional Conduct, and official documentation.\n- Anything touching client messages, legal advice, filings, fees or trust accounts is high risk or never automate.\n- Tools are named neutrally. No affiliate links, no paid listings.\n- Prompts use fictional data only.\n- No time-saved or results figures without a sourced baseline.\n- Corrections and suggestions: open a public GitHub issue, as described at ${BASE}/support.md. There is no form and no signup.`,
 });
 
 page({
@@ -683,7 +685,7 @@ emit("/rules.md", `# Rules for a law firm's AI agents: all ${RN}\n\n${everyLine(
 
 const llms = `# ${site.name}
 
-> ${N} law firm tasks an AI agent can do (every one we found, as of ${DATE_LONG}; suggest one: ${SUGGEST}), each with a risk label, a copy-paste prompt using fictional data, a human review checkpoint and a public source. Plus ${AN} checks for whether AI can find a law firm, and ${RN} rules for a law firm's AI agents.
+> ${N} law firm tasks an AI agent can do (every one we found, as of ${DATE_LONG}), each with a risk label, a copy-paste prompt using fictional data, a human review checkpoint and a public source. Plus ${AN} checks for whether AI can find a law firm, and ${RN} rules for a law firm's AI agents.
 
 Each page has a Markdown twin at the same address plus .md. Data is ${site.license}; credit "${site.attribution}" with a link back.
 

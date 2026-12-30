@@ -75,6 +75,7 @@ main.read > .cards,main.read > .copy,main.read > ol,main.read > ul{max-width:non
 
 .block{margin-top:var(--gap-section)}
 .block > h2:first-child{margin-top:0}
+.home .map + .block{margin-top:40px}
 .controls{display:none;margin:18px 0 6px}
 .js .controls{display:block}
 .searchrow{display:flex;gap:10px;flex-wrap:wrap}

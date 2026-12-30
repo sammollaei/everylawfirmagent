@@ -40,7 +40,6 @@ export function gate(out, { pages, site, counts }) {
     for (const m of body.matchAll(/every one we found/gi)) {
       const win = body.slice(m.index, m.index + 400);
       if (!/(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/.test(win)) errors.push(`${rel}: "every one we found" without a date`);
-      if (!/suggest one/i.test(win)) errors.push(`${rel}: "every one we found" without a suggest-one link`);
     }
   }
   // Meta descriptions on every HTML page except 404: 70 to 160 characters after decoding, unique, and not cut off with "...".

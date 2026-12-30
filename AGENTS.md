@@ -128,7 +128,7 @@ The site is written to stay within the California Rules of Professional Conduct 
 
 **Banned in every output file** (the build fails): guarantee; will win; maximize recovery; specialist; expert; best lawyer; get paid; compliant; time-saved claims ("save N hours", "N hours saved/back"); hire-us calls to action ("hire us", "free consultation", "call us now/today", "contact us"); contact forms (`<form>`, email or tel inputs).
 
-**The "every" rule:** on the site, the word "every" is allowed only as "every one we found" (with a date and a "suggest one" link within the next 400 characters), the brand "Every Law Firm Agent", or the domain "everylawfirmagent".
+**The "every" rule:** on the site, the word "every" is allowed only as "every one we found" (with a date within the next 400 characters), the brand "Every Law Firm Agent", or the domain "everylawfirmagent".
 
 **Exact disclaimer.** It must appear word for word on every page footer, every `.md` twin, `llms.txt`, `llms-full.txt`, the `agent-rules.md` header, near the top of `/agent`, and as the `disclaimer` field in every JSON file:
 
@@ -152,7 +152,7 @@ The site is written to stay within the California Rules of Professional Conduct 
 
 ## How to suggest a task
 
-1. Open an issue (or email the suggestion link on the site) with: the task, the department, a public URL that shows an AI tool or guide doing it, and the exact phrases on that page that support it.
+1. Open a GitHub issue (see the site's [Support page](https://everylawfirmagent.com/support)) with: the task, the department, a public URL that shows an AI tool or guide doing it, and the exact phrases on that page that support it.
 2. Or open a pull request that adds one entry to `data/tasks.json` with every required field, a fictional-data prompt and a live receipt dated the day you checked it. Run the build and local proofs, and paste the results in the PR.
 3. Entries that touch client messages, legal advice, filings, fees or trust accounts are listed as high risk or never-automate, whatever the source says.
 
