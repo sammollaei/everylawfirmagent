@@ -1859,8 +1859,10 @@
       "task": "Build a settlement-based cash forecast",
       "summary": "Projects monthly cash from expected case resolutions as low, expected and high ranges, to help plan payroll and spend.",
       "department": "billing",
-      "risk_level": "medium",
-      "touches": [],
+      "risk_level": "high",
+      "touches": [
+        "fees"
+      ],
       "human_review_checkpoint": "The owner reviews assumptions and ranges with the bookkeeper before using the forecast for decisions.",
       "never_automate": false,
       "tools_needed": [
@@ -1890,8 +1892,10 @@
       "task": "Separate profit from collected fees",
       "summary": "Reconciles accounting profit, collected fees, acquisition costs and matter-cohort economics to see where the money is made.",
       "department": "billing",
-      "risk_level": "medium",
-      "touches": [],
+      "risk_level": "high",
+      "touches": [
+        "fees"
+      ],
       "human_review_checkpoint": "The owner and bookkeeper check each input number against the books before acting on it.",
       "never_automate": false,
       "tools_needed": [
