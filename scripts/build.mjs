@@ -190,6 +190,15 @@ const relatedFor = (t) => {
     .slice(0, RELATED_N).map(({ x }) => x);
 };
 // A Markdown code fence longer than any backtick run inside the template, so a template's own fenced block can't close it.
+// Every output template ends its Attorney Review Checklist with the same two sign-off lines (Dec 30, 2026).
+// Added here, not in the data, so they stay consistent; a template that already has either line keeps its own.
+const SIGNOFF_LINES = ["Reviewed by: [NAME]", "Date reviewed: [DATE]"];
+const withSignoff = (tpl) => {
+  if (!tpl.includes("## Attorney Review Checklist")) throw new Error("output template without an Attorney Review Checklist");
+  const missing = SIGNOFF_LINES.filter((l) => !tpl.split("\n").some((x) => x.trim() === l));
+  return missing.length ? `${tpl.replace(/\s+$/, "")}\n${missing.join("\n")}` : tpl;
+};
+for (const t of data.tasks) if (t.output_template) t.output_template = withSignoff(t.output_template);
 const tplFence = (s) => "`".repeat(Math.max(3, ...[...s.matchAll(/`+/g)].map((m) => m[0].length + 1)));
 // Start here on a department page: up to 3 low-risk tasks, topped up with medium-risk ones; never high risk or never-automate. A to Z within each tier.
 const startHere = (list) => { const pool = list.filter((t) => !t.never_automate); return [...pool.filter((t) => t.risk_level === "low"), ...pool.filter((t) => t.risk_level === "medium")].slice(0, 3); };

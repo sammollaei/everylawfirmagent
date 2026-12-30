@@ -2,7 +2,7 @@
   "site": {
     "name": "Every Law Firm Agent",
     "url": "https://everylawfirmagent.com",
-    "updated": "2026-12-20",
+    "updated": "2026-12-30",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "attribution": "Every Law Firm Agent (https://everylawfirmagent.com)",
@@ -1196,7 +1196,7 @@
     {
       "slug": "verify-citations-before-filing",
       "task": "Check citations and analysis before a filing",
-      "summary": "Lists each authority cited in a draft with what it is cited for, so a person can confirm it in a citator before filing.",
+      "summary": "Lists each authority cited in a draft with what it is cited for, in a verification log whose check columns a person fills in before filing.",
       "department": "litigation",
       "risk_level": "high",
       "touches": [
@@ -1209,7 +1209,7 @@
         "lexis",
         "cocounsel"
       ],
-      "prompt": "List each case, statute and rule cited in the draft below as a table: citation, proposition it is cited for, quoted language if any. Do not confirm that any citation is valid; mark each 'verify in citator'. Flag citations that look malformed.\n\nDraft excerpt (fictional): 'See Example v. Sample, [FICTIONAL CITATION], at 105 [repair attempts].'",
+      "prompt": "List each case, statute and rule cited in the draft below as a verification log: citation as written, proposition it is cited for, quoted language if any. Leave these columns blank for the person who checks: exists, quote and citation accurate, supports the proposition, checked by, date. Do not confirm that any citation is valid. Flag citations that look malformed.\n\nDraft excerpt (fictional): 'See Example v. Sample, [FICTIONAL CITATION], at 105 [repair attempts].'",
       "receipt": {
         "type": "primary_source",
         "label": "State Bar of California, Practical Guidance for the Use of Generative AI (2026), Candor to the Tribunal",
@@ -1224,7 +1224,7 @@
         "litigation"
       ],
       "jurisdiction": "CA-Specific",
-      "output_template": "# Citation Check Table (Before Filing)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Draft:** [DOCUMENT TITLE + VERSION]\n- **Court:** [COURT]\n- **Checked by:** [NAME], [YYYY-MM-DD]\n\n| # | Citation as written | Case / statute / rule | Cited for (proposition) | Quoted language, if any | Status |\n|---|---|---|---|---|---|\n| 1 | [FICTIONAL CITATION] | [TYPE] | [PROPOSITION] | \"[QUOTE]\" | verify in citator |\n\nNo citation is confirmed as valid here.\n\n## Citations that look malformed\n- [#]: [WHAT LOOKS WRONG]\n\n## Court AI-disclosure rule for this court\n- [RULE OR \"NONE FOUND\" + DATE CHECKED]\n\n## Attorney Review Checklist\n- [ ] The signing attorney opens each authority in a citator and confirms the quote and proposition before filing.\n- [ ] A person opens each authority in a citator; nothing in this table is relied on from AI output alone."
+      "output_template": "# Citation Verification Log (Before Filing)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Draft:** [DOCUMENT TITLE + VERSION]\n- **Court:** [COURT]\n\n| # | Citation as written | Case / statute / rule | Cited for (proposition) | Quoted language, if any | Exists (human) | Quote and citation accurate (human) | Supports the proposition (human) | Checked by | Date |\n|---|---|---|---|---|---|---|---|---|---|\n| 1 | [FICTIONAL CITATION] | [TYPE] | [PROPOSITION] | \"[QUOTE]\" | | | | | |\n\nThe AI leaves the five human columns blank. No citation is confirmed as valid here.\n\n## Citations that look malformed\n- [#]: [WHAT LOOKS WRONG]\n\n## Court AI-disclosure or human-verification rule for this court\n- [RULE OR \"NONE FOUND\" + DATE CHECKED]\n\n## Attorney Review Checklist\n- [ ] The signing attorney opens each authority in a citator and confirms the quote and proposition before filing.\n- [ ] A person fills in the human columns for each citation; nothing in this log is relied on from AI output alone."
     },
     {
       "slug": "ask-questions-of-case-file",
@@ -3551,8 +3551,8 @@
     },
     {
       "slug": "check-client-ai-restrictions",
-      "task": "Check client instructions that limit AI use",
-      "summary": "Pulls AI-use limits from engagement letters and outside counsel guidelines into a list staff check before using AI on a matter.",
+      "task": "Check client instructions that limit or require AI use",
+      "summary": "Pulls client instructions that limit AI use, or that ask the firm to use AI or a client-chosen platform, from engagement letters and outside counsel guidelines.",
       "department": "compliance",
       "risk_level": "high",
       "touches": [
@@ -3563,14 +3563,15 @@
       "tools_needed": [
         "claude"
       ],
-      "prompt": "From the outside counsel guidelines below, quote each rule about AI tools, disclosure or data handling, and turn each into a yes/no check for staff. Say 'none found' if there are none.\n\nGuidelines (fictional): 'Counsel shall not input Company confidential information into public generative AI tools.'",
+      "prompt": "From the outside counsel guidelines below, quote each rule about AI tools, disclosure or data handling, including any rule that limits AI use and any request or requirement that the firm use AI or a client-chosen AI platform. Label each as LIMITS AI USE, ASKS FOR OR REQUIRES AI USE, ASKS FOR A CLIENT-CHOSEN PLATFORM, or DISCLOSURE / DATA HANDLING, and turn each into a yes/no check for staff. Say 'none found' if there are none.\n\nGuidelines (fictional): 'Counsel shall not input Company confidential information into public generative AI tools.' 'For first-pass document review, Company asks Counsel to use the AI review platform Company provides.'",
       "receipt": {
         "type": "primary_source",
-        "label": "State Bar of California, Practical Guidance for the Use of Generative AI (2026), Communication",
-        "url": "https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf",
-        "date_checked": "2026-12-10",
+        "label": "Law360 Pulse, Oct. 22, 2025: Clients Are Driving the AI Revolution in Law Firms",
+        "url": "https://www.law360.com/pulse/articles/2402413/clients-are-driving-the-ai-revolution-in-law-firms",
+        "date_checked": "2026-12-30",
         "evidence": [
-          "follow any applicable client instructions or guidelines that may restrict or limit the use of ai"
+          "A client wanted the firm's lawyers to use a generative AI tool developed by a third-party service provider",
+          "new compliance requirements for law firms using the technology"
         ]
       },
       "related_guide": "https://ai.tovlaw.com/ai-ethics-for-lawyers",
@@ -3578,7 +3579,7 @@
         "firm-wide"
       ],
       "jurisdiction": "CA-Specific",
-      "output_template": "# Client AI-Use Restrictions List\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Client / matter:** [CLIENT REF]\n- **Guidelines read:** [DOC + DATE]\n\n| Rule (quoted) | Section | Staff check (yes/no) |\n|---|---|---|\n| \"[QUOTE ABOUT AI, DISCLOSURE OR DATA HANDLING]\" | [\u00a7] | [E.G. HAS THE CLIENT APPROVED THIS TOOL? YES / NO] |\n\n## None found\n- [NONE FOUND, IF NO RULE APPLIES]\n\n## Attorney Review Checklist\n- [ ] The responsible attorney confirms the restrictions for each matter.\n- [ ] Each restriction quotes the client's own document, and staff check this list before using AI on the matter."
+      "output_template": "# Client AI-Use Instructions List\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Client / matter:** [CLIENT REF]\n- **Guidelines read:** [DOC + DATE]\n\n| Rule (quoted) | Section | Type | Staff check (yes/no) |\n|---|---|---|---|\n| \"[QUOTE ABOUT AI, DISCLOSURE OR DATA HANDLING]\" | [\u00a7] | [LIMITS AI USE / ASKS FOR OR REQUIRES AI USE / ASKS FOR A CLIENT-CHOSEN PLATFORM / DISCLOSURE / DATA HANDLING] | [E.G. HAS THE CLIENT APPROVED THIS TOOL? YES / NO] |\n| \"For first-pass document review, Company asks Counsel to use the AI review platform Company provides.\" (fictional) | [\u00a7] | ASKS FOR A CLIENT-CHOSEN PLATFORM | Has the attorney reviewed the platform's data terms and confirmed how the request fits the engagement? [YES / NO] |\n\n## None found\n- [NONE FOUND, IF NO RULE APPLIES]\n\n## Attorney Review Checklist\n- [ ] The responsible attorney confirms the restrictions and any client requests to use AI or a client-chosen platform for each matter.\n- [ ] Each entry quotes the client's own document, and staff check this list before using AI on the matter."
     },
     {
       "slug": "staff-ai-training-plan",
@@ -3640,35 +3641,37 @@
     },
     {
       "slug": "check-court-ai-disclosure-rules",
-      "task": "Check court rules on disclosing AI use",
-      "summary": "Lists standing orders and local rules that require disclosure of AI use in filings for the courts where the firm files.",
+      "task": "Check court rules on AI disclosure and human verification of filings",
+      "summary": "Lists court rules and orders on disclosing AI use in filings, and certification rules that require human verification of citations whether or not AI was used.",
       "department": "litigation",
       "risk_level": "high",
       "touches": [
         "filings"
       ],
-      "human_review_checkpoint": "The attorney of record reads each rule or order and decides what disclosure a filing needs.",
+      "human_review_checkpoint": "The attorney of record reads each rule or order and decides what disclosure or certification a filing needs.",
       "never_automate": false,
       "tools_needed": [
         "courtlistener",
         "claude"
       ],
-      "prompt": "For the court below, list any local rule, standing order or judge-specific order that requires disclosure or certification of AI use in filings, with the citation and link. Mark 'not found' if none, and say what you searched.\n\nCourt (fictional example): U.S. District Court, Central District of California.",
+      "prompt": "For the court below, list any local rule, standing order or judge-specific order that requires disclosure or certification of AI use in filings, and any rule that requires a certification that a human reviewed the filing or verified its citations, whether or not AI was used. For each, give the citation, the effective date, whether it applies regardless of AI use, and a link to the court's own site. Mark 'not found' if none, and say what you searched.\n\nCourt (fictional example): U.S. District Court, Central District of California.",
       "receipt": {
         "type": "primary_source",
-        "label": "State Bar of California, Practical Guidance for the Use of Generative AI (2026), Candor",
-        "url": "https://www.calbar.ca.gov/sites/default/files/portals/0/documents/ethics/Generative-AI-Practical-Guidance.pdf",
-        "date_checked": "2026-12-10",
+        "label": "U.S. Court of Appeals for the Tenth Circuit, 2027 FRAP and Local Rules (PDF), Rule 46.5(B)",
+        "url": "https://www.ca10.uscourts.gov/sites/ca10/files/clerk/2027Rules_Final_0.pdf",
+        "date_checked": "2026-12-30",
         "evidence": [
-          "may necessitate the disclosure of the use of ai tools"
+          "by a human who has independently verified the existence of all cited authorities",
+          "These certifications have the same force and effect regardless of whether the brief, motion or paper was prepared with the assistance of artificial intelligence",
+          "These local rules are effective January 1, 2027"
         ]
       },
       "related_guide": "https://ai.tovlaw.com/litigation-ai-tools",
       "practice_areas": [
         "litigation"
       ],
-      "jurisdiction": "CA-Specific",
-      "output_template": "# Court AI Disclosure Rules Table\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Courts covered:** [LIST]\n- **Checked:** [YYYY-MM-DD]\n\n| Court | Judge (if standing order) | Rule / order | Requires disclosure of AI use? | Certification wording required | Source URL |\n|---|---|---|---|---|---|\n| [COURT] | [JUDGE OR N/A] | [RULE / ORDER #] | [Y/N] | \"[QUOTE]\" | [URL] |\n\n## What was searched\n- [SOURCES AND SEARCH TERMS]\n\n## Not found\n- [COURT]: searched [WHERE]\n\n## Recheck\n- Next review: [DATE]\n\n## Attorney Review Checklist\n- [ ] The attorney of record reads each rule or order and decides what disclosure a filing needs.\n- [ ] Each row links to the court's own page, read on the date listed."
+      "jurisdiction": "US-General",
+      "output_template": "# Court AI Disclosure and Human Verification Rules Table\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Courts covered:** [LIST]\n- **Checked:** [YYYY-MM-DD]\n\n| Court | Judge (if standing order) | Rule / order | Effective date | Requires disclosure of AI use? | Requires certification of human review or verification? | Applies whether or not AI was used? | Certification wording required | Source URL (court's own site) |\n|---|---|---|---|---|---|---|---|---|\n| [COURT] | [JUDGE OR N/A] | [RULE / ORDER #] | [YYYY-MM-DD] | [Y/N] | [Y/N] | [Y/N / N/A] | \"[QUOTE]\" | [URL] |\n\n## What was searched\n- [SOURCES AND SEARCH TERMS]\n\n## Not found\n- [COURT]: searched [WHERE]\n\n## Recheck\n- Next review: [DATE]\n\n## Attorney Review Checklist\n- [ ] The attorney of record reads each rule or order and decides what disclosure or certification a filing needs.\n- [ ] Each row links to the court's own page, read on the date listed, and notes whether the rule is in effect on the filing date."
     },
     {
       "slug": "check-plan-trains-on-data",
@@ -4601,6 +4604,39 @@
       "jurisdiction": "US-General",
       "related_guide": "https://ai.tovlaw.com/ai-client-communication",
       "output_template": "# Client Hearing Preparation Note (Draft, Do Not Send)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **To:** [CLIENT NAME, e.g. Jordan Example]\n- **Hearing:** [HEARING TYPE]\n- **Date / time:** [YYYY-MM-DD, TIME, TIME ZONE]\n\nDear [CLIENT FIRST NAME],\n\nYour [HEARING TYPE] is scheduled for [DATE] at [TIME].\n\n- **Where:** [COURTROOM / ADDRESS, OR VIDEO LINK]\n- **Arrival time:** [TIME]\n- **What to bring:** [LIST]\n- **What to wear / how to join by video:** [INSTRUCTIONS APPROVED BY ATTORNEY]\n- **Who from our office will be there:** [NAME]\n- **What you may be asked:** [ATTORNEY-APPROVED NOTES]\n\nPlease call [PHONE] with questions before the hearing.\n\n## Attorney Review Checklist\n- [ ] Supervising attorney verifies the date, time, courtroom/Zoom link and substantive instructions before sending to the client."
+    },
+    {
+      "slug": "draft-client-guidance-on-public-ai-risks",
+      "task": "Draft guidance for clients on the risks of putting case information into public AI tools",
+      "summary": "Drafts a plain-language note for clients about public AI tools, with intake questions about prior AI use and a preservation note, for the attorney to review.",
+      "department": "client-communication",
+      "risk_level": "high",
+      "touches": [
+        "client_messages",
+        "legal_advice"
+      ],
+      "human_review_checkpoint": "The responsible attorney reviews and approves the guidance, and decides whether a preservation note fits the matter, before it goes to any client.",
+      "never_automate": false,
+      "tools_needed": [
+        "claude"
+      ],
+      "prompt": "Draft a short, plain-language note from our firm to a client about the risks of putting information about their case into public or consumer AI tools. Cover: why a chatbot conversation may not be private; asking the client whether they have already used an AI tool for anything related to the matter, and if so which tool, what they entered and whether they still have the history; asking the client to talk with us before putting case information into an AI tool; and, only if litigation is pending or reasonably anticipated, a note not to delete existing AI chats, prompts, outputs or transcripts related to the matter. Do not tell the client that AI materials are or are not privileged, and do not state legal conclusions. Leave [BRACKETS] for firm-specific details. Mark the draft for attorney review.\n\nMatter (fictional): Jordan Example, a contract dispute. Litigation is reasonably anticipated. Firm: Harbor & Pine Law.",
+      "receipt": {
+        "type": "primary_source",
+        "label": "Oklahoma Bar Journal, August 2026: article on clients using AI",
+        "url": "https://www.okbar.org/your-client-is-already-using-ai-now-what/",
+        "date_checked": "2026-12-30",
+        "evidence": [
+          "Ask clients about AI use, instruct clients on safe boundaries, and preserve AI-related materials when litigation is pending or reasonably anticipated",
+          "Please do not put information about your case into"
+        ]
+      },
+      "related_guide": "https://ai.tovlaw.com/ai-ethics-for-lawyers",
+      "practice_areas": [
+        "firm-wide"
+      ],
+      "jurisdiction": "US-General",
+      "output_template": "# Client Guidance on Public AI Tools (Draft, Do Not Send)\n\n> Starter template. Fictional data only; replace each bracketed field. Nothing here is sent, filed or relied on until a person reviews it.\n\n- **Client:** [CLIENT FIRST NAME]\n- **Matter:** [MATTER REF]\n- **Litigation pending or reasonably anticipated?** [YES / NO / ATTORNEY TO DECIDE]\n\n## Draft note to the client\n\nDear [CLIENT FIRST NAME],\n\nMany people use AI chat tools to look into legal problems. Before you put information about your case into a public or consumer AI tool, please talk with us. This includes documents, emails, texts, letters, court papers, records or anything we have discussed. A chatbot conversation may not be as private as it feels, and using AI for your case could affect confidentiality, privilege or strategy.\n\nHave you already used an AI tool to research, summarize, draft or analyze anything related to your matter? If so, please tell us which tool you used, what information you entered, whether you uploaded any documents, and whether you still have the chat history.\n\n[IF LITIGATION IS PENDING OR REASONABLY ANTICIPATED, AND THE ATTORNEY APPROVES:] Please do not delete any AI chats, prompts, outputs, uploaded documents, AI-generated summaries or AI meeting transcripts related to this matter. Please let us know what tools you used and whether you can access or export the related history.\n\n[ATTORNEY NAME]\n[FIRM NAME]\n\n## Attorney Review Checklist\n- [ ] The responsible attorney reviews and approves the guidance, and decides whether a preservation note fits the matter, before it goes to any client.\n- [ ] The note gives no legal conclusion about privilege or discovery, and the preservation paragraph is included only when the attorney decides it applies."
     },
     {
       "slug": "draft-case-closing-letter",
