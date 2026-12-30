@@ -189,9 +189,9 @@ const relatedFor = (t) => {
     .sort((a, b) => b.s - a.s || a.x.task.localeCompare(b.x.task))
     .slice(0, RELATED_N).map(({ x }) => x);
 };
-// Start here on a department page: up to 3 tasks from the lowest risk tier available (never-automate excluded), A to Z.
-const startHere = (list) => { const pool = list.filter((t) => !t.never_automate); for (const lvl of ["low", "medium", "high"]) { const l = pool.filter((t) => t.risk_level === lvl); if (l.length) return [...l, ...pool.filter((t) => RISK_ORDER[t.risk_level] > RISK_ORDER[lvl])].slice(0, 3); } return []; };
-const startNote = (picks) => { const lv = [...new Set(picks.map((t) => t.risk_level))]; if (lv.length === 1 && lv[0] === "low") return "Low-risk tasks to try first. A person still reviews the output."; if (lv.includes("low")) return "The lowest-risk tasks here: low risk first, then medium. A person still reviews the output."; if (lv.length === 1 && lv[0] === "medium") return "This department has no low-risk tasks. These are medium risk, so a person reviews each output before it is used."; return "This department has no low- or medium-risk tasks. These are high risk, so a lawyer reviews each output before it is used."; };
+// Start here on a department page: up to 3 low-risk tasks, topped up with medium-risk ones; never high risk or never-automate. A to Z within each tier.
+const startHere = (list) => { const pool = list.filter((t) => !t.never_automate); return [...pool.filter((t) => t.risk_level === "low"), ...pool.filter((t) => t.risk_level === "medium")].slice(0, 3); };
+const startNote = (picks) => { const low = picks.filter((t) => t.risk_level === "low").length; const med = picks.length - low; if (!picks.length) return "This department has no low- or medium-risk tasks. Each task below is high risk or never automate; check its review checkpoint before starting."; if (!med) return "Low-risk tasks to try first. A person still reviews the output."; if (!low) return "This department has no low-risk tasks. These are medium risk, so a person reviews each output before it is used."; return `The lowest-risk tasks here: ${low} low risk, then ${med} medium risk. A person still reviews the output.`; };
 {
   const missingCopy = [...deptIds.filter((d) => !data.departments[d].heading?.trim() || !data.departments[d].intro?.trim()).map((d) => `departments.${d}`), ...practicePages.filter((id) => !data.practice_areas[id].heading?.trim() || !data.practice_areas[id].intro?.trim()).map((id) => `practice_areas.${id}`)];
   if (missingCopy.length) { console.error(`BUILD FAILED: heading and intro are required for ${missingCopy.join(", ")}`); process.exit(1); }
@@ -383,13 +383,13 @@ ${crumbs([["/", "Tasks"], [null, dep.name]])}
 <h1>${esc(dep.heading)}</h1>
 <p class="lede">${esc(dep.intro)}</p>
 ${stack}<p class="summary">${list.length} tasks: ${tallyText(c)}. Each task lists who reviews the output and when.</p>
-${starts.length ? `<section class="start-here" aria-labelledby="start-h"><h2 id="start-h">Start here</h2><p class="meta">${esc(startNote(starts))}</p><ul class="cards">${starts.map(taskCard).join("\n")}</ul></section>` : ""}
+<section class="start-here" aria-labelledby="start-h"><h2 id="start-h">Start here</h2><p class="meta">${esc(startNote(starts))}</p>${starts.length ? `<ul class="cards">${starts.map(taskCard).join("\n")}</ul>` : ""}</section>
 <h2 class="all-h">All ${list.length} ${esc(dep.name.toLowerCase())} tasks</h2>
 <div class="controls">${riskSeg}${countLine(list.length, "tasks")}</div>
 <ul class="cards" data-filter-list data-base="${BASE}">${list.map(taskCard).join("\n")}</ul>
 ${handoff({ id: "dept-prompt", heading: `Give these ${list.length} tasks to your agent`, intro: "Paste this into the agent your firm uses. Pick a risk level above and the prompt carries only those tasks.", prompt })}
 </div></div>`,
-    md: `# ${dep.heading}\n\n${dep.intro}\n\n${list.length} tasks. Risk: ${tallyText(c)}.\n\n${starts.length ? `## Start here\n\n${startNote(starts)}\n\n${starts.map(taskMdLine).join("\n")}\n\n` : ""}## All ${list.length} ${dep.name.toLowerCase()} tasks\n\n${list.map(taskMdLine).join("\n")}\n\n## Agent prompt\n\n\`\`\`\n${prompt}\n\`\`\``,
+    md: `# ${dep.heading}\n\n${dep.intro}\n\n${list.length} tasks. Risk: ${tallyText(c)}.\n\n## Start here\n\n${startNote(starts)}\n\n${starts.length ? `${starts.map(taskMdLine).join("\n")}\n\n` : ""}## All ${list.length} ${dep.name.toLowerCase()} tasks\n\n${list.map(taskMdLine).join("\n")}\n\n## Agent prompt\n\n\`\`\`\n${prompt}\n\`\`\``,
   });
 }
 

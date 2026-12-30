@@ -8,7 +8,7 @@ const local = (u) => u.replace(CANON, BASE);
 const results = [];
 const record = (name, pass, detail) => { results.push({ name, pass, detail }); console.log(`${pass ? "PASS" : "FAIL"}  ${name}: ${detail}`); };
 const get = async (path, ua) => {
-  const r = await fetch(path.startsWith("http") ? path : BASE + path, { headers: ua ? { "User-Agent": ua } : {}, redirect: "manual" });
+  const r = await fetch(path.startsWith("http") ? path : BASE + path, { headers: ua ? { "User-Agent": ua } : {}, redirect: "manual", signal: AbortSignal.timeout(30000) });
   return { status: r.status, type: r.headers.get("content-type") ?? "", body: await r.text() };
 };
 const pool = async (items, n, fn) => {
