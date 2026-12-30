@@ -86,10 +86,10 @@ record("load test 200 requests", fiveXX === 0, `${loads.length} requests, ${five
 
 
 // 7. v2 endpoints: /packs, /tools, /.well-known/*, and all /tasks/<slug>/SKILL.md
-const v2Urls = ["/packs", "/packs.md", "/packs.json", "/tools", "/tools.md", "/tools.json", "/.well-known/mcp.json", "/.well-known/agent-skills/index.json", "/.well-known/ai-catalog.json", "/.well-known/mcp/server-card.json", "/.well-known/sealkeeper-claim.txt"];
+const v2Urls = ["/packs", "/packs.md", "/packs.json", "/tools", "/tools.md", "/tools.json", "/.well-known/mcp.json", "/.well-known/agent-skills/index.json", "/.well-known/ai-catalog.json", "/.well-known/mcp/server-card.json", "/.well-known/sealkeeper-claim.txt", "/templates", "/templates.md", "/practice", "/practice.md"];
 const v2Res = await pool(v2Urls, 8, async (p) => ({ p, status: (await get(p)).status }));
 const v2Bad = v2Res.filter((x) => x.status !== 200);
-record("v2 endpoints (/packs, /tools, /.well-known/*)", v2Bad.length === 0, `${v2Res.length - v2Bad.length}/${v2Res.length} 200${v2Bad.length ? "; bad: " + v2Bad.map((x) => `${x.p} (${x.status})`).join(", ") : ""}`);
+record("v2 endpoints (/packs, /tools, /.well-known/*, /templates, /practice)", v2Bad.length === 0, `${v2Res.length - v2Bad.length}/${v2Res.length} 200${v2Bad.length ? "; bad: " + v2Bad.map((x) => `${x.p} (${x.status})`).join(", ") : ""}`);
 
 const skillPaths = (JSON.parse((await get("/tasks.json")).body).tasks || []).map((t) => `/tasks/${t.slug}/SKILL.md`);
 const skillRes = await pool(skillPaths, 16, async (p) => ({ p, status: (await get(p)).status }));

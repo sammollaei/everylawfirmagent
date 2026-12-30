@@ -276,3 +276,14 @@ main.task-page { max-width: 1080px; }
   .task-rail { position: static; }
   .safety-list li { grid-template-columns: 1fr; gap: 2px; }
 }
+/* Dec 29, 2026 preview: department Start here, related tasks, templates list, practice tags, MCP tools table */
+.start-here{margin:28px 0 8px}
+.start-here h2{margin:0 0 4px}
+.all-h{margin:36px 0 8px}
+.related,.tpl-list{list-style:none;padding:0;margin:8px 0 0}
+.related li,.tpl-list li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.related .meta{flex-basis:100%;margin:0}
+a.tag{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+.mcp-wrap{overflow-x:auto}
+.mcp-tools{width:100%;min-width:520px;border-collapse:collapse;font-size:var(--fs-1)}
+.mcp-tools th,.mcp-tools td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}

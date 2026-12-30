@@ -87,7 +87,9 @@ What each step checks:
 
 ## The data file: `data/tasks.json`
 
-Edit content only here. Top-level keys: `site`, `fictional_names`, `departments` (11), `tools` (29), `tasks`, `audit_checks`, `rules`.
+Edit content only here. Top-level keys: `site`, `fictional_names`, `departments` (11), `practice_areas`, `tools` (29), `tasks`, `audit_checks`, `rules`, `packs`.
+
+Each department needs `name`, `blurb`, `heading` (the department page title and H1) and `intro` (a short factual summary of its tasks). A practice area with at least 10 tasks, other than `firm-wide`, gets a page at `/practice/<id>` and needs `heading` and `intro`; the build fails if either is missing. `output_template` is optional on a task and the build fails if a never-automate task has one; `/templates` lists the tasks that have one.
 
 **Task fields:**
 
