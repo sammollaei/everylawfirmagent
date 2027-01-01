@@ -83,33 +83,35 @@ export function gate(out, { pages, site, counts }) {
   const gaLoaderInPrivacy = /googletagmanager|google-analytics|\bgtag\b|G-[A-Z0-9]{8,}|uses Google Analytics|analytics\.js/;
   // "clarity" is an ordinary word in task text ("edit for clarity"); the product is named "Clarity" or "Microsoft Clarity".
   const clarityAny = /clarity\.ms|1020k16ncpq|clarity\(|\bClarity\b|microsoft clarity/i;
-  const clarityProduct = (body) => /clarity\.ms|1020k16ncpq|clarity\(/.test(body) || /\bClarity\b/.test(body) || /microsoft clarity/i.test(body);
-  const clarityLoader = /clarity\.ms|1020k16ncpq|clarity\(/i;
+  const clarityProduct = (body) => clarityLoader.test(body) || /\bClarity\b/.test(body) || /microsoft clarity/i.test(body);
+  const clarityLoader = /clarity\.ms|1020k16ncpq|clarity\s*\(/i;
   // analytics.js must equal the expected program byte for byte, so the hostname gate, the Clarity loader and the mirror cannot be altered or commented out.
   const expectedEvents = 'document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("button[data-copy],a[href]"):null;if(!el)return;var n,s,m;if(el.tagName==="BUTTON"){var id=el.getAttribute("data-copy");if(id==="mcp-cmd")n="mcp_setup_copy";else if(/^(prompt|agent-prompt|dept-prompt|pack-prompt|audit-prompt|rules-prompt)$/.test(id)){n="copy_prompt";m=location.pathname.match(/^\\/tasks\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/?$/);s=m&&m[1]}}else{var h=el.getAttribute("href")||"";m=h.match(/^(?:https:\\/\\/everylawfirmagent\\.com)?\\/tasks\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/(template|SKILL)\\.md(?:[?#].*)?$/);if(m){n=m[2]==="template"?"template_download":"skill_download";s=m[1]}}if(!n)return;var p={};if(s)p.task_slug=s;gtag("event",n,p);clarity("event",n)},true);';
   const expectedClarity = '(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","' + clarityId + '");';
   const expectedAnalytics = 'if(location.hostname==="everylawfirmagent.com"){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","' + ga + '");' + expectedClarity + expectedEvents + '}\n';
   const analyticsJs = readFileSync(out + "assets/analytics.js", "utf8");
   if (analyticsJs !== expectedAnalytics) errors.push("/assets/analytics.js: does not match the expected GA4 + Clarity program gated on hostname everylawfirmagent.com");
-  const attrSrc = (attrs) => { const m = attrs.match(/(?:^|\s)src\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i); return m ? (m[1] ?? m[2] ?? m[3]) : null; };
+  // Parse a tag's attributes properly, so text inside another attribute's value (data-note="src=...") is never read as an attribute.
+  const parseAttrs = (attrs) => { const out = {}; for (const m of attrs.matchAll(/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>`]+)))?/g)) { const k = m[1].toLowerCase(); if (!(k in out)) out[k] = m[2] ?? m[3] ?? m[4] ?? ""; } return out; };
   for (const file of walk(out)) {
     const rel = file.slice(out.length - 1);
     if (/\.(png|ico|svg|jpg|webp)$/.test(file)) continue;
     const body = readFileSync(file, "utf8");
     if (file.endsWith(".html")) {
       const tag = "https://www.googletagmanager.com/gtag/js?id=" + ga;
-      const scripts = [...body.matchAll(/<script\b([^>]*)>/gi)].map((m) => ({ attrs: m[1], src: attrSrc(m[1]) }));
+      const live = body.replace(/<!--[\s\S]*?-->/g, "");
+      const scripts = [...live.matchAll(/<script\b([^>]*)>/gi)].map((m) => { const a = parseAttrs(m[1]); return { attrs: a, src: "src" in a ? a.src : null }; });
       const withSrc = scripts.filter((x) => x.src !== null);
       if (body.split(tag).length !== 2) errors.push(rel + ": GA4 tag must appear exactly once");
       if (!/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+"><\/script>/.test(body)) errors.push(rel + ": GA4 tag is not async");
       const analyticsTags = withSrc.filter((x) => /(^|\/)analytics\.js([?#].*)?$/.test(x.src));
-      if (analyticsTags.length !== 1 || !/^\s*src="\/assets\/analytics\.js"\s+defer\s*$/.test(analyticsTags[0]?.attrs ?? "")) errors.push(rel + ": analytics.js must load exactly once, with defer");
+      if (analyticsTags.length !== 1 || analyticsTags[0].src !== "/assets/analytics.js" || !("defer" in analyticsTags[0].attrs) || "async" in analyticsTags[0].attrs) errors.push(rel + ": analytics.js must load exactly once, with defer");
       if (!body.includes(site.analytics.html_line)) errors.push(rel + ": missing analytics footer line");
       if (clarityLoader.test(body)) errors.push(rel + ": Clarity must be loaded from analytics.js, not from the HTML");
       for (const x of withSrc) {
         if (![tag, "/assets/analytics.js", "/assets/app.js"].includes(x.src)) errors.push(rel + ": script from an unapproved source: " + x.src);
       }
-      for (const x of scripts) if (x.src === null && !/type\s*=\s*["']?application\/ld\+json/i.test(x.attrs)) errors.push(rel + ": inline script other than JSON-LD");
+      for (const x of scripts) if (x.src === null && (x.attrs.type ?? "").toLowerCase() !== "application/ld+json") errors.push(rel + ": inline script other than JSON-LD");
     } else if (rel === "/assets/analytics.js") {
       continue;
     } else if (/\.(md|txt|json|xml|js)$/.test(file) || file.endsWith("/_headers") || !/\.[a-z0-9]+$/i.test(rel)) {
