@@ -71,18 +71,39 @@ export function gate(out, { pages, site, counts }) {
     if (rel !== "/robots.txt" && !body.includes(site.publisher.line)) errors.push(`${rel}: missing publisher line`);
     if (/Wilshire|90024/.test(body)) errors.push(`${rel}: contains an address`);
   }
-  // Google Analytics: tag and footer line on every HTML page, and nowhere in the agent-readable files.
+  // Trackers: Google Analytics 4 and Microsoft Clarity only, on HTML pages only.
+  // GA4 is a tag in each HTML page; Clarity is injected by /assets/analytics.js, which only HTML pages load.
+  // Agent-readable files (.md, .json, .txt, .xml) must not mention either tracker, except /privacy.md and
+  // llms-full.txt, which carry the privacy text (they may name the trackers but never their loader URLs or IDs).
   const ga = site.analytics.measurement_id;
+  const clarityId = "1020k16ncpq";
+  const privacyText = new Set(["/privacy.md", "/llms-full.txt"]);
+  const gaLoader = /googletagmanager|google-analytics|\bgtag\b|G-[A-Z0-9]{8,}|uses Google Analytics|analytics\.js/;
+  const clarityAny = /clarity\.ms|microsoft clarity|1020k16ncpq|clarity\(/i;
+  const clarityLoader = /clarity\.ms|1020k16ncpq|clarity\(/i;
+  const analyticsJs = readFileSync(out + "assets/analytics.js", "utf8");
+  if (!analyticsJs.startsWith('if(location.hostname==="everylawfirmagent.com"){')) errors.push("/assets/analytics.js: trackers are not gated on hostname everylawfirmagent.com");
+  if (analyticsJs.split("https://www.clarity.ms/tag/").length !== 2 || !analyticsJs.includes('"script","' + clarityId + '"')) errors.push("/assets/analytics.js: Clarity loader missing or repeated");
+  if (!analyticsJs.includes('clarity("event",n)')) errors.push("/assets/analytics.js: custom events are not mirrored to Clarity");
   for (const file of walk(out)) {
     const rel = file.slice(out.length - 1);
+    if (/\.(png|ico|svg|jpg|webp)$/.test(file)) continue;
     const body = readFileSync(file, "utf8");
     if (file.endsWith(".html")) {
-      const tag = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
-      if (body.split(tag).length !== 2) errors.push(`${rel}: GA4 tag must appear exactly once`);
-      if (!/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+"><\/script>/.test(body)) errors.push(`${rel}: GA4 tag is not async`);
-      if (!body.includes(site.analytics.html_line)) errors.push(`${rel}: missing analytics footer line`);
-    } else if (/\.(md|txt|json|xml)$/.test(file) || file.endsWith("/_headers")) {
-      if (/googletagmanager|google-analytics|\bgtag\b|G-[A-Z0-9]{8,}|uses Google Analytics/.test(body)) errors.push(`${rel}: analytics reference in a non-HTML file`);
+      const tag = "https://www.googletagmanager.com/gtag/js?id=" + ga;
+      if (body.split(tag).length !== 2) errors.push(rel + ": GA4 tag must appear exactly once");
+      if (!/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+"><\/script>/.test(body)) errors.push(rel + ": GA4 tag is not async");
+      if (body.split('<script src="/assets/analytics.js" defer><\/script>').length !== 2) errors.push(rel + ": analytics.js must load exactly once, with defer");
+      if (!body.includes(site.analytics.html_line)) errors.push(rel + ": missing analytics footer line");
+      if (clarityLoader.test(body)) errors.push(rel + ": Clarity must be loaded from analytics.js, not from the HTML");
+      for (const m of body.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)) {
+        if (![tag, "/assets/analytics.js", "/assets/app.js"].includes(m[1])) errors.push(rel + ": script from an unapproved source: " + m[1]);
+      }
+    } else if (rel === "/assets/analytics.js") {
+      continue;
+    } else if (/\.(md|txt|json|xml|js)$/.test(file) || file.endsWith("/_headers") || !/\.[a-z0-9]+$/i.test(rel)) {
+      if (gaLoader.test(body)) errors.push(rel + ": analytics reference in a non-HTML file");
+      if ((privacyText.has(rel) ? clarityLoader : clarityAny).test(body)) errors.push(rel + ": Clarity reference in a non-HTML file");
     }
   }
   const llms = readFileSync(out + "llms.txt", "utf8");

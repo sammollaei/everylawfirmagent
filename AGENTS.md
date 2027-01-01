@@ -144,7 +144,7 @@ The site is written to stay within the California Rules of Professional Conduct 
 
 - Design lives in `src/style.css`, `src/app.js` and the templates in `scripts/build.mjs`. Never edit `site-out/`.
 - Every page is readable with JavaScript off. JavaScript only filters, sorts and copies.
-- No outside scripts, web fonts, trackers, embeds or iframes, except the one analytics tag the build adds to HTML pages. Agent-readable files (`.md`, `.json`, `.txt`, `.xml`) must never mention it; the gate enforces this.
+- No outside scripts, web fonts, trackers, embeds or iframes, except the two allowed trackers, Google Analytics 4 and Microsoft Clarity, on HTML pages only. The build adds the GA4 tag to each HTML page; `/assets/analytics.js` (loaded with `defer` by HTML pages only) configures GA4, sends the click events, and injects the Clarity tag with Clarity's queue stub. Both run only when `location.hostname` is exactly `everylawfirmagent.com`, never on the preview, localhost or `www`. Clarity receives the same click events by name only (`clarity("event", name)`). Agent-readable files (`.md`, `.json`, `.txt`, `.xml`) must never mention either tracker, except `/privacy.md` and `llms-full.txt`, which carry the privacy text and may name them but never their loader URLs or IDs; the gate enforces this, and fails any HTML page that loads a script from another source.
 - No forms of any kind.
 - Contrast at least 4.5:1 in light and dark mode, visible keyboard focus, risk shown by label as well as color, layouts that work at 375px.
 - Every sitemap page keeps its `.md` twin, linked with `<link rel="alternate" type="text/markdown">`.

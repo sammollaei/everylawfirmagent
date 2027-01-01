@@ -547,15 +547,23 @@ const policy = (path, title, description, sections) => page({
 });
 const polA = (href, label) => `<a href="${esc(href)}">${esc(label ?? href)}</a>`;
 const polCode = (t) => `<code>${esc(t)}</code>`;
-policy("/privacy", "Privacy", `What ${site.name} collects: no accounts and no forms. Google Analytics 4 counts visits on HTML pages and sets analytics cookies.`, [
+policy("/privacy", "Privacy", `What ${site.name} collects: no accounts and no forms. Google Analytics 4 and Microsoft Clarity measure visits on HTML pages and set cookies.`, [
   ["What this site collects", [
     ["There are no accounts, no sign-in and no forms. The site never asks for your name, email address or any other personal detail.", "There are no accounts, no sign-in and no forms. The site never asks for your name, email address or any other personal detail."],
-    ["The only cookies are the Google Analytics cookies described below. The site sets no other cookies.", "The only cookies are the Google Analytics cookies described below. The site sets no other cookies."],
+    ["The only cookies are the Google Analytics and Microsoft Clarity cookies described below. The site sets no other cookies.", "The only cookies are the Google Analytics and Microsoft Clarity cookies described below. The site sets no other cookies."],
   ]],
   ["Google Analytics", [
     [`HTML pages load Google Analytics 4 (GA4) to count visits. The GA4 script sets first-party analytics cookies on this domain (names starting with _ga) and sends Google page and device information. ${polA("https://policies.google.com/privacy", "Google's privacy policy")} applies to that data.`, "HTML pages load Google Analytics 4 (GA4) to count visits. The GA4 script sets first-party analytics cookies on this domain (names starting with _ga) and sends Google page and device information. Google's privacy policy applies to that data: https://policies.google.com/privacy"],
-    ["The Markdown, JSON and text files load no analytics. Reading them sends nothing to Google.", "The Markdown, JSON and text files load no analytics. Reading them sends nothing to Google."],
+    ["The Markdown, JSON and text files load no analytics. Reading them sends nothing to Google or Microsoft Clarity.", "The Markdown, JSON and text files load no analytics. Reading them sends nothing to Google or Microsoft Clarity."],
     ["GA4 also records a few clicks on HTML pages: clicks on a button that copies a prompt, clicks on a link to a task's template.md or SKILL.md file, and clicks on the button that copies the MCP setup command on the agent page. A click is counted even if the browser then blocks the copy. For a prompt-copy click on a task page, and for a template or SKILL.md click, it also records that task's short name, taken from the page address or the link. These click events do not include the prompt text, your name or your email.", "GA4 also records a few clicks on HTML pages: clicks on a button that copies a prompt, clicks on a link to a task's template.md or SKILL.md file, and clicks on the button that copies the MCP setup command on the agent page. A click is counted even if the browser then blocks the copy. For a prompt-copy click on a task page, and for a template or SKILL.md click, it also records that task's short name, taken from the page address or the link. These click events do not include the prompt text, your name or your email."],
+    ["GA4 also records how far down an HTML page a visitor scrolls, clicks on links to other websites, and downloads of files linked from the site.", "GA4 also records how far down an HTML page a visitor scrolls, clicks on links to other websites, and downloads of files linked from the site."],
+    ["The site's search box puts the words you type into the page address, so a page address sent to GA4 can include text typed into the search box.", "The site's search box puts the words you type into the page address, so a page address sent to GA4 can include text typed into the search box."],
+  ]],
+  ["Microsoft Clarity", [
+    [`HTML pages also load Microsoft Clarity, which records how visitors scroll, click and move on those pages, as session recordings and heatmaps. Clarity's masking is set to Strict, which hides the text on the page in those recordings. ${polA("https://www.microsoft.com/en-us/privacy/privacystatement", "Microsoft's privacy statement")} applies to that data.`, "HTML pages also load Microsoft Clarity, which records how visitors scroll, click and move on those pages, as session recordings and heatmaps. Clarity's masking is set to Strict, which hides the text on the page in those recordings. Microsoft's privacy statement applies to that data: https://www.microsoft.com/en-us/privacy/privacystatement"],
+    ["Clarity sets cookies.", "Clarity sets cookies."],
+    ["Clarity shares data with the site's Google Analytics.", "Clarity shares data with the site's Google Analytics."],
+    ["The same clicks that GA4 records as events (prompt copies, template and SKILL.md link clicks, and the MCP setup command copy) are also marked as events in Clarity, by event name only.", "The same clicks that GA4 records as events (prompt copies, template and SKILL.md link clicks, and the MCP setup command copy) are also marked as events in Clarity, by event name only."],
   ]],
   ["MCP server", [
     [`The MCP server at ${polCode(MCP_URL)} is read-only and needs no sign-in. It stores no queries beyond Cloudflare's standard request logs and analytics.`, `The MCP server at ${MCP_URL} is read-only and needs no sign-in. It stores no queries beyond Cloudflare's standard request logs and analytics.`],
@@ -991,12 +999,17 @@ const SEALKEEPER_CLAIM = readFileSync(ROOT + "src/sealkeeper-claim.txt", "utf8")
 if (!/^[A-Za-z0-9]{20,100}$/.test(SEALKEEPER_CLAIM)) throw new Error("src/sealkeeper-claim.txt must hold only the SealKeeper token");
 emit("/.well-known/sealkeeper-claim.txt", SEALKEEPER_CLAIM);
 emit("/assets/app.js", readFileSync(ROOT + "src/app.js", "utf8"));
-// GA4 init lives in a file (not inline) so a Content-Security-Policy can stay strict later. Loaded by HTML pages only.
+// GA4 init and the Microsoft Clarity loader live in a file (not inline) so a Content-Security-Policy can stay strict later. Loaded by HTML pages only.
 // It only configures GA4 on the real domain, so workers.dev previews and localhost never send hits.
 // Action events: prompt copies, template.md and SKILL.md link clicks, and the MCP setup command copy.
 // Parameters carry only the task slug from the page address or link. No prompt text, no personal data.
 const GA_EVENTS = `document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("button[data-copy],a[href]"):null;if(!el)return;var n,s,m;if(el.tagName==="BUTTON"){var id=el.getAttribute("data-copy");if(id==="mcp-cmd")n="mcp_setup_copy";else if(/^(prompt|agent-prompt|dept-prompt|pack-prompt|audit-prompt|rules-prompt)$/.test(id)){n="copy_prompt";m=location.pathname.match(/^\\/tasks\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/?$/);s=m&&m[1]}}else{var h=el.getAttribute("href")||"";m=h.match(/^(?:https:\\/\\/everylawfirmagent\\.com)?\\/tasks\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/(template|SKILL)\\.md(?:[?#].*)?$/);if(m){n=m[2]==="template"?"template_download":"skill_download";s=m[1]}}if(!n)return;var p={};if(s)p.task_slug=s;gtag("event",n,p)},true);`;
-emit("/assets/analytics.js", `if(location.hostname==="everylawfirmagent.com"){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${GA_ID}");${GA_EVENTS}}\n`);
+const CLARITY_ID = "1020k16ncpq";
+// Microsoft Clarity: standard queue stub, injected only inside the production hostname gate below.
+const CLARITY_LOAD = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY_ID}");`;
+const GA_EVENTS_WITH_CLARITY = GA_EVENTS.replace('gtag("event",n,p)},true);', 'gtag("event",n,p);clarity("event",n)},true);');
+if (GA_EVENTS_WITH_CLARITY === GA_EVENTS) throw new Error("Clarity mirror not inserted");
+emit("/assets/analytics.js", `if(location.hostname==="everylawfirmagent.com"){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${GA_ID}");${CLARITY_LOAD}${GA_EVENTS_WITH_CLARITY}}\n`);
 
 // ---------- write + gate ----------
 rmSync(OUT, { recursive: true, force: true });
