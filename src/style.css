@@ -60,7 +60,7 @@ main.read > .cards,main.read > .copy,main.read > ol,main.read > ul{max-width:non
 .hero .mcp-line code{color:var(--ink)}
 .mcp-addr{display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%;vertical-align:middle}
 .mcp-addr code{white-space:nowrap}
-@media (max-width:350px){.mcp-addr code{font-size:.72em}}
+@media (max-width:370px){.mcp-addr code{font-size:.72em}}
 .mcp-copy{font:inherit;font-size:var(--fs-1);font-weight:500;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:8px;padding:1px 8px;margin:0 .1em;cursor:pointer}
 .mcp-copy:hover{border-color:var(--ink-3)}
 
