@@ -11,7 +11,7 @@
       "provider": "Google Analytics 4",
       "property": "properties/569196134",
       "measurement_id": "G-QZXVRBT8YN",
-      "html_line": "This site uses Google Analytics to count visits.",
+      "html_line": "This site uses Google Analytics and Microsoft Clarity to measure visits.",
       "decision": "Sam, 2026-12-10 4:13 PM PT (pt18u): connect Google Search Console, Google Analytics and other promotion tools. Tag is on HTML pages only."
     },
     "publisher": {

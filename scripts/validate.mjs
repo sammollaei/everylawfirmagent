@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 
 export const REQUIRED_DISCLAIMER = "Every Law Firm Agent is not a law firm and does not provide legal services or legal advice. Nothing on this site creates an attorney-client relationship. It is general information for lawyers and law firm staff and may not reflect current law in your jurisdiction. AI output must be reviewed by a licensed attorney before use. Examples use fictional data. Tools are named for reference only; no endorsement, affiliate links or paid placements.";
 
-export const ANALYTICS_LINE = "This site uses Google Analytics to count visits.";
+export const ANALYTICS_LINE = "This site uses Google Analytics and Microsoft Clarity to measure visits.";
 
 export const RISK = ["low", "medium", "high"];
 export const TOUCHES = ["client_messages", "legal_advice", "filings", "fees", "trust_accounts"];
