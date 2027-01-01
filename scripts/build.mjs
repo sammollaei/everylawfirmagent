@@ -663,12 +663,12 @@ const MCP_CMD = `claude mcp add --transport http everylawfirmagent ${MCP_URL}`;
 const CLAUDE_LISTING = "https://claude.ai/plugins/id/fc6ab4d6-c3bc-4d3b-8f80-f433fc807afd%40anthropic-plugin-directory?via=directory";
 const MCP_HTML = `<h2 id="mcp">Connect the MCP server</h2>
 <p>Endpoint: <code>${esc(MCP_URL)}</code> (Streamable HTTP, read-only, no sign-in or API key). It reads the same JSON files as this site.</p>
-<p>Claude: <a href="${esc(CLAUDE_LISTING)}">Install from the Claude directory</a></p>
+<p>Claude skill: <a href="${esc(CLAUDE_LISTING)}">Install from the Claude directory</a>. The skill is separate from the MCP server.</p>
 <p>Claude Code:</p>${copyBlock(MCP_CMD, "mcp-cmd")}
 <p class="meta">Other MCP clients: add a remote server with the endpoint above. Discovery metadata: <a href="/.well-known/mcp.json">/.well-known/mcp.json</a> and <a href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>.</p>
 <h3>Tools</h3><div class="mcp-wrap"><table class="mcp-tools"><thead><tr><th scope="col">Tool</th><th scope="col">Arguments</th><th scope="col">Returns</th></tr></thead><tbody>${MCP_TOOLS.map(([n, a, d]) => `<tr><td><code>${n}</code></td><td>${esc(a)}</td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div>
 <p class="meta">Tool list read from the live server (version 0.2.0) on December 29, 2026.</p>`;
-const MCP_MD = `## Connect the MCP server\n\nEndpoint: ${MCP_URL} (Streamable HTTP, read-only, no sign-in or API key). It reads the same JSON files as this site.\n\nInstall from the Claude directory: ${CLAUDE_LISTING}\n\nClaude Code:\n\n\`\`\`\n${MCP_CMD}\n\`\`\`\n\nOther MCP clients: add a remote server with the endpoint above. Discovery metadata: ${BASE}/.well-known/mcp.json and ${BASE}/.well-known/mcp/server-card.json.\n\n### Tools\n\n| Tool | Arguments | Returns |\n|---|---|---|\n${MCP_TOOLS.map(([n, a, d]) => `| \`${n}\` | ${a} | ${d} |`).join("\n")}\n\nTool list read from the live server (version 0.2.0) on December 29, 2026.`;
+const MCP_MD = `## Connect the MCP server\n\nEndpoint: ${MCP_URL} (Streamable HTTP, read-only, no sign-in or API key). It reads the same JSON files as this site.\n\nClaude skill, install from the Claude directory: ${CLAUDE_LISTING} (the skill is separate from the MCP server)\n\nClaude Code:\n\n\`\`\`\n${MCP_CMD}\n\`\`\`\n\nOther MCP clients: add a remote server with the endpoint above. Discovery metadata: ${BASE}/.well-known/mcp.json and ${BASE}/.well-known/mcp/server-card.json.\n\n### Tools\n\n| Tool | Arguments | Returns |\n|---|---|---|\n${MCP_TOOLS.map(([n, a, d]) => `| \`${n}\` | ${a} | ${d} |`).join("\n")}\n\nTool list read from the live server (version 0.2.0) on December 29, 2026.`;
 page({
   path: "/agent",
   title: `For AI agents | ${site.name}`,
