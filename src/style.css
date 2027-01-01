@@ -56,6 +56,13 @@ main.read > .cards,main.read > .copy,main.read > ol,main.read > ul{max-width:non
 .hero h1{font-size:var(--fs-6);line-height:1.04;letter-spacing:-.03em;max-width:14ch;margin:0 0 .35em}
 .hero .lede{max-width:40ch;margin:0 0 .6em}
 .hero p.sub{color:var(--ink-2);max-width:62ch;margin:0}
+.hero .mcp-line{color:var(--ink-2);max-width:62ch;margin:0 0 .6em}
+.hero .mcp-line code{color:var(--ink)}
+.mcp-addr{display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%;vertical-align:middle}
+.mcp-addr code{white-space:nowrap}
+@media (max-width:350px){.mcp-addr code{font-size:.72em}}
+.mcp-copy{font:inherit;font-size:var(--fs-1);font-weight:500;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:8px;padding:1px 8px;margin:0 .1em;cursor:pointer}
+.mcp-copy:hover{border-color:var(--ink-3)}
 
 .map{margin:44px 0 0;padding:24px 24px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .map-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:22px}

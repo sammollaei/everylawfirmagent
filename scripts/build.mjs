@@ -63,6 +63,7 @@ const everyHtml = (what) => `${esc(what)}: every one we found, as of ${DATE_LONG
 const everyLineAR = (what) => `${what}: every one we found, as of ${AUDIT_RULES_DATE_LONG}.`;
 const everyHtmlAR = (what) => `${esc(what)}: every one we found, as of ${AUDIT_RULES_DATE_LONG}.`;
 // Homepage subheadline (Sam, Dec 29, 2026): no date line on the home page; the dated line stays on the other list pages.
+const MCP_URL = "https://mcp.everylawfirmagent.com/mcp";
 const HOME_SUB = `Free for lawyers and law firm staff, with no signup: ${N} tasks in ${D} departments.`;
 const FOOT_MD = `---\n\n${site.disclaimer}\n\n${pubLine} ${moreMd}\n\nData license: ${site.license} (${site.license_url}). Credit "${site.attribution}". No affiliate links, no paid listings. Tool names are neutral listings, not endorsements.\n\nPrivacy: ${BASE}/privacy.md. Terms: ${BASE}/terms.md. Support: ${BASE}/support.md.`;
 
@@ -270,6 +271,7 @@ page({
   ld: [homeDataset],
   bodyHtml: `<section class="hero"><h1>Law firm tasks an AI agent can do.</h1>
 <p class="lede">${esc(HOME_SUB)}</p>
+<p class="mcp-line">Use it inside Claude, ChatGPT or another AI assistant: connect <span class="mcp-addr"><code id="mcp-url">${esc(MCP_URL)}</code> <button type="button" class="mcp-copy" data-copy="mcp-url" aria-label="Copy the MCP server address">Copy</button></span> (free, no sign-in, read-only). <a href="/agent#mcp">Setup steps</a></p>
 <p class="sub">Each task has a risk label, a copy-paste prompt with fictional data, the human review checkpoint and the public source it comes from. Agents can read the whole list at <a href="/tasks.md">/tasks.md</a> or <a href="/tasks.json">/tasks.json</a>.</p></section>
 <section class="map" aria-labelledby="map-h"><div class="map-head"><h2 id="map-h">Risk by department, one dot per task</h2>${legend}</div>
 <div class="cols">${deptIds.map(deptCol).join("")}</div></section>
@@ -292,7 +294,7 @@ ${handoff({ id: "agent-prompt", heading: "Hand it to your agent", intro: "Paste 
 <ul class="stoplist">${never.map((t) => `<li><a href="/tasks/${t.slug}">${esc(t.task)}</a><span>${esc(t.never_automate_note)}</span></li>`).join("")}</ul></section>
 <section class="block" aria-labelledby="more-h"><h2 id="more-h">Also on this site</h2>
 <div class="more"><a href="/templates"><b>Output templates</b><span>${data.tasks.filter((t) => t.output_template).length} Markdown starter templates by department, each with an Attorney Review Checklist.</span></a><a href="/practice"><b>Tasks by practice area</b><span>${practicePages.length} practice areas with at least ${PRACTICE_MIN} tasks each, with risk labels and prompts.</span></a><a href="/packs"><b>Curated starter packs</b><span>${(data.packs || []).length} role-based task bundles with downloadable Markdown kits and agent prompts.</span></a><a href="/tools"><b>Neutral tools directory</b><span>${Object.keys(data.tools).length} legal and general AI tools with checked dates and task links.</span></a><a href="/audit"><b>Can AI find your law firm?</b><span>${data.audit_checks.length} interactive checks for whether AI tools can find and describe a firm website.</span></a><a href="/rules"><b>Rules for a law firm's AI agents</b><span>${data.rules.length} rules, each with a line for your agent's instructions and its source.</span></a></div></section>`,
-  md: `# ${site.name}: law firm tasks an AI agent can do\n\n${HOME_SUB}\n\nEach task has a risk label, a copy-paste prompt with fictional data, a human review checkpoint and a public source. Full list: ${BASE}/tasks.md. Data: ${BASE}/tasks.json.\n\nRisk across all tasks: ${tallyText(all)}.\n\n## Departments\n\n${deptIds.map((d) => `- [${data.departments[d].name}](${BASE}/department/${d}.md): ${inDept(d).length} tasks (${tallyText(tally(inDept(d)))})`).join("\n")}\n\n## Hand it to your agent\n\n\`\`\`\n${AGENT_PROMPT}\n\`\`\`\n\n## Never hand these to an agent\n\n${never.map((t) => `- [${t.task}](${BASE}/tasks/${t.slug}.md): ${t.never_automate_note}`).join("\n")}\n\n## Tasks\n\n${sortedTasks.map(taskMdLine).join("\n")}`,
+  md: `# ${site.name}: law firm tasks an AI agent can do\n\n${HOME_SUB}\n\nUse it inside Claude, ChatGPT or another AI assistant: connect ${MCP_URL} (free, no sign-in, read-only). Setup steps: ${BASE}/agent.md\n\nEach task has a risk label, a copy-paste prompt with fictional data, a human review checkpoint and a public source. Full list: ${BASE}/tasks.md. Data: ${BASE}/tasks.json.\n\nRisk across all tasks: ${tallyText(all)}.\n\n## Departments\n\n${deptIds.map((d) => `- [${data.departments[d].name}](${BASE}/department/${d}.md): ${inDept(d).length} tasks (${tallyText(tally(inDept(d)))})`).join("\n")}\n\n## Hand it to your agent\n\n\`\`\`\n${AGENT_PROMPT}\n\`\`\`\n\n## Never hand these to an agent\n\n${never.map((t) => `- [${t.task}](${BASE}/tasks/${t.slug}.md): ${t.never_automate_note}`).join("\n")}\n\n## Tasks\n\n${sortedTasks.map(taskMdLine).join("\n")}`,
 });
 
 for (const t of data.tasks) {
@@ -537,7 +539,6 @@ const POLICY_DATE = "December 10, 2026";
 const PRIVACY_DATE = "December 31, 2026";
 const REPO = "https://github.com/sammollaei/everylawfirmagent";
 const ISSUES = REPO + "/issues";
-const MCP_URL = "https://mcp.everylawfirmagent.com/mcp";
 const policy = (path, title, description, sections) => page({
   path,
   title: `${title} | ${site.name}`,
@@ -659,13 +660,15 @@ const MCP_TOOLS = [
   ["list_tools", "none", "The neutral, dated tool listings with task counts and task slugs."],
 ];
 const MCP_CMD = `claude mcp add --transport http everylawfirmagent ${MCP_URL}`;
-const MCP_HTML = `<h2>Connect the MCP server</h2>
+const CLAUDE_LISTING = "https://claude.ai/plugins/id/fc6ab4d6-c3bc-4d3b-8f80-f433fc807afd%40anthropic-plugin-directory?via=directory";
+const MCP_HTML = `<h2 id="mcp">Connect the MCP server</h2>
 <p>Endpoint: <code>${esc(MCP_URL)}</code> (Streamable HTTP, read-only, no sign-in or API key). It reads the same JSON files as this site.</p>
+<p>Claude: <a href="${esc(CLAUDE_LISTING)}">Install from the Claude directory</a></p>
 <p>Claude Code:</p>${copyBlock(MCP_CMD, "mcp-cmd")}
 <p class="meta">Other MCP clients: add a remote server with the endpoint above. Discovery metadata: <a href="/.well-known/mcp.json">/.well-known/mcp.json</a> and <a href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>.</p>
 <h3>Tools</h3><div class="mcp-wrap"><table class="mcp-tools"><thead><tr><th scope="col">Tool</th><th scope="col">Arguments</th><th scope="col">Returns</th></tr></thead><tbody>${MCP_TOOLS.map(([n, a, d]) => `<tr><td><code>${n}</code></td><td>${esc(a)}</td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div>
 <p class="meta">Tool list read from the live server (version 0.2.0) on December 29, 2026.</p>`;
-const MCP_MD = `## Connect the MCP server\n\nEndpoint: ${MCP_URL} (Streamable HTTP, read-only, no sign-in or API key). It reads the same JSON files as this site.\n\nClaude Code:\n\n\`\`\`\n${MCP_CMD}\n\`\`\`\n\nOther MCP clients: add a remote server with the endpoint above. Discovery metadata: ${BASE}/.well-known/mcp.json and ${BASE}/.well-known/mcp/server-card.json.\n\n### Tools\n\n| Tool | Arguments | Returns |\n|---|---|---|\n${MCP_TOOLS.map(([n, a, d]) => `| \`${n}\` | ${a} | ${d} |`).join("\n")}\n\nTool list read from the live server (version 0.2.0) on December 29, 2026.`;
+const MCP_MD = `## Connect the MCP server\n\nEndpoint: ${MCP_URL} (Streamable HTTP, read-only, no sign-in or API key). It reads the same JSON files as this site.\n\nInstall from the Claude directory: ${CLAUDE_LISTING}\n\nClaude Code:\n\n\`\`\`\n${MCP_CMD}\n\`\`\`\n\nOther MCP clients: add a remote server with the endpoint above. Discovery metadata: ${BASE}/.well-known/mcp.json and ${BASE}/.well-known/mcp/server-card.json.\n\n### Tools\n\n| Tool | Arguments | Returns |\n|---|---|---|\n${MCP_TOOLS.map(([n, a, d]) => `| \`${n}\` | ${a} | ${d} |`).join("\n")}\n\nTool list read from the live server (version 0.2.0) on December 29, 2026.`;
 page({
   path: "/agent",
   title: `For AI agents | ${site.name}`,
@@ -1003,7 +1006,7 @@ emit("/assets/app.js", readFileSync(ROOT + "src/app.js", "utf8"));
 // It only configures GA4 on the real domain, so workers.dev previews and localhost never send hits.
 // Action events: prompt copies, template.md and SKILL.md link clicks, and the MCP setup command copy.
 // Parameters carry only the task slug from the page address or link. No prompt text, no personal data.
-const GA_EVENTS = `document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("button[data-copy],a[href]"):null;if(!el)return;var n,s,m;if(el.tagName==="BUTTON"){var id=el.getAttribute("data-copy");if(id==="mcp-cmd")n="mcp_setup_copy";else if(/^(prompt|agent-prompt|dept-prompt|pack-prompt|audit-prompt|rules-prompt)$/.test(id)){n="copy_prompt";m=location.pathname.match(/^\\/tasks\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/?$/);s=m&&m[1]}}else{var h=el.getAttribute("href")||"";m=h.match(/^(?:https:\\/\\/everylawfirmagent\\.com)?\\/tasks\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/(template|SKILL)\\.md(?:[?#].*)?$/);if(m){n=m[2]==="template"?"template_download":"skill_download";s=m[1]}}if(!n)return;var p={};if(s)p.task_slug=s;gtag("event",n,p)},true);`;
+const GA_EVENTS = `document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("button[data-copy],a[href]"):null;if(!el)return;var n,s,m;if(el.tagName==="BUTTON"){var id=el.getAttribute("data-copy");if(id==="mcp-cmd"||id==="mcp-url")n="mcp_setup_copy";else if(/^(prompt|agent-prompt|dept-prompt|pack-prompt|audit-prompt|rules-prompt)$/.test(id)){n="copy_prompt";m=location.pathname.match(/^\\/tasks\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/?$/);s=m&&m[1]}}else{var h=el.getAttribute("href")||"";m=h.match(/^(?:https:\\/\\/everylawfirmagent\\.com)?\\/tasks\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/(template|SKILL)\\.md(?:[?#].*)?$/);if(m){n=m[2]==="template"?"template_download":"skill_download";s=m[1]}}if(!n)return;var p={};if(s)p.task_slug=s;gtag("event",n,p)},true);`;
 const CLARITY_ID = "1020k16ncpq";
 // Microsoft Clarity: standard queue stub, injected only inside the production hostname gate below.
 const CLARITY_LOAD = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${CLARITY_ID}");`;
