@@ -72,7 +72,7 @@ const TOOLS = [
   },
   {
     name: "get_task_skill",
-    description: "Fetch the portable Agent Skills SKILL.md file for a specific task slug, ready to use in Claude, ChatGPT, Cursor or other agents.",
+    description: "Fetch the portable Agent Skills SKILL.md file for a specific task slug, ready to use in Claude, ChatGPT, Grok Bot, Gemini, Cursor or other agents.",
     inputSchema: {
       type: "object",
       required: ["slug"],
