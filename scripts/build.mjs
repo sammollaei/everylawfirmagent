@@ -147,7 +147,7 @@ ${bodyHtml}
 <p class="analytics">${esc(site.analytics.html_line)}</p>
 </footer>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-<script src="/assets/analytics.js" async></script>
+<script src="/assets/analytics.js" defer></script>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>
@@ -977,7 +977,7 @@ https://everylawfirmagent-preview.tovlaw.workers.dev/*
 
 ${linkRules}
 `);
-emit("/404.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Sam Mollaei"><script type="application/ld+json">${ldJson}</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found | ${esc(site.name)}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"></head><body><header class="top"><div class="top-in"><a class="brand" href="/">${MARK}<span>${esc(site.name)}</span></a></div></header><main class="read"><h1>Page not found</h1><p class="lede">That address has no page. The task may have moved or been renamed.</p><p><a href="/">Browse the ${N} tasks</a> or read the <a href="/all">A to Z list</a>.</p></main><footer><p class="links">${FOOT_LINKS.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</p><p><strong>${esc(site.disclaimer)}</strong></p><p>${esc(pubLine)} ${moreHtml}</p><p class="analytics">${esc(site.analytics.html_line)}</p></footer><script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script src="/assets/analytics.js" async></script></body></html>\n`);
+emit("/404.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="Sam Mollaei"><script type="application/ld+json">${ldJson}</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Not found | ${esc(site.name)}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"></head><body><header class="top"><div class="top-in"><a class="brand" href="/">${MARK}<span>${esc(site.name)}</span></a></div></header><main class="read"><h1>Page not found</h1><p class="lede">That address has no page. The task may have moved or been renamed.</p><p><a href="/">Browse the ${N} tasks</a> or read the <a href="/all">A to Z list</a>.</p></main><footer><p class="links">${FOOT_LINKS.map(([h, l]) => `<a href="${h}">${l}</a>`).join("")}</p><p><strong>${esc(site.disclaimer)}</strong></p><p>${esc(pubLine)} ${moreHtml}</p><p class="analytics">${esc(site.analytics.html_line)}</p></footer><script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script src="/assets/analytics.js" defer></script></body></html>\n`);
 emit("/assets/style.css", readFileSync(ROOT + "src/style.css", "utf8"));
 emit("/favicon.svg", readFileSync(ROOT + "src/favicon.svg", "utf8"));
 for (const f of ["favicon.ico", "apple-touch-icon.png", "og.png"]) emit("/" + f, readFileSync(ROOT + "src/" + f));
